@@ -427,7 +427,6 @@ WASABI should distinguish conceptually between:
 - **Invalid:** Information violates a rule or constraint that makes the record unacceptable.
 - **Unknown:** The information is not known.
 - **Intentionally unrecorded:** Information has deliberately not been supplied.
-- **Emerging direction:** WASABI should distinguish conceptually between:
 
 The exact completeness rules, user customization options, and any media-type-specific expectations remain to be defined.
 
@@ -447,29 +446,33 @@ The detailed rules for identifying inconsistencies, presenting them, and managin
 
 #### 2.7.3 Duplicate Detection
 
-WASABI should be able to identify potential duplicate records without automatically merging them.
+WASABI should identify potential duplicate Works without automatically merging them. Duplicate detection should help users recognize when multiple archive records may represent the same underlying media Work, while preserving the user's authority to decide whether those records are genuinely duplicates.
 
-Potential duplicates must be considered at two distinct levels:
+**Scope:**
 
-- **Potential duplicate Works:** Records that may represent the same underlying media Work.
-- **Potential duplicate Experiences:** Records that may represent the same individual encounter recorded more than once.
-
-These cases must not be conflated. Multiple Experiences associated with the same Work are legitimate and must not be treated as duplicates merely because they refer to the same Work.
+- The baseline 2.0 scope for duplicate detection and duplicate review is Works.
+- Potential duplicate Experience detection is not required for baseline 2.0. It may be considered as a future capability.
+- Multiple Experiences associated with the same Work are legitimate and must not be treated as duplicates merely because they refer to the same Work.
 
 **Established decisions:**
 
-- Automatic detection of potential duplicates is acceptable.
+- Automatic detection of potential duplicate Works is acceptable.
 - Automatic merging is not acceptable.
-- Matching titles and media types are insufficient to establish that two Works represent the same underlying Work.
-- Users should be able to dismiss a potential duplicate suggestion as "not a duplicate."
-- WASABI should remember dismissed suggestions to avoid repeatedly presenting the same pair.
-- Users should be able to explicitly request that dismissed suggestions be reconsidered through a "Recheck for duplicates" action.
+- Matching titles and media types alone are insufficient to establish that two Works represent the same underlying Work.
+- Users may create multiple Works with the same title and media type when those records genuinely represent distinct Works.
+- WASABI should ask the user to confirm that creating another Work is intentional when a likely duplicate is identified.
+- Users should be able to dismiss a potential duplicate pair as intentional, with that decision remembered.
+- Users should be able to explicitly request that potential duplicates be reconsidered through a "Recheck for duplicates" action.
+- Duplicate decisions apply to the specific pair of Work identities involved, not to either Work generally.
 
-**Open questions:**
+**Emerging directions:**
 
-- Should rechecking apply to the entire archive or selected record pairs?
-- What matching information and criteria should be used to identify potential duplicate Works and Experiences?
-- How should duplicate detection account for changes to records or additional identifying information?
+- Likely duplicate matching should account for minor title variations, including differences in capitalization, punctuation, and spacing, rather than relying exclusively on exact title matches.
+- When a likely match is identified, WASABI should provide useful identifying information, such as title, media type, release year, and other available metadata. These details should be visible during review or readily accessible on demand.
+- When a user confirms that a new Work is intentional despite a likely match, WASABI should remember that decision for the specific pair and avoid repeatedly raising the same automatic warning.
+- A user-initiated duplicate search should examine the entire archive rather than requiring the user to select individual records.
+
+The detailed matching criteria and thresholds remain to be defined. Detection should identify likely matches for user review, not determine identity automatically.
 
 #### 2.7.4 Record Correction and Change History
 
@@ -528,66 +531,290 @@ WASABI should support comparing information from external sources against existi
 
 The current product vision identifies existing external spreadsheet information as a source of potential archive updates. A repeatable, general-purpose import and reconciliation capability remains subject to further scope and requirements investigation.
 
+#### 2.7.6 Work Duplicate Review and Merge
+
+WASABI should provide a deliberate process for reviewing potential duplicate Works and consolidating records that the user determines represent the same underlying Work.
+
+Duplicate resolution must preserve the information, Experiences, relationships, and historical decisions associated with the original records. WASABI must not silently discard information or make irreversible changes when resolving duplicates.
+
+**Work creation and automatic duplicate checking**
+
+The following directions establish how duplicate detection should interact with the creation of a new Work:
+
+**Established decisions:**
+
+- Both title and media type are required when creating a Work.
+- Once both have been entered, WASABI should check for likely duplicate Works.
+- If a likely match is identified, WASABI should present the existing Work and provide useful identifying information to help the user determine whether it is the same Work.
+- If the user selects an existing Work, WASABI should simply open that Work. It must not automatically start a new Experience or otherwise create or change archive information.
+- If the user confirms that the new Work is intentional, WASABI may proceed with creating it.
+- The user must also be able to cancel the creation rather than create another Work.
+
+Multiple Works with the same title and media type remain permissible. Duplicate detection is intended to support informed decisions, not impose uniqueness constraints on the archive.
+
+**Manual duplicate review**
+
+Users should be able to request an archive-wide duplicate search independently of automatic checks during Work creation.
+
+**Emerging directions:**
+
+- The manual search should examine the entire archive, including pairs previously dismissed or confirmed as intentional.
+- Results should be presented as one consolidated review list of potential duplicate Work pairs.
+
+**Established decisions:**
+
+For each potential duplicate pair, users should be able to:
+
+- **Dismiss the pair:** Keep both Works separate and record that the pair is considered intentional.
+- **Merge the Works:** Consolidate the two records into one surviving Work.
+- **Cancel adding:** Where the pair was identified during Work creation, abandon creation without adding another Work.
+
+A dismissed pair should not repeatedly appear as an unresolved finding during automatic duplicate checks.
+
+When a user initiates another archive-wide duplicate search, previously dismissed pairs may be reconsidered. A previously dismissed pair should then appear as an ordinary unresolved potential duplicate, without special status or an indication that it was dismissed previously.
+
+If the user dismisses the pair again, that decision becomes the latest dismissal and should suppress the pair from future automatic checks until another user-initiated recheck.
+
+**Duplicate dismissal identity and retention**
+
+Duplicate dismissal decisions belong to the exact pair of original Work identities involved.
+
+- A dismissal involving Works A and C must not suppress a potential duplicate involving Works B and C, even if A is subsequently merged into B.
+- Merging Works does not automatically invalidate, transfer, or rewrite previous duplicate dismissals.
+- Undoing a merge restores the original Work identities and their associated dismissal decisions.
+- Permanently deleting either Work does not erase the historical dismissal decision.
+- A dismissal becomes inactive for duplicate detection when the original pair no longer exists as two active Works.
+- If a Work is later recreated, it has a new identity and previous dismissal decisions do not automatically apply to it.
+
+A merge does not automatically trigger reconsideration of previously dismissed pairs. Reconsideration occurs through a user-initiated archive-wide duplicate search.
+
+**Work merge**
+
+When the user determines that two Works represent the same underlying Work, WASABI should support merging them rather than merely removing one record.
+
+**Established decisions:**
+
+- The user chooses which Work will survive as the resulting active Work.
+- WASABI offers to consolidate information from the redundant Work into the surviving Work.
+- The redundant Work ceases to exist as a separate active archive record.
+- All Experiences associated with the redundant Work are reassociated with the surviving Work.
+- Experiences remain independent records throughout the merge.
+- An Experience's lifecycle state, evaluation, personal response notes, dates, and revision history must remain intact.
+- The merge changes the Work association of affected Experiences; it does not merge or deduplicate Experiences.
+- The original and resulting Work associations must be preserved in history.
+- Both Works must be active to be eligible for merging. If either Work has been independently removed, it must first be restored.
+
+The merge is a deliberate consolidation operation rather than an ordinary recoverable removal. The redundant Work does not need to be placed in the Recently Removed area merely to make the merge reversible; reversibility is provided by merge history and Undo Merge.
+
+**Conflicting information and merge resolution**
+
+When the two Works contain conflicting information, WASABI must present the conflicts for user resolution before completing the merge.
+
+The system must not automatically choose a value simply because it belongs to the surviving Work or the redundant Work.
+
+**Established decisions:**
+
+For a conflicting value, the user may:
+
+- Keep the surviving Work's value.
+- Use the redundant Work's value.
+- Retain both values when they are genuinely different or complementary and the field supports multiple values.
+
+WASABI should use a hybrid, field-aware approach to conflict resolution:
+
+- WASABI determines or recommends appropriate resolution options based on the meaning and structure of the field.
+- WASABI explains why it recommends a particular resolution.
+- The user makes the final decision.
+- The user may override the recommendation when the resulting record remains structurally and semantically valid.
+
+If the user's preferred resolution cannot be represented in the existing field structure, WASABI should explain the limitation and offer alternatives for preserving the information. Depending on the information, alternatives may include a suitable supplementary information field, preservation as historical information, or a user-reviewed combined representation.
+
+Preserving an original value in merge history is not equivalent to retaining it as active archive information. WASABI must make this distinction clear and must not silently transform, discard, or change the meaning of information.
+
+Original values, provenance, user decisions, and resulting changes must remain traceable.
+
+**Merge history and provenance**
+
+Every merge must create a historical record sufficient to understand and trace the consolidation.
+
+**Established decisions:**
+
+Merge history must preserve, at minimum:
+
+- The identities of both original Works.
+- Which Work survived and which became redundant.
+- The original Work information and relevant values needed to understand or reconstruct the pre-merge records.
+- Conflicting values and the user's resolution decisions.
+- The original and resulting associations of affected Experiences.
+- Relevant provenance and the resulting changes.
+- The timestamp of the merge.
+- The decisions made during the merge.
+
+Merge history should preserve enough information to understand and reconstruct what happened without blindly duplicating all active record data.
+
+The surviving Work retains its original archive-entry timestamp. The redundant Work's original archive-entry timestamp is preserved in merge history. The merge itself has its own timestamp recording when the consolidation occurred.
+
+**Sequential merges:**
+
+Merge history must preserve the complete chain of consolidation events.
+
+For example, if Work A is merged into Work B, and Work B is subsequently merged into Work C, both events must remain independently recorded and traceable as A → B → C.
+
+Each merge event must preserve which records and Experiences were affected at that stage.
+
+Merging the same two Works again after an Undo Merge creates a new merge event. It does not reactivate or reuse the earlier event.
+
+**Undo Merge**
+
+Users must be able to explicitly undo a merge.
+
+**Established decisions:**
+
+- Undo Merge restores both original Work records and their original Experience associations.
+- The merge and its reversal remain recorded in history.
+- An undo operation has its own timestamp.
+- Undoing a merge must not silently overwrite or discard changes made after the merge.
+- If subsequent changes complicate restoration, WASABI must identify the affected information and guide the user through resolving it.
+- Undo Merge should remain available indefinitely, subject to safeguards for intervening changes.
+
+When merges form a chain, undo operations must occur in reverse chronological order.
+
+For example, if A was merged into B and B was subsequently merged into C:
+
+1. Undo B → C first, restoring B and its state before the second merge.
+2. Then Undo A → B, restoring A and B to their respective states before the first merge.
+
+This prevents an earlier merge from being undone while its surviving Work remains absorbed into a later merge.
+
+**Permanent deletion and merge history**
+
+Permanent deletion must not undermine the ability to reverse an active merge chain.
+
+**Established decisions:**
+
+- Permanent deletion of a Work is blocked while that Work is part of an active, undoable merge chain.
+- The user must resolve the relevant merge history before permanent deletion can proceed.
+- Historical merge records are retained indefinitely, including after involved Works are permanently deleted from the active archive.
+- Once relevant merge history is no longer undoable, normal permanent-deletion rules may apply.
+- Permanent deletion of an active Work must not erase the historical account of earlier merge and undo events.
+
+This distinguishes the active archive, the retained historical record of merges, and the period during which a merge remains reversible.
+
+**Access to merge history**
+
+Merge history must be accessible from multiple related perspectives.
+
+**Established decisions:**
+
+A Work's history should provide direct access to its complete merge history, including:
+
+- Every merge involving that Work.
+- Its role in each merge, whether surviving or redundant.
+- The other Work involved and the resulting surviving Work.
+- Associated Experience relationship changes.
+- Merge and undo timestamps.
+- Decisions and conflict resolutions made during each merge.
+- Links through subsequent merges so the complete consolidation chain can be followed.
+
+An Experience's history should provide direct access to its Work-association and merge history, including:
+
+- Which Work the Experience was originally associated with.
+- When and why its association changed.
+- The merge event responsible for the change.
+- The resulting Work association.
+- Subsequent changes, including later merges and Undo Merge operations.
+
+WASABI should also provide an archive-wide merge history showing all merge and undo events across the archive in chronological order.
+
+Users should be able to navigate between related histories. For example, from an Experience's association history, they should be able to open the relevant merge event and inspect the histories of both Works involved.
+
+These views represent different perspectives on the same historical events. They should provide a connected, traceable account rather than separate and disconnected histories.
+
+The detailed presentation, navigation, and storage mechanisms for duplicate review, merge resolution, and merge history remain subject to requirements discovery.
+
 ## 3. CA-01 Decision Summary
 
-| Subject                                      | Current position                                                                     |
-| -------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Work and Experience                          | Conceptually distinct                                                                |
-| Multiple Experiences per Work                | Established                                                                          |
-| Independent Experience records               | Established                                                                          |
-| Work metadata                                | Distinct from personal information                                                   |
-| Work-level personal attributes               | Small, structured set established                                                    |
-| Experience response notes                    | Scoped to individual Experiences                                                     |
-| Repeat evaluation                            | Optional                                                                             |
-| Evaluation revision history                  | Every saved evaluation change is preserved and inspectable                           |
-| Evaluation revision timestamps               | Recorded and effective timestamps retained separately                                |
-| Evaluation revision classification           | Optional correction or reassessment classification                                   |
-| Evaluation history scope                     | Independent for each Experience                                                      |
-| Personal response note revision history      | Latest-version-only direction; emerging, not yet established                         |
-| Experience lifecycle                         | Started, Paused, Completed, Abandoned                                                |
-| Initial state of a newly recorded Experience | Started                                                                              |
-| Abandoned Experiences                        | Reversible; user decides whether to resume or restart                                |
-| State-change history                         | Retained and inspectable                                                             |
-| State transitions                            | Explicitly recorded by user in 2.0                                                   |
-| Work archive membership                      | Requires an actual started or completed Experience                                   |
-| Pre-experience queues                        | Deferred to a later version, potentially 2.x or v3.0+                                |
-| Experience start date                        | Optional; encouraged when known                                                      |
-| State-change effective timestamps            | Retained; retrospective entry and correction supported                               |
-| State-change recorded timestamps             | Retained separately from effective timestamps                                        |
-| Completion date                              | Optional; encouraged when known                                                      |
-| Archive-entry timestamps                     | Automatic and separate for each Work and Experience                                  |
-| Date and lifecycle corrections               | Previous values and correction history preserved                                     |
-| Lifecycle-state corrections                  | Supported subject to proportionate storage and complexity                            |
-| Game completion context                      | Optional, video games only                                                           |
-| Movie/book completion context                | No additional mechanism currently needed                                             |
-| Metadata auto-population                     | Attractive direction; scope unresolved                                               |
-| Removal and historical preservation          | Recoverable by default; permanent deletion requires explicit action                  |
-| Recently Removed / Trash                     | Dedicated area for recoverably removed records                                       |
-| Automatic removal expiration                 | Not permitted in baseline 2.0                                                        |
-| Experience removal                           | Independent and recoverable                                                          |
-| Work removal                                 | Recoverably removes Work and associated Experiences                                  |
-| Work restoration                             | Restores Experiences removed as a consequence of Work removal                        |
-| Independent Experience restoration           | Requires parent Work to be active                                                    |
-| Permanent Experience deletion                | Deletes only that Experience                                                         |
-| Permanent Work deletion                      | Cascades to all associated Experiences                                               |
-| Permanent deletion confirmation              | Required; scope and affected records must be inspectable                             |
-| Archive completeness                         | Missing information actively identified and communicated; lifecycle-aware assessment |
-| Completeness expectations                    | System-defined baseline plus optional user-defined expectations; details open        |
-| Incomplete records                           | Remain valid unless a separate integrity issue exists                                |
-| Inconsistent information                     | Flagged for user review rather than automatically corrected                          |
-| Dismissed inconsistency flags                | User may acknowledge an inconsistency as intentional; dismissal remembered           |
-| Potential duplicate detection                | Works and Experiences considered separately                                          |
-| Automatic duplicate merging                  | Not permitted                                                                        |
-| Dismissed duplicate suggestions              | "Not a duplicate" decisions remembered; explicit rechecking supported                |
-| General record-change history                | Previous and new values preserved; emerging direction                                |
-| Relationship-change history                  | Meaningful changes to Work and Experience relationships preserved                    |
-| Change provenance                            | Information source and change actor or process distinguished                         |
-| Change reasons                               | May be recorded when known; optional                                                 |
-| Reconciliation                               | User reviews and decides whether to accept external changes                          |
-| Archive authority                            | WASABI remains authoritative until an external change is accepted                    |
-| Reconciliation scope                         | Existing archive records only; new-record discovery excluded                         |
-| Uncertain external record matching           | Open                                                                                 |
-| Intelligence consequences of removal         | Open                                                                                 |
+| Subject                                      | Current position                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Work and Experience                          | Conceptually distinct                                                                       |
+| Multiple Experiences per Work                | Established                                                                                 |
+| Independent Experience records               | Established                                                                                 |
+| Work metadata                                | Distinct from personal information                                                          |
+| Work-level personal attributes               | Small, structured set established                                                           |
+| Experience response notes                    | Scoped to individual Experiences                                                            |
+| Repeat evaluation                            | Optional                                                                                    |
+| Evaluation revision history                  | Every saved evaluation change is preserved and inspectable                                  |
+| Evaluation revision timestamps               | Recorded and effective timestamps retained separately                                       |
+| Evaluation revision classification           | Optional correction or reassessment classification                                          |
+| Evaluation history scope                     | Independent for each Experience                                                             |
+| Personal response note revision history      | Latest-version-only direction; emerging, not yet established                                |
+| Experience lifecycle                         | Started, Paused, Completed, Abandoned                                                       |
+| Initial state of a newly recorded Experience | Started                                                                                     |
+| Abandoned Experiences                        | Reversible; user decides whether to resume or restart                                       |
+| State-change history                         | Retained and inspectable                                                                    |
+| State transitions                            | Explicitly recorded by user in 2.0                                                          |
+| Work archive membership                      | Requires an actual started or completed Experience                                          |
+| Pre-experience queues                        | Deferred to a later version, potentially 2.x or v3.0+                                       |
+| Experience start date                        | Optional; encouraged when known                                                             |
+| State-change effective timestamps            | Retained; retrospective entry and correction supported                                      |
+| State-change recorded timestamps             | Retained separately from effective timestamps                                               |
+| Completion date                              | Optional; encouraged when known                                                             |
+| Archive-entry timestamps                     | Automatic and separate for each Work and Experience                                         |
+| Date and lifecycle corrections               | Previous values and correction history preserved                                            |
+| Lifecycle-state corrections                  | Supported subject to proportionate storage and complexity                                   |
+| Game completion context                      | Optional, video games only                                                                  |
+| Movie/book completion context                | No additional mechanism currently needed                                                    |
+| Metadata auto-population                     | Attractive direction; scope unresolved                                                      |
+| Removal and historical preservation          | Recoverable by default; permanent deletion requires explicit action                         |
+| Recently Removed / Trash                     | Dedicated area for recoverably removed records                                              |
+| Automatic removal expiration                 | Not permitted in baseline 2.0                                                               |
+| Experience removal                           | Independent and recoverable                                                                 |
+| Work removal                                 | Recoverably removes Work and associated Experiences                                         |
+| Work restoration                             | Restores Experiences removed as a consequence of Work removal                               |
+| Independent Experience restoration           | Requires parent Work to be active                                                           |
+| Permanent Experience deletion                | Deletes only that Experience                                                                |
+| Permanent Work deletion                      | Cascades to all associated Experiences                                                      |
+| Permanent deletion confirmation              | Required; scope and affected records must be inspectable                                    |
+| Archive completeness                         | Missing information actively identified and communicated; lifecycle-aware assessment        |
+| Completeness expectations                    | System-defined baseline plus optional user-defined expectations; details open               |
+| Incomplete records                           | Remain valid unless a separate integrity issue exists                                       |
+| Inconsistent information                     | Flagged for user review rather than automatically corrected                                 |
+| Dismissed inconsistency flags                | User may acknowledge an inconsistency as intentional; dismissal remembered                  |
+| Potential duplicate detection                | Works only in baseline 2.0; Experience duplicate detection deferred as a future possibility |
+| Work creation duplicate check                | Runs after required title and media type have been entered                                  |
+| Duplicate matching                           | Likely matches account for minor title variations; exact criteria remain open               |
+| Duplicate creation confirmation              | User confirms intentional creation when a likely duplicate is identified                    |
+| Existing Work selected during creation       | Opens the Work without creating or changing an Experience                                   |
+| Multiple Works with same title and type      | Permitted when the user confirms the creation is intentional                                |
+| Automatic duplicate merging                  | Not permitted                                                                               |
+| Manual duplicate search                      | Archive-wide search; emerging direction                                                     |
+| Duplicate review presentation                | One consolidated list of potential duplicate Work pairs                                     |
+| Duplicate dismissal                          | Intentional pair decisions remembered and associated with exact Work identities             |
+| Duplicate dismissal reconsideration          | Manual archive-wide search can reconsider previously dismissed pairs                        |
+| Work merge eligibility                       | Both Works must be active                                                                   |
+| Work merge resolution                        | User selects the surviving Work and resolves conflicting information                        |
+| Experience handling during Work merge        | All Experiences reassociated; individual Experience records remain independent              |
+| Merge conflict recommendations               | Field-aware WASABI recommendations; user makes final decision                               |
+| Merge history                                | Original identities, values, decisions, provenance, and relationship changes retained       |
+| Sequential Work merges                       | Complete chain of independently recorded merge events preserved                             |
+| Undo Merge                                   | Supported; restores original Works and Experience associations                              |
+| Undo order                                   | Reverse chronological order for sequential merges                                           |
+| Undo Merge availability                      | Indefinite, subject to safeguards for subsequent changes                                    |
+| Permanent deletion during active merge chain | Blocked until relevant undoable merge history is resolved                                   |
+| Historical merge retention                   | Retained indefinitely, including after permanent deletion                                   |
+| Work merge history access                    | Available from individual Work histories                                                    |
+| Experience merge history access              | Available from individual Experience association histories                                  |
+| Archive-wide merge history                   | Chronological history of all merge and undo events                                          |
+| Related history navigation                   | Users can navigate between related Work, Experience, and merge-event histories              |
+| General record-change history                | Previous and new values preserved; emerging direction                                       |
+| Relationship-change history                  | Meaningful changes to Work and Experience relationships preserved                           |
+| Change provenance                            | Information source and change actor or process distinguished                                |
+| Change reasons                               | May be recorded when known; optional                                                        |
+| Reconciliation                               | User reviews and decides whether to accept external changes                                 |
+| Archive authority                            | WASABI remains authoritative until an external change is accepted                           |
+| Reconciliation scope                         | Existing archive records only; new-record discovery excluded                                |
+| Uncertain external record matching           | Open                                                                                        |
+| Intelligence consequences of removal         | Open                                                                                        |
 
 ## 4. Next Areas of Investigation
 
@@ -607,3 +834,4 @@ Archive integrity, correction, duplicate detection, and reconciliation have been
 
 - Initial decomposition checkpoint recorded November 20, 2026.
 - Archive integrity, correction, duplicate detection, and reconciliation discovery checkpoint recorded November 26, 2026.
+- Work duplicate detection, review, merge, and history discovery checkpoint recorded November 28, 2026.
