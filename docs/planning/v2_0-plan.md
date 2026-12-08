@@ -145,13 +145,20 @@ This work is an active archive-maintenance concern, rather than merely a hypothe
 
 The immediate goal is to improve the reliability and coverage of the existing archive while continuing to define the future product.
 
-**Future import and reconciliation workflow**
+**External data import and reconciliation**
 
-A repeatable process for importing and reconciling spreadsheet entries may eventually reduce the effort required to maintain the archive.
+WASABI 2.0 will support importing externally maintained data into the archive through a controlled, review-based workflow.
 
-That workflow is a potential future capability, not yet a defined implementation commitment.
+External data import and reconciliation serve related but distinct purposes:
 
-Archive remediation and the design of future import functionality should remain distinguishable: one improves the current dataset, while the other improves how future data enters the application.
+- **External data import** allows users to bring information from supported external formats and sources into WASABI. Imports may introduce new Works and Experiences as well as propose changes to existing archive records.
+- **Reconciliation** compares external information against existing archive records and presents potential differences for user review. It focuses on maintaining and improving records already represented in the archive.
+
+Both workflows must preserve the user's authority over the archive. Incoming information must not silently overwrite existing values, create unintended duplicates, or discard information that WASABI cannot represent natively. Matching, mapping, conflicts, and proposed changes must be available for user review before they are applied.
+
+Import functionality is distinct from WASABI backup restoration and re-importing data previously exported by WASABI. These workflows serve different purposes and must retain their respective safeguards and history.
+
+Archive remediation and external data import remain distinguishable: remediation improves the current dataset, while import provides a repeatable way to introduce and maintain information from external sources.
 
 ## 2.7 Distinguish Evaluation, Enjoyment, and Engagement
 

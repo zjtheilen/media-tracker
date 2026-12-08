@@ -58,7 +58,9 @@ Its capability responsibilities include:
 - Supporting the continued evolution of the archive without treating historical records as immutable.
 - Supporting archive backup and restoration so the user's collection and recorded Experiences can be preserved and recovered.
 - Supporting data portability so the user retains control over their archived information beyond the application.
-- Supporting the reconciliation of historical and externally maintained records with the authoritative archive while avoiding unintended duplication or loss of information.
+- Supporting external data import through controlled mapping, duplicate identification, conflict review, and user-approved application of incoming information. Import may introduce new Works and Experiences as well as propose changes to existing records.
+- Preserving information received through imports that cannot be represented by native WASABI fields, keeping it distinguishable from native archive information and associated with the relevant records.
+- Supporting reconciliation of externally maintained information against existing archive records, presenting proposed differences for user review while avoiding unintended duplication or loss of information.
 
 **Boundary:** The archive is the authoritative source for the user's recorded Works, Experiences, and personal information. It maintains the records and their history but does not independently determine what an Experience means or how the user's response should be interpreted. Those conceptual responsibilities belong to Media Experience and Response Modeling (CA-04). Factual Work understanding and external enrichment belong to Work Identity and Content Understanding (CA-02). Missing archive information must not be silently interpreted as a neutral response or representative evidence.
 

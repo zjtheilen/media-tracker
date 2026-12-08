@@ -732,6 +732,431 @@ These views represent different perspectives on the same historical events. They
 
 The detailed presentation, navigation, and storage mechanisms for duplicate review, merge resolution, and merge history remain subject to requirements discovery.
 
+### 2.8 Backup, Restoration, Export, and Import
+
+WASABI 2.0 must support protecting the user's archive against loss or unwanted changes, restoring information when necessary, and taking archive information outside WASABI in useful, portable forms.
+
+Backup and restoration, export, and import are related capabilities, but they serve different purposes and must remain conceptually distinct.
+
+#### 2.8.1 Backup and Archive Protection
+
+**Purpose and scope**
+
+Backup exists to protect the user's archive against accidental deletion or unwanted changes, data corruption, device failure or loss, device replacement, reinstallation, and failed updates or migrations.
+
+A backup must preserve the complete archive and the historical information necessary to understand and recover it. This includes, as applicable:
+
+- Work and Experience records and their relationships.
+- Current and historical evaluation information, including evaluation revisions.
+- Record-change history and provenance.
+- Removal and restoration history.
+- Work merge and Undo Merge history.
+- Other retained historical information that forms part of the archive.
+
+A backup must not be limited to the current visible state of the archive if doing so would discard information needed to understand or reconstruct its history.
+
+**Local and cloud backup**
+
+**Established decisions:**
+
+- WASABI must support local backups and cloud backups.
+- Local backup and restoration must be possible without requiring a WASABI cloud account or WASABI cloud service.
+- Cloud backup provides additional protection against loss or damage of the device holding the local archive.
+- Users must be able to perform backups manually.
+- WASABI must also support automatic backups.
+
+Local and cloud backups are complementary protection options. Cloud backup must not become a prerequisite for owning, accessing, or restoring the user's archive.
+
+**Automatic backup configuration**
+
+Users should be able to:
+
+- Enable or disable automatic backups.
+- Configure backup frequency.
+- Choose the local backup location.
+- Enable or disable cloud backups independently.
+- Review and change these settings over time.
+
+WASABI should provide sensible default settings so that users receive useful protection without having to configure every detail themselves.
+
+**Retention and restore points**
+
+Users should be able to configure how many backups are retained and how long they are kept.
+
+**Emerging directions:**
+
+- Retention should include both recent backups and longer-term restore points.
+- Daily, weekly, and monthly restore points are useful examples of different retention horizons.
+- Retention should protect against unwanted changes propagating through every available backup. Keeping only the latest backup may be insufficient when a problem is discovered after the change has already been backed up.
+
+The exact default retention policy, available configuration, and storage limits remain open.
+
+**Backup inspection and management**
+
+Users should be able to inspect available backups and understand:
+
+- When each backup was created.
+- Its size.
+- Where it is stored.
+- Whether its creation completed successfully.
+- Whether it has passed verification.
+
+Users must be able to explicitly remove backups. Removing a backup is a deliberate destructive action and should make clear which backup is being permanently deleted.
+
+**Backup verification**
+
+WASABI should verify backups automatically after creation and allow users to manually verify existing backups.
+
+Verification should establish whether a backup is readable, structurally valid, and usable for restoration. A backup that exists but cannot be restored must not be presented as adequate protection.
+
+Verification failures must be communicated clearly.
+
+**Protection adequacy and warnings**
+
+WASABI should identify meaningful gaps in the user's backup protection and explain the associated risk.
+
+Examples include:
+
+- Automatic backups are disabled.
+- All available backups are stored only on the device containing the active archive.
+- The most recent usable backup is stale.
+- Backup creation or verification has failed.
+- Too few usable restore points remain to provide reasonable protection.
+
+Warnings should explain the problem and suggest corrective action. They should not force the user to enable a particular backup configuration.
+
+Before potentially risky bulk changes, restoration operations, or migrations, WASABI should check whether a recent verified backup is available. If protection appears inadequate, it should warn the user and recommend creating a backup.
+
+These warnings should not prevent the user from proceeding.
+
+#### 2.8.2 Archive Restoration
+
+WASABI must support restoring archive information from backups without requiring the user to replace the entire archive whenever only part of it needs recovery.
+
+**Established decisions:**
+
+- Users must be able to restore an entire archive from a backup.
+- Users must also be able to selectively restore individual Works and Experiences.
+- Selective restoration must support recovering earlier information without rolling back unrelated current archive information.
+- Restoration must preserve the historical information associated with the restored records.
+
+**Full-archive restoration**
+
+A full restoration replaces the current archive with the selected backup state.
+
+Before proceeding, WASABI should make clear which backup is being restored and the overall effect on the current archive. The user must explicitly confirm the operation.
+
+**Selective restoration**
+
+Selective restoration should support reviewing and restoring:
+
+- Individual Works.
+- Individual Experiences.
+- Earlier information associated with an existing record.
+- Multiple selected records in one restoration operation.
+
+When a record already exists in the current archive, restoration must not silently overwrite it.
+
+WASABI should compare the backup information with the current record and present the differences for review. The user should be able to choose which information to restore, including an explicit option to replace the entire current record where appropriate.
+
+Users should be able to review individual pieces of information as well as the overall record. Selective restoration should not require accepting every difference simply because one part of the record is needed.
+
+**Restoration preview and confirmation**
+
+Before applying a selective restoration, WASABI should provide a useful preview of its effects, including:
+
+- Records that will be added.
+- Existing records that will be changed or replaced.
+- Differences between backup and current information.
+- Conflicts or other conditions requiring user attention.
+- The overall scope and consequences of the operation.
+
+The user must explicitly confirm the proposed restoration.
+
+**Restoration history and reversibility**
+
+A restoration must itself become part of the archive's historical record.
+
+**Established decisions:**
+
+- WASABI must preserve that a restoration occurred, when it occurred, and which backup was its source.
+- The history must identify the records and information restored and the current information that was changed or replaced.
+- Restoration must be reversible.
+- Undoing a restoration must create its own historical event rather than erase the original restoration event.
+- Undoing a restoration must account for changes made after the restoration. WASABI must not silently overwrite or discard subsequent information.
+- Where subsequent changes complicate reversal, WASABI must identify the affected information and guide the user through resolving the conflict.
+
+The detailed presentation and mechanics of restoration review and reversal remain to be defined.
+
+#### 2.8.3 Backup Compatibility and Migration
+
+Backups must support moving an archive to a new device, reinstalling WASABI, and recovering an archive after a failed update or migration.
+
+**Established decisions:**
+
+- A local backup must be sufficient to restore the archive on another compatible device.
+- Restoring from a local backup must not require a WASABI cloud account or cloud service.
+- WASABI should support restoration from compatible backups created by older versions of the application through controlled migration.
+- If a backup cannot be safely restored, WASABI must explain why rather than silently discard information or perform a partial restoration that changes the archive unexpectedly.
+
+Migration and restoration must preserve the complete archive and its retained history.
+
+The compatibility policy, supported version range, and detailed handling of incompatible backups remain open.
+
+#### 2.8.4 Export and Data Portability
+
+Export serves a different purpose from backup.
+
+**Backup** protects the archive so that it can be recovered within WASABI.
+
+**Export** allows the user to take their information outside WASABI for portability, independent inspection, use with other tools, and ownership of their data.
+
+Export must not depend on the backup system, even if the two capabilities share underlying mechanisms.
+
+**Established decisions:**
+
+- Users must be able to export the complete archive.
+- Users must also be able to export selected portions of the archive.
+- Exports must include relevant historical information, not only current Work and Experience values.
+- Relevant history includes evaluation revisions, record-change history, merge history, and other retained historical events.
+- Selective exports must preserve enough context and relationships for the exported information to remain understandable.
+
+**Portable and usable data**
+
+Exports should represent genuine, usable data rather than functioning only as a WASABI-specific transfer package.
+
+The user should be able to inspect and work with exported information using other tools or applications while retaining the meaning and relationships represented in the archive.
+
+**Multiple export formats**
+
+WASABI should support more than one export format where different formats serve meaningfully different purposes.
+
+A structured database export, spreadsheet-oriented export, and CSV are examples of possible formats, not established format selections.
+
+A single format may not serve complete archive portability and everyday inspection equally well.
+
+The exact formats, their respective purposes, and the information each can represent remain open.
+
+**Export documentation**
+
+Exports should include documentation explaining their structure and interpretation.
+
+Documentation should cover, as applicable:
+
+- The meaning of exported fields.
+- Work and Experience relationships.
+- Experience lifecycle states.
+- Evaluation and revision-history representation.
+- Other historical information and relationships.
+- Format-specific limitations or differences.
+
+The objective is to make exported information understandable without requiring the receiving tool or user to know WASABI's internal implementation.
+
+**Scheduled export**
+
+Scheduled or recurring exports are not part of the current baseline 2.0 commitment. They may be reconsidered in a later 2.x version.
+
+Baseline 2.0 export is user-initiated.
+
+#### 2.8.5 External Data Import
+
+WASABI must support importing information from external data sources into the archive.
+
+External data import is distinct from:
+
+- **Backup restoration**, which recovers archive information from a WASABI backup.
+- **Re-importing a WASABI export**, which is a separate portability consideration whose detailed requirements remain to be defined.
+- **Reconciliation**, which focuses on comparing external information against existing archive records.
+
+External-format imports may introduce new Works and Experiences as well as update existing records. They therefore require a broader review process than the reconciliation capability described in Section 2.7.5.
+
+**Import review and application**
+
+WASABI should allow users to inspect and map incoming information before it changes the archive.
+
+The import process should identify:
+
+- Records that may be new.
+- Potential matches to existing Works or Experiences.
+- Differences between incoming and existing information.
+- Conflicting values.
+- Information that cannot be represented by current WASABI fields.
+- Other issues requiring user attention.
+
+When multiple plausible existing records could match an incoming record, WASABI must present the candidates for user review rather than automatically choosing one.
+
+The user decides whether incoming information should be added, used to update an existing record, or left unchanged.
+
+Import must not silently overwrite existing information, create unintended duplicates, or discard incoming information without the user's knowledge.
+
+**Staged imports**
+
+Users should be able to pause an import and return to it later.
+
+Review and mapping should be a distinct stage before changes are applied to the archive. A partially reviewed import must not silently modify the archive.
+
+**Import history and provenance**
+
+Every completed import must create a retained historical record.
+
+Import history should identify:
+
+- The source file or external source and the import timestamp.
+- The field mappings and template used, where applicable.
+- Records added, updated, skipped, or left unresolved.
+- User review decisions, including accepted and rejected changes.
+- The resulting outcome and any issues encountered.
+- Links to the affected Works and Experiences.
+
+Import history must remain available even if the original source file is later deleted.
+
+**Retaining original source files**
+
+WASABI should retain the original source file associated with each completed import so users can inspect the exact incoming information and compare it with later imports.
+
+Users may explicitly delete a retained source file.
+
+Deleting the source file must not delete the import history or its audit information. The history should make clear that the original file is no longer available and that source inspection or comparison is consequently limited.
+
+Undoing an import must remain possible after the original source file has been deleted. Undo must rely on retained import history and recorded changes rather than requiring the original file to remain available.
+
+**Undoing imports**
+
+Users must be able to undo a completed import.
+
+Undo must reverse the changes introduced by the selected import while preserving both the original import event and the undo event in history.
+
+Undo must account for subsequent changes to affected records. It must not silently overwrite or discard information added or changed after the import. Where reversal is unsafe or ambiguous, WASABI must identify the conflict and guide the user through resolving it.
+
+**Established decisions:**
+
+- Both whole-import undo and selective undo must be supported.
+- Selective undo must support individual records, individual native fields within a record, and individual supplementary imported information items.
+- Undo must account for changes to supplementary imported information, including removing information introduced by the import and restoring prior information when an imported item was updated.
+- Import and undo history must remain retained regardless of the undo scope.
+- Imports must be undone in reverse chronological order by default in baseline 2.0.
+
+Flexible ordering of import undo operations may be considered for a later 2.x version.
+
+**Repeat imports and source updates**
+
+Users should be able to import an updated version of a source that was imported previously.
+
+WASABI should recognize the earlier import where possible and compare the incoming information against both the previous import and the current archive.
+
+The review should identify, as applicable:
+
+- New information in the updated source.
+- Changed information.
+- Information that was present previously but is now absent.
+- Differences between incoming information and the current archive.
+- Conflicts requiring user attention.
+
+The user decides which changes to accept, reject, add, or leave unchanged.
+
+Each import run is a distinct historical event. Earlier import history and decisions must remain available. A repeat import must not automatically overwrite current archive information merely because it was previously imported from the same source.
+
+Users should be able to compare two imports of the same source over time, including changes in incoming data and how the user's decisions affected the archive in each run.
+
+#### 2.8.6 Reusable Import Mappings and Templates
+
+WASABI should support reusable field mappings so users do not need to repeat the same mapping work for recurring sources or file structures.
+
+**Field mappings**
+
+A field mapping identifies how fields in an incoming source correspond to fields in WASABI.
+
+**Import templates**
+
+An import template combines field mappings with source-specific import configuration.
+
+**Established decisions:**
+
+- Users must be able to save and reuse field mappings.
+- Saved mappings must be reviewable and adjustable before reuse.
+- Reuse must not bypass validation, duplicate detection, conflict review, or user approval.
+- Users must be able to export and share mappings between WASABI installations and import mappings created elsewhere.
+- Saved mappings should have a descriptive name and may have an optional category or group.
+- Users should be able to search and filter saved mappings.
+- Organization should remain lightweight rather than requiring nested folders or elaborate tagging.
+- WASABI should provide a small, focused set of built-in import templates for common useful external formats or sources.
+- Built-in templates should be editable starting points rather than fixed, unchangeable mappings.
+- Users must be able to create their own templates, export and share them directly, and import templates created by others.
+
+Community-shared template libraries are explicitly deferred to a later 2.x version.
+
+The initial built-in templates and supported external sources remain to be selected.
+
+#### 2.8.7 Supplementary Imported Information
+
+External sources may contain information that does not correspond to any field currently supported by WASABI.
+
+WASABI must not silently discard such information merely because it cannot be represented as a native archive field.
+
+**Established decisions:**
+
+- WASABI should identify incoming fields or information that cannot be mapped to existing native fields.
+- Users should be able to inspect this information and decide whether to preserve it as supplementary imported information or explicitly exclude it.
+- Supplementary imported information must remain associated with the specific Work or Experience from which it originated.
+- It must remain distinguishable from native WASABI fields and must not be presented as though WASABI natively understands or maintains it.
+- Its original source and import provenance must be retained, including the import event through which it entered the archive.
+- Supplementary information must be included in full and selective exports alongside its associated records.
+- Users must also be able to export supplementary information separately.
+- The original imported content must remain unchanged. Users may add separate annotations or notes without altering the preserved original content.
+
+**Future native support**
+
+If a future version of WASABI introduces native support for information previously retained as supplementary imported information, WASABI should offer the user an opportunity to convert it into the relevant native field.
+
+Conversion must require review and confirmation. WASABI must not silently reinterpret or move supplementary information into a native field.
+
+The original imported content must remain preserved in history so the conversion and its effect are traceable and reversible where practical.
+
+**Removal and deletion**
+
+Users must be able to permanently delete supplementary imported information independently of its parent Work or Experience.
+
+Deletion should be explicit. When the supplementary information is the only preserved copy of information from an external source, WASABI should warn the user before deletion.
+
+The deletion event must remain in history. Deleting supplementary information must not erase the associated import history or other retained audit information.
+
+Supplementary information follows the lifecycle of its associated record:
+
+- Recoverably removing a Work or Experience preserves its supplementary information.
+- Restoring the parent record restores access to its supplementary information.
+- Permanently deleting a Work or Experience also permanently deletes its associated supplementary information, with the affected information made clear to the user.
+- Editing or removing a parent record must not silently delete supplementary information as an incidental side effect.
+
+Users may independently delete supplementary information without deleting its parent record.
+
+#### 2.8.8 Boundaries and Remaining Questions
+
+Backup, restoration, export, and import must preserve the user's authority over the archive and its history.
+
+Across these capabilities:
+
+- Existing information must not be silently overwritten.
+- Incoming or restored information must not be silently discarded.
+- Relationships and provenance must remain understandable.
+- Historical events must remain traceable.
+- Destructive actions must be explicit and their effects understandable.
+- Conflicts caused by subsequent changes must be reviewed rather than resolved through silent data loss.
+
+**Open questions:**
+
+- What backup retention defaults and configuration limits are appropriate?
+- What constitutes a sufficiently recent and adequate verified backup for warnings?
+- Which older backup versions should remain supported for migration?
+- Which export formats should be supported in baseline 2.0, and what information can each represent?
+- Which external sources and file formats should receive built-in import templates?
+- What matching criteria and confidence thresholds should be used when identifying incoming records?
+- How should users review and resolve complex conflicts during selective restoration and import undo?
+- What limits, if any, should apply to retained backup files, import source files, and supplementary imported information?
+- How should import and restoration history be presented and navigated?
+- How should WASABI identify and distinguish Works and Experiences when external sources use different identifiers or represent the same underlying information differently?
+
+The capability boundaries and user-control principles established above should guide subsequent requirements discovery without prematurely prescribing implementation details.
+
 ## 3. CA-01 Decision Summary
 
 | Subject                                      | Current position                                                                            |
@@ -814,6 +1239,48 @@ The detailed presentation, navigation, and storage mechanisms for duplicate revi
 | Archive authority                            | WASABI remains authoritative until an external change is accepted                           |
 | Reconciliation scope                         | Existing archive records only; new-record discovery excluded                                |
 | Uncertain external record matching           | Open                                                                                        |
+| Backup and restoration                       | Local and cloud backup; manual and automatic backup supported                               |
+| Local backup independence                    | Backup and restoration must not require WASABI cloud service                                |
+| Backup contents                              | Complete archive and retained historical information                                        |
+| Backup configuration                         | User-configurable automatic backup, frequency, location, and cloud option                   |
+| Backup retention                             | Configurable retention; recent and longer-term restore points desired; defaults open        |
+| Backup verification                          | Automatic after creation; manual verification also supported                                |
+| Backup protection warnings                   | Meaningful protection gaps identified and communicated; warnings do not block operations    |
+| Full-archive restoration                     | Supported                                                                                   |
+| Selective restoration                        | Individual Works, Experiences, and information supported                                    |
+| Restoration conflict handling                | Review and explicit user choice; no silent overwrite                                        |
+| Restoration history                          | Source backup, affected information, and restoration event retained                         |
+| Restoration undo                             | Supported; subsequent changes must be protected                                             |
+| Backup migration                             | Compatible older-version backups supported through controlled migration                     |
+| Export and backup distinction                | Separate purposes and independent capabilities                                              |
+| Archive export                               | Full and selective export supported                                                         |
+| Export history                               | Evaluation revisions, record-change history, merge history, and relevant events included    |
+| Export portability                           | Genuine external usability and preservation of relationships required                       |
+| Export formats                               | Multiple formats desired; exact formats remain open                                         |
+| Export documentation                         | Data structure, relationships, history, and format limitations documented                   |
+| Scheduled export                             | Deferred; user-initiated export in baseline 2.0                                             |
+| External data import                         | Distinct from backup restoration and existing-record reconciliation                         |
+| Import review                                | Incoming records, matches, differences, conflicts, and unsupported information reviewed     |
+| Ambiguous import matching                    | Multiple plausible matches presented for user resolution                                    |
+| Import application                           | User chooses to add, update, or leave information unchanged                                 |
+| Staged imports                               | Review may be paused and resumed before changes are applied                                 |
+| Import history                               | Source, mappings, decisions, affected records, timestamp, and outcome retained              |
+| Original import source files                 | Retained by default; explicit deletion does not erase import history                        |
+| Import undo                                  | Whole-import and selective undo supported                                                   |
+| Selective import undo                        | Individual records, native fields, and supplementary information items                      |
+| Import undo ordering                         | Reverse chronological order by default; flexible ordering deferred to 2.x                   |
+| Repeat imports                               | Updated sources compared with previous imports and current archive                          |
+| Reusable field mappings                      | Save, edit, reuse, export, share, and import supported                                      |
+| Import templates                             | Built-in editable templates and user-created templates supported                            |
+| Community template library                   | Deferred to 2.x                                                                             |
+| Supplementary imported information           | Preserved separately when incoming information has no native field                          |
+| Supplementary information provenance         | Source and originating import event retained                                                |
+| Supplementary information export             | Included in full/selective exports and separately exportable                                |
+| Supplementary information conversion         | Future native-field conversion requires user review and confirmation                        |
+| Supplementary information deletion           | Explicit independent deletion; deletion history retained                                    |
+| Import matching criteria                     | Open                                                                                        |
+| Backup retention defaults                    | Open                                                                                        |
+| Export formats and import sources            | Open                                                                                        |
 | Intelligence consequences of removal         | Open                                                                                        |
 
 ## 4. Next Areas of Investigation
@@ -823,10 +1290,11 @@ CA-01 decomposition remains in progress.
 The next discussions should investigate:
 
 1. Detailed requirements for Work and Experience record maintenance.
-2. Backup, restoration, export, and data portability.
-3. The effects of record correction, removal, and permanent deletion on intelligence findings and supporting evidence.
+2. Detailed requirements for backup, restoration, export, and data portability.
+3. Detailed requirements for external data import, reusable mappings, templates, and supplementary imported information.
+4. The effects of record correction, removal, permanent deletion, restoration, and import operations on intelligence findings and supporting evidence.
 
-Archive integrity, correction, duplicate detection, and reconciliation have been explored at the capability level. Their remaining open questions should be addressed when defining the relevant detailed requirements rather than prematurely resolving implementation or interface decisions.
+Archive integrity, correction, duplicate detection, reconciliation, backup, restoration, export, and import have been explored at the capability level. Their remaining open questions should be addressed when defining the relevant detailed requirements rather than prematurely resolving implementation or interface decisions.
 
 ---
 
@@ -835,3 +1303,4 @@ Archive integrity, correction, duplicate detection, and reconciliation have been
 - Initial decomposition checkpoint recorded November 20, 2026.
 - Archive integrity, correction, duplicate detection, and reconciliation discovery checkpoint recorded November 26, 2026.
 - Work duplicate detection, review, merge, and history discovery checkpoint recorded November 28, 2026.
+- Backup, restoration, export, import, and data portability discovery checkpoint recorded December 7, 2026.
