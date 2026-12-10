@@ -1,8 +1,8 @@
 # WASABI 2.0 — Product Vision & Discovery Design
 
-**Document status:** Working draft  
-**Purpose:** Capture the intended direction, product philosophy, discovery capabilities, decisions, and open questions for WASABI 2.0.  
-**Approach:** Collaborative product investigation. No implementation commitments are implied unless explicitly identified.
+**Document status:** Working planning document — product direction and initial capability scope established; detailed requirements remain in progress  
+**Purpose:** Capture the intended direction, product philosophy, discovery capabilities, established decisions, scope boundaries, emerging directions, and open questions for WASABI 2.0.  
+**Approach:** Collaborative product investigation. Approved 2.0 scope and established decisions are distinguished from detailed exploration, emerging directions, proposals, and unresolved questions. This document describes product intent and does not prescribe implementation, technology, architecture, or specific interface designs unless explicitly identified.
 
 ---
 
@@ -19,7 +19,7 @@ The existing application provides a foundation for:
 - Presenting explainable interpretations of a user's media preferences.
 - Preserving and restoring the archive through portable data export and import.
 
-WASABI 2.0 is an opportunity to evolve the product beyond its original identity as a media-tracking application.
+WASABI 2.0 is an opportunity to evolve the product beyond its original identity as a media-tracking application. It builds on the useful foundations of the existing application while establishing a more deliberate product model around the archive, intelligence derived from it, and recommendations informed by that intelligence.
 
 ## 1.1 Why 2.0?
 
@@ -36,28 +36,30 @@ Examples of the desired experience:
 - Recognizing that preferences have changed over time.
 - Understanding why an unusual or unexpected work received an exceptionally high or low evaluation.
 - Finding connections between different forms of media that conventional categorization would miss.
+- Discovering characteristics associated with both favorable and unfavorable experiences.
+- Using those discoveries to identify movies outside the archive that the user might enjoy, with an explanation of why they may be a good fit.
 
 WASABI should be able to surprise someone without making things up.
 
 ## 1.2 Intended Product Direction
 
-WASABI 2.0 should combine three complementary directions:
+WASABI 2.0 is built around three complementary product pillars:
 
-**A. Mature personal archive — foundation**
+**A. Archive**
 
-A reliable, flexible, and polished record of what someone has experienced, how they evaluated it, and what they thought about it.
+A reliable, flexible, and user-controlled record of the Works someone has experienced and their individual Experiences with those Works. The archive preserves evaluations, personal responses, and the history of those experiences.
 
-**B. Taste-intelligence platform — centerpiece**
+**B. Discovery**
 
-A more capable system for discovering, investigating, and explaining patterns in the user's archive.
+An intelligence system that investigates the archive to uncover meaningful patterns in the user's tastes and experiences. It identifies affinities, relationships, changes over time, and exceptions, combining these perspectives when doing so produces additional insight. Discoveries must be grounded in evidence and explainable to the user.
 
-**C. Personal media companion — extension**
+**C. Recommendation**
 
-Selected capabilities that use the archive's insights to help users explore their interests and make informed media choices. The initial 2.0 direction includes recommending new-to-the-archive movies based on the user's established affinities, with explanations grounded in supporting evidence.
+A capability that uses established discoveries, particularly learned affinities, to identify movies outside the user's archive that they may enjoy. Recommendations must account for positive and negative preferences and explain their supporting evidence.
 
-The intended balance is a mature archive and intelligence platform, with selected elements of a personal media companion.
+These pillars form a connected product experience. The Archive provides the evidence, Discovery develops an understanding of the user's tastes, and Recommendation uses that understanding to help the user explore movies they might love.
 
-The archive supports the intelligence system. The intelligence system is the defining product experience. Companion capabilities are a natural extension rather than the primary identity.
+The three pillars are complementary parts of one product, rather than independent products or a hierarchy in which one is merely an optional extension. Each has an explicit role in the initial 2.0 product direction.
 
 ---
 
@@ -76,21 +78,27 @@ WASABI should distinguish between:
 
 A discovery must be grounded in actual archive evidence.
 
+The system must also distinguish the user's recorded experience from information about the Work itself. A Work's characteristics may help explain a user's response, but those characteristics do not independently establish that the user liked, disliked, enjoyed, or was engaged by the Work.
+
 ## 2.2 Explainability
 
 WASABI should show users why it reached a conclusion.
 
-Where appropriate, discoveries should expose:
+Where appropriate, discoveries and recommendations should expose:
 
-- Contributing entries.
-- Relevant ratings and dimensions.
+- Contributing Works and Experiences.
+- Relevant evaluations and dimensions.
 - Relevant characteristics or categories.
-- Sample size.
+- The number and coverage of supporting records.
 - Data sufficiency.
-- Strength of the observed association.
-- Uncertainty and limitations.
+- The strength of an observed association.
+- The distinction between association strength and confidence.
+- Relevant uncertainty and limitations.
+- The relationship between a conclusion and its underlying evidence.
 
 Opaque scores or unsupported conclusions should not be presented as established facts.
+
+Explainability is an approved 2.0 capability. The extent and detail of evidence inspection may differ between capability areas, but users should be able to understand the basis of important discoveries and recommendation rationales.
 
 ## 2.3 Observation is not interpretation
 
@@ -102,11 +110,24 @@ An interpretation is a hypothesis about what an observed pattern means, not nece
 
 WASABI should be able to say what it sees, show why it sees it, and invite the user to decide what it means.
 
+The system must distinguish:
+
+- An individual observation.
+- A recurring or measurable pattern.
+- An interpretation of that pattern.
+- A finding that meets the relevant evidence requirements to be presented as established.
+
+These distinctions are important across all four discovery families and in recommendation explanations.
+
 ## 2.4 Preserve the user's interpretive authority
 
 WASABI may identify patterns and propose explanations, but the user remains the authority on their own experience and preferences.
 
 The system should not present psychological conclusions or definitive explanations of someone's taste without sufficient evidence and user context.
+
+Users must retain control over their own archive records and the ability to inspect, correct, and manage important information about individual Works. This authority does not mean that every analytical conclusion requires user approval before it can be presented. WASABI must be capable of independently investigating the archive and explaining its findings.
+
+Substantive user feedback intended to confirm, reject, or refine discovery-family conclusions is a future 2.x capability. Basic discovery-management actions, such as saving, dismissing, or marking a discovery as interesting, are organizational controls and do not constitute analytical feedback.
 
 ## 2.5 Avoid redundant concepts and terminology
 
@@ -115,6 +136,10 @@ Discoveries should not automatically become new Traits, Designations, or Identit
 Some findings may be temporary observations, unusual relationships, changes over time, exceptions, or questions worth investigating.
 
 The existing conceptual vocabulary should be evaluated for usefulness rather than expanded for its own sake.
+
+The four discovery families—Affinity, Relationships, Evolution, and Exceptions—represent distinct analytical responsibilities. Cross-family synthesis connects their findings but is not an additional discovery family.
+
+Existing v1 concepts and systems should be evaluated as potential foundations or useful terminology, not automatically treated as equivalent to the 2.0 discovery model.
 
 ## 2.6 Archive Completeness and Historical Data
 
@@ -131,64 +156,82 @@ Archive completeness should therefore be considered when evaluating:
 - Average scores and scoring distributions.
 - Positive and negative affinities.
 - Comparisons between media types, genres, and periods.
-- Relationships among works and characteristics.
+- Relationships among Works and characteristics.
 - Changes in preferences over time.
 - The strength and reliability of discoveries.
+- The evidence supporting recommendation matches and mismatches.
 
 WASABI should be transparent about missing information, score coverage, and other limitations that affect its conclusions.
 
 **Current archive remediation**
 
-The user is actively reviewing historical entries that were imported with incomplete scoring information. At the time of this document update, three of the five archive pages have entirely empty scores. This is a current snapshot of the archive and may change as historical remediation continues. Newer entries maintained in personal spreadsheets also need to be reconciled with the database.
+Historical archive remediation is an active archive-maintenance concern. Existing records may need corrections or completion where information was missing, incorrectly imported, or recorded inaccurately. Newer entries maintained outside the database may also need to be reviewed and reconciled with the archive.
 
-This work is an active archive-maintenance concern, rather than merely a hypothetical future migration project.
+The exact state of this work changes over time and should not be represented by a permanent numerical snapshot in this planning document.
 
-The immediate goal is to improve the reliability and coverage of the existing archive while continuing to define the future product.
+This work improves the reliability and coverage of the current archive. It is distinct from defining the full future import capabilities of WASABI 2.0.
+
+**Historical remediation and correction**
+
+Users must be able to correct incomplete or inaccurate information in existing Work and Experience records. Corrections should preserve the distinction between the information's effective historical context and when the correction was recorded, where that distinction is relevant.
+
+Historical remediation may involve reviewing existing records, correcting missing or inaccurate information, and carefully reconciling a known external record against an existing archive record.
 
 **External data import and reconciliation**
 
-WASABI 2.0 will support importing externally maintained data into the archive through a controlled, review-based workflow.
+Comprehensive external-data import is not an approved baseline 2.0 requirement. Broad workflows for importing arbitrary external collections, introducing large numbers of new Works and Experiences, mapping external schemas, and reconciling entire datasets are deferred to future 2.x development.
 
-External data import and reconciliation serve related but distinct purposes:
+A narrower form of existing-record reconciliation has been explored as a possible 2.0 direction:
 
-- **External data import** allows users to bring information from supported external formats and sources into WASABI. Imports may introduce new Works and Experiences as well as propose changes to existing archive records.
-- **Reconciliation** compares external information against existing archive records and presents potential differences for user review. It focuses on maintaining and improving records already represented in the archive.
+- The WASABI archive remains authoritative until the user accepts a proposed external change.
+- External information is compared with an existing archive record rather than automatically replacing it.
+- The user reviews and decides whether a proposed change should be applied.
+- Matching uncertainty must be respected.
+- The process must avoid unintended duplicates or loss of information.
+- Discovery and import of entirely new records are not part of this narrower reconciliation model.
 
-Both workflows must preserve the user's authority over the archive. Incoming information must not silently overwrite existing values, create unintended duplicates, or discard information that WASABI cannot represent natively. Matching, mapping, conflicts, and proposed changes must be available for user review before they are applied.
+The precise scope, supported inputs, matching rules, review experience, and safeguards for this narrower capability remain to be established during CA-01 decomposition. It must not be treated as a commitment to comprehensive external import.
 
-Import functionality is distinct from WASABI backup restoration and re-importing data previously exported by WASABI. These workflows serve different purposes and must retain their respective safeguards and history.
+**Backup restoration is a separate workflow**
 
-Archive remediation and external data import remain distinguishable: remediation improves the current dataset, while import provides a repeatable way to introduce and maintain information from external sources.
+Restoring a WASABI backup is distinct from importing externally maintained data or reconciling an external record against the archive.
+
+Backup and restoration preserve or recover the user's WASABI archive. They must not be treated as general-purpose import or reconciliation mechanisms. The initial 2.0 scope requires reliable backup and full archive restoration, while selective restoration and more elaborate recovery workflows are deferred to future 2.x development.
 
 ## 2.7 Distinguish Evaluation, Enjoyment, and Engagement
 
-WASABI should not assume that a user's evaluation of a work is equivalent to how much they enjoyed experiencing it.
+WASABI should not assume that a user's evaluation of a Work is equivalent to how much they enjoyed experiencing it.
 
-These are related, but potentially distinct aspects of a media experience:
+These are related, but distinct aspects of a media Experience:
 
-- **Evaluation:** How the user assesses the work's qualities, execution, and overall merit.
-- **Enjoyment:** How much the user actually enjoyed the experience.
-- **Engagement:** How strongly the work held the user's attention or drew them into the experience. A work may be highly engaging without being particularly enjoyable, just as an enjoyable experience does not necessarily demand sustained attention.
+- **Evaluation:** How the user assesses the Work's qualities, execution, and overall merit.
+- **Enjoyment:** How much the user actually enjoyed the Experience.
+- **Engagement:** How strongly the Work held the user's attention or drew them into the Experience. A Work may be highly engaging without being particularly enjoyable, just as an enjoyable Experience does not necessarily demand sustained attention.
 
 These dimensions may reinforce one another, but they can also diverge.
 
-A user may highly appreciate a work's writing, creativity, or artistic execution without particularly enjoying it. Conversely, a work may provide an exceptionally enjoyable experience without receiving equally high evaluations across other dimensions.
+A user may highly appreciate a Work's writing, creativity, or artistic execution without particularly enjoying it. Conversely, a Work may provide an exceptionally enjoyable Experience without receiving equally high evaluations across other dimensions.
 
 WASABI should preserve these distinctions rather than assume that one measurement can reliably represent the others.
 
-Enjoyment is considered a valuable potential scoring dimension, but its precise role in the scoring system remains to be investigated.
+Evaluation is part of the established Experience model. Enjoyment and engagement are recognized as distinct and potentially valuable aspects of personal response. Their precise measurement and capture remain open design questions; the initial 2.0 scope does not require an extensive enjoyment or engagement measurement system.
 
-Historical entries must not be assigned inferred enjoyment scores merely because existing evaluations are high or low.
+Where enjoyment or engagement information is available, the intelligence system may investigate it independently of evaluation. Missing historical enjoyment or engagement information must remain unknown.
 
-### 2.8 Data Ownership, Mutability, and Reinterpretation
+Historical entries must not be assigned inferred enjoyment or engagement values merely because existing evaluations are high or low.
+
+## 2.8 Data Ownership, Mutability, and Reinterpretation
 
 - The user's archive is user-owned and user-managed. Users must retain the ability to correct, revise, update, and remove their own data.
-- Archive entries and evaluations are not immutable. Scores, written reflections, and other recorded information may change as users reconsider their experiences or their tastes evolve.
-- WASABI must accommodate changing information and reassess any analyses, interpretations, discoveries, relationships, and other derived outputs affected by those changes.
-- WASABI should remain faithful to the chronology of recorded activity and subsequent revisions. A change to an existing entry must not misrepresent when the original activity occurred or when the information was revised.
-- Corrections and revisions should not leave outdated information permanently influencing current analysis. Historical information may remain useful for understanding how an entry or evaluation changed, but should not be confused with the current authoritative state.
-- The application must be flexible enough to accommodate changing information regardless of its cause, without requiring users to preserve mistakes or outdated interpretations.
-- WASABI's analytical outputs should be treated as dynamic interpretations of the current archive, not immutable historical records. When underlying evidence changes, WASABI should reassess and update or withdraw affected interpretations. Maintaining a detailed historical record of superseded discoveries is not a core requirement; the current analysis and its supporting evidence take priority.
+- Work and Experience records are not immutable. Work information, Experience details, evaluations, and personal response information may change as users correct mistakes or reconsider their experiences.
+- WASABI must preserve the distinction between a correction to previously recorded information and a reassessment that reflects a changed opinion or interpretation.
+- The archive is the authoritative record of the user's Works, Experiences, and personal information. Analytical findings, affinities, relationships, and other intelligence outputs are derived from a particular saved state of that archive and its supporting information.
+- WASABI must remain faithful to the chronology of recorded activity and subsequent revisions. A change to an existing record must not misrepresent when the original activity occurred or when the information was revised.
+- Corrections and revisions must not leave outdated information permanently influencing current analysis after the user has refreshed the derived intelligence. Historical information may remain useful for understanding how a record or evaluation changed, but should not be confused with the current authoritative state.
+- The application must be flexible enough to accommodate changing information without requiring users to preserve mistakes or outdated interpretations.
+- Analytical outputs should be treated as evidence-supported interpretations of a particular archive state, not immutable facts. When underlying evidence changes, updated results may become available for the user to generate through the intelligence refresh process.
+- Existing analytical results remain available until the user chooses to refresh. An archive change indicates that newer results are available; it does not, by itself, mean the previously generated results are necessarily wrong.
+- The detailed history and lifecycle management of superseded discoveries should remain proportionate to the initial 2.0 scope. Comprehensive finding version histories and advanced dependency management are future 2.x considerations.
 
 ---
 
@@ -206,16 +249,19 @@ A more capable model introduces a feedback loop:
 
 The collaborative model offers greater interpretive depth but also introduces additional product and architectural scope.
 
+WASABI 2.0 must establish the independent analytical capability and explainability necessary for the product to provide value without requiring users to participate in a continuous feedback process. More sophisticated collaboration can build on that foundation in future releases.
+
 ## 3.1 Core Principles
 
 1. WASABI must independently analyze the user's archive without requiring user intervention.
-2. Every discovery must be inspectable and explainable, with its supporting evidence and reasoning available to the user.
-3. WASABI 2.0 should establish explainability as a core capability. Users should be able to understand how and why a discovery was produced.
-4. Future versions should allow users to respond to discoveries by confirming, rejecting, correcting, or commenting on interpretations.
-5. User feedback must be preserved separately from the original archive evidence.
-6. WASABI may eventually use user feedback to refine future interpretations and analysis, provided that process remains transparent.
+2. Every important discovery must be inspectable and explainable, with its supporting evidence and reasoning available to the user.
+3. Explainability is a core 2.0 capability. Users should be able to understand how and why a discovery was produced.
+4. Users should be able to manage discoveries through basic organizational controls, including saving, dismissing, and marking discoveries as interesting.
+5. Substantive user feedback on discoveries—such as confirming, rejecting, correcting, or commenting on interpretations—is deferred to future 2.x development.
+6. User feedback, when introduced, must be preserved separately from the original archive evidence.
+7. WASABI may eventually use substantive user feedback to refine future interpretations and analysis, provided that process remains transparent.
 
-Explainability is a core capability of WASABI 2.0. Substantive user feedback and feedback-driven learning are intended as future collaborative capabilities beyond the initial 2.0 scope. Optional discovery-management controls, such as dismissing, saving, and marking discoveries as interesting, are separate 2.0 capabilities and do not constitute analytical feedback.
+Explainability is a core capability of WASABI 2.0. Substantive user feedback and feedback-driven learning are intended as future collaborative capabilities beyond the initial 2.0 scope. Optional discovery-management controls are separate 2.0 capabilities and do not constitute analytical feedback.
 
 Collaboration should deepen or clarify discoveries, not compensate for weak analysis.
 
@@ -223,15 +269,15 @@ It should not turn ordinary archive use into a questionnaire or require addition
 
 ## 3.2 Three Levels of Collaboration
 
-| Level      | Capability                                                         | Scope      |
-| ---------- | ------------------------------------------------------------------ | ---------- |
-| 1. Explain | Show evidence, confidence, and contributing entries                | WASABI 2.0 |
-| 2. Respond | Allow users to confirm, reject, correct, or comment on discoveries | Future 2.x |
-| 3. Learn   | Incorporate user feedback into future analysis and interpretations | Future 2.x |
+| Level                | Capability                                                                                                                        | Scope      |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1. Explain           | Show evidence, reasoning, uncertainty, and contributing Works or Experiences                                                      | WASABI 2.0 |
+| 2. Organize          | Allow users to save, dismiss, or mark discoveries as interesting without changing the analysis                                    | WASABI 2.0 |
+| 3. Respond and learn | Allow users to confirm, reject, correct, or comment on discoveries and potentially incorporate that feedback into future analysis | Future 2.x |
 
 These levels do not need to be implemented simultaneously.
 
-The recommended progression is to establish independent discovery and explainability before investing in sophisticated feedback-driven intelligence.
+The recommended progression is to establish independent discovery, explainability, and basic discovery management before investing in sophisticated feedback-driven intelligence.
 
 ## 3.3 Separate Evidence Sources
 
@@ -239,36 +285,44 @@ WASABI should distinguish between:
 
 **Archive evidence**
 
-What the user consumed, recorded, scored, and wrote about.
+What the user experienced, recorded, evaluated, and wrote about.
+
+**Work information**
+
+What is known or asserted about the Work itself, including descriptive metadata, characteristics, and other information obtained from external sources or developed through WASABI's interpretation.
 
 **User insight**
 
-What the user explicitly says about their own preferences, experiences, and interpretations.
+What the user explicitly says about their own preferences, experiences, and interpretations beyond the information already represented in the archive.
 
 For example:
 
-WASABI discovers that highly rated works frequently involve isolation.
+WASABI discovers that highly evaluated Works frequently involve isolation.
 
-The user responds:
+The user later responds:
 
 "I don't think it's isolation itself. I like the feeling of being alone in an unfamiliar place and having to figure things out."
 
-That response is valuable information, but it should not retroactively rewrite the original evidence or discovery.
+That response is valuable information, but it should not retroactively rewrite the original archive evidence or silently transform the original discovery into a different conclusion.
 
-The system should preserve the distinction between the original observation and the user's subsequent interpretation.
+The system should preserve the distinction between the original observation, the evidence supporting it, and the user's subsequent interpretation.
+
+Substantive user insight of this kind is a future collaborative capability. The initial 2.0 product must nevertheless preserve the conceptual distinction so that future feedback can be incorporated without conflating it with original archive evidence.
 
 ## 3.4 Collaboration Should Be Evidence-Driven
 
-Potential interactions include:
+Potential future interactions include:
 
 - Confirming whether a discovery resonates.
 - Rejecting an interpretation while retaining the underlying observation.
 - Correcting an inferred characteristic.
-- Explaining why certain works were evaluated differently.
-- Identifying which characteristics contributed to an experience.
+- Explaining why certain Works were evaluated differently.
+- Identifying which characteristics contributed to an Experience.
 - Providing context that the archive alone cannot establish.
 
 WASABI should involve the user when doing so meaningfully improves understanding, rather than asking questions merely because it can.
+
+For the initial 2.0 scope, users must be able to correct their own archive records and inspect, correct, or exclude important information about individual Works. Those actions are not the same as providing substantive feedback on a discovery-family conclusion. The latter remains deferred to 2.x.
 
 ### Shared Evidence Foundation and Cross-Family Synthesis
 
@@ -276,14 +330,14 @@ WASABI's discovery families should operate as distinct analytical perspectives o
 
 **Shared Evidence Foundation**
 
-WASABI should maintain a common, provenance-aware understanding of the user's archive and recorded experiences.
+WASABI should maintain a common, provenance-aware understanding of the user's archive and recorded Experiences.
 
 This foundation should make relevant evidence available to all four discovery families, including:
 
-- Information about individual works and their established characteristics.
-- The user's recorded evaluations, enjoyment, engagement, and personal observations, where available.
+- Information about individual Works and their established characteristics.
+- The user's recorded evaluations and personal response information, including enjoyment or engagement where available.
 - Historical archive activity and changes over time.
-- Established relationships and other relevant connections between works.
+- Established relationships and other relevant connections between Works.
 - The origins, reliability, limitations, and uncertainty associated with available information.
 
 Evidence should retain its provenance and limitations as it moves between analytical contexts. Missing information, conflicting sources, and uncertain interpretations must remain distinguishable from established facts.
@@ -296,12 +350,12 @@ Each discovery family retains its own analytical responsibilities, reasoning, an
 
 The same evidence may be relevant to multiple families, but each family must interpret it according to its own purpose.
 
-For example, evidence that a work features isolation might contribute to:
+For example, evidence that a Work features isolation might contribute to:
 
-- **Affinity:** Investigating whether the user tends to enjoy works featuring isolation.
-- **Relationships:** Investigating whether works featuring isolation share other meaningful characteristics or connections.
-- **Evolution:** Investigating whether works featuring isolation have become more prominent in the user's archive over time.
-- **Exceptions:** Investigating whether an individual work featuring isolation received an unexpectedly different evaluation or response.
+- **Affinity:** Investigating whether the user tends to respond favorably or unfavorably to Works featuring isolation.
+- **Relationships:** Investigating whether Works featuring isolation share other meaningful characteristics or connections.
+- **Evolution:** Investigating whether Works featuring isolation have become more or less prominent in the user's archive over time.
+- **Exceptions:** Investigating whether an individual Work featuring isolation received an unexpectedly different evaluation or response.
 
 These are distinct questions supported by overlapping evidence. One family's conclusion must not automatically become another family's conclusion.
 
@@ -314,6 +368,7 @@ However, a finding from another family must not be treated as an independently e
 WASABI must preserve the distinction between:
 
 - Original archive evidence.
+- Work information and characteristics, including their provenance and uncertainty.
 - Evidence-informed findings established by an individual discovery family.
 - Additional supporting context contributed by findings from other families.
 - New conclusions produced through cross-family synthesis.
@@ -330,7 +385,7 @@ Cross-family synthesis is an overarching capability of the intelligence system, 
 
 **Emergent Discoveries**
 
-In addition to combining existing findings, WASABI should be capable of identifying genuinely emergent discoveries: insights that arise from the interaction of multiple analytical perspectives and could not be established by any one family independently.
+In addition to combining existing findings, WASABI should be capable of identifying emergent discoveries: insights that arise from the interaction of multiple analytical perspectives and could not be established by any one family independently.
 
 An emergent discovery must still be supported by identifiable evidence and explainable reasoning. Combining multiple perspectives does not automatically increase confidence or establish significance.
 
@@ -340,11 +395,11 @@ WASABI should make it possible to inspect the contributing findings, their under
 
 For the initial 2.0 scope:
 
-- All four discovery families should draw from the shared evidence foundation.
-- Each family should establish its own conclusions according to its analytical responsibilities.
+- All four discovery families draw from the shared evidence foundation.
+- Each family establishes its own conclusions according to its analytical responsibilities.
 - Established findings from other families may contribute additional supporting context.
 - Cross-family synthesis may combine independently established findings into unified discoveries.
-- WASABI may identify emergent discoveries arising from interactions between multiple families.
+- Straightforward emergent discoveries may arise from interactions between multiple families where the supporting evidence and reasoning can be clearly explained.
 - Evidence provenance, uncertainty, and the distinction between evidence and interpretation must remain traceable.
 
 Building new conclusions through extended chains of other families' findings, where those conclusions depend on multiple layers of derived findings rather than direct supporting evidence, is not an established 2.0 requirement. This more extensive form of analytical dependency may be investigated in future development.
@@ -355,93 +410,103 @@ The purpose of cross-family collaboration is to produce more complete and meanin
 
 WASABI's understanding of the archive should evolve as new evidence becomes available. Discoveries should not be treated as permanent conclusions that remain valid regardless of subsequent changes to the archive or its interpretation.
 
-**Discoveries as Living Interpretations**
+**Discoveries as Evidence-Supported Interpretations**
 
-Discoveries represent WASABI's current evidence-supported understanding of the archive. Their conclusions may change as the available evidence changes, new patterns emerge, or previously established interpretations are reassessed.
+Discoveries represent WASABI's current evidence-supported understanding of the archive at the time the intelligence was last refreshed.
 
-When new evidence changes the meaning or validity of an existing discovery, WASABI should revisit that discovery even when the original work or evidence that produced it has not changed.
+Their conclusions may change as the archive changes, Work information is corrected or updated, or the user revises Experience evaluations and other recorded information.
 
-For example, an entry initially identified as an exception may no longer be unusual after additional works establish a broader pattern. Similarly, new evidence elsewhere in the archive may reveal that an earlier discovery was incomplete or that its significance has changed.
+For example, an entry initially identified as an exception may no longer be unusual after additional Works establish a broader pattern. Similarly, new evidence elsewhere in the archive may reveal that an earlier discovery was incomplete or that its significance has changed.
 
-WASABI should be able to revise, qualify, or withdraw discoveries when their original conclusions are no longer supported.
+WASABI should be able to revise, qualify, or withdraw discoveries when a refreshed analysis shows that their original conclusions are no longer supported.
 
-The original evidence and history of a discovery must remain traceable even when its current interpretation changes.
+The evidence and reasoning behind the currently presented discoveries must remain inspectable. Comprehensive historical versioning of every superseded discovery is not a baseline 2.0 requirement.
 
-**Hybrid Reassessment Model**
+**User-Triggered Batch Refresh**
 
-WASABI should use a hybrid approach to keeping its analysis current.
+The 2.0 product model is based on user-triggered reassessment of the intelligence derived from the archive.
 
-This should combine:
+When relevant archive information or supporting Work information changes, WASABI should indicate that updated analytical results are available. This indication does not mean that existing results are necessarily wrong or unusable; it means they reflect an earlier saved state.
 
-- **Event-driven reassessment:** Meaningful changes to archive evidence, work information, or established findings should trigger targeted reassessment of affected analysis and discoveries.
-- **Cross-family investigation:** When a new or changed finding may be relevant to other discovery families, WASABI should investigate whether it contributes to additional findings or meaningful cross-family synthesis.
-- **Periodic broader reassessment:** WASABI should periodically reconsider the archive more broadly to identify patterns, connections, and emergent discoveries that targeted reassessment may not reveal.
+The user decides when to refresh the intelligence.
 
-These approaches serve complementary purposes. Event-driven reassessment responds efficiently to known changes, while broader reassessment allows WASABI to identify insights that may emerge from the archive as a whole.
+A refresh should:
 
-**Incremental Analysis**
+- Use the latest saved archive information available at the time the refresh is performed.
+- Reassess the analytical outputs that belong to the intelligence experience.
+- Update or withdraw findings that are no longer supported.
+- Make the resulting outputs available as a coherent set derived from the same underlying archive state.
+- Preserve the existing results until the user chooses to perform the refresh.
 
-Reassessment should be incremental whenever practical. WASABI should identify which evidence, findings, and discoveries are affected by a meaningful change rather than repeatedly performing comprehensive analysis when the underlying evidence has not changed.
+The user should not be required to select individual findings or determine which analytical families need reassessment. The refresh is a batch operation from the user's perspective.
 
-However, incremental processing must not prevent broader investigation when new evidence may change the interpretation of existing patterns or reveal relationships that were not previously apparent.
+**Shared Archive Snapshot**
 
-The system should avoid redundant analysis while maintaining the ability to reconsider earlier conclusions when warranted.
+All analytical outputs presented together as the current intelligence experience must reflect the same underlying saved archive state.
 
-**Automatic Analysis Management**
+WASABI must not present a mixture in which some families reflect newer archive information while others still reflect an older state, without clearly communicating that inconsistency.
 
-WASABI should manage the timing and frequency of reassessment automatically. Users should not be required to configure analysis schedules, determine which findings need reconsideration, or manually initiate routine reassessment.
+The system should be able to identify whether the currently available intelligence reflects the latest saved archive state and whether newer results are available.
 
-The system should communicate its analytical status at an appropriate level of detail, including:
+The archive remains authoritative. Intelligence outputs are derived from a particular archive snapshot and must not be treated as a second authoritative record of the user's experiences.
 
-- Whether its current analysis is up to date.
-- Whether reassessment is in progress.
-- Whether meaningful changes have occurred since the last broader reassessment.
-- When the most recent broader reassessment occurred.
+**Reassessment and Internal Processing**
 
-This information should provide transparency without requiring users to understand or manage internal processing details.
+The user-facing model is user-triggered batch refresh. This does not prescribe how WASABI performs the work internally.
 
-**Reassessment and Discovery History**
+Caching, precomputation, incremental calculations, and other internal optimizations may be used where they preserve the agreed product behavior:
 
-When a discovery is reassessed, WASABI should preserve enough history to make its evolution understandable.
+- Archive changes make updated results available.
+- Existing intelligence remains available until the user chooses to refresh.
+- A refresh uses the latest saved archive state.
+- The current intelligence outputs presented together reflect a consistent archive snapshot.
 
-Users should be able to distinguish the current interpretation from earlier conclusions and understand when and why a discovery changed, was qualified, or was withdrawn.
+Automatic event-driven publication of new findings, scheduled broader reassessment, and sophisticated dependency-based reassessment are not baseline 2.0 requirements.
 
-Changes to a discovery's current status must not erase the evidence or reasoning that supported its earlier interpretation.
+**Recommendation Generation Is Separate**
+
+Recommendation generation is a separate capability from intelligence reassessment.
+
+The intelligence refresh updates the archive-derived findings and affinities. Recommendation generation consumes the latest available intelligence when recommendations are requested or otherwise generated through the recommendation capability.
+
+Generating recommendations is not automatically coupled to every intelligence refresh. The detailed recommendation-generation and refresh workflow remains subject to the CA-13 requirements and its open questions.
 
 **Scope Direction**
 
-For 2.0, ongoing reassessment should be a core capability of the intelligence system rather than an optional maintenance activity.
+For 2.0, the intelligence lifecycle must provide a clear and reliable way for users to refresh derived intelligence when archive changes make updated results available.
 
-WASABI should proactively revisit affected discoveries as its understanding of the archive evolves, combining targeted reassessment with periodic broader investigation. The exact processing mechanisms, frequency, and technical implementation remain subjects for later design investigation.
-
----
+The product model is deliberately simpler than a continuously and automatically reassessed intelligence system. More sophisticated dependency tracking, granular automatic reassessment, background scheduling, and comprehensive finding-version management remain future 2.x possibilities.
 
 # 4. Discovery Families
 
-Four discovery families have been identified as candidates for WASABI 2.0:
+Four discovery families form the analytical foundation of WASABI 2.0:
 
 1. Affinity
 2. Relationships
 3. Evolution
 4. Exceptions
 
-All four are considered worthy of investigation, but none receives automatic inclusion simply because it has been named.
+All four families are part of the approved initial 2.0 capability scope. They have distinct analytical responsibilities and contribute to a unified discovery experience.
 
-Each family must earn its place by demonstrating that it can produce useful, interesting, distinct, and evidence-supported discoveries.
+Their inclusion in the 2.0 scope does not mean that every possible analytical technique, visualization, or advanced capability described during exploration is required for the initial release. Each family has a bounded core responsibility, with more sophisticated extensions reserved for future 2.x development.
 
-## 4.1 Evaluation Criteria
+The families are conceptually distinct but interconnected. They should use a shared evidence foundation without duplicating evidence or treating one family's conclusions as automatically established by another.
 
-Each family should be investigated against common standards.
+## 4.1 Discovery Quality Criteria
 
-| Criterion        | Question                                                                      |
-| ---------------- | ----------------------------------------------------------------------------- |
-| Discoverability  | Can it reveal something the user might not have noticed independently?        |
-| Evidence         | Can WASABI show exactly what supports the discovery?                          |
-| Interpretability | Can it explain the finding clearly?                                           |
-| Reliability      | Can it distinguish meaningful patterns from coincidence or insufficient data? |
-| Distinctiveness  | Does it offer something the other families do not already cover?              |
+Each family and its individual findings should be evaluated against common standards.
 
-The families should also be evaluated for overlap, data requirements, implementation complexity, and the value they provide to the overall product.
+| Criterion        | Question                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| Discoverability  | Can it reveal something the user might not have noticed independently?                               |
+| Evidence         | Can WASABI show what supports the discovery?                                                         |
+| Interpretability | Can it explain the finding clearly?                                                                  |
+| Reliability      | Can it distinguish meaningful patterns from coincidence or insufficient data?                        |
+| Distinctiveness  | Does it provide a useful analytical perspective without duplicating another family's responsibility? |
+
+The families should also be evaluated for overlap, evidence requirements, dependencies, and the value they provide to the overall product.
+
+These criteria guide the quality of discoveries. They are not a further gate for deciding whether the four approved families belong in WASABI 2.0.
 
 ## 4.2 Discovery Value: Revelation and Confirmation
 
@@ -480,7 +545,7 @@ WASABI should seek to expand the user's understanding, not merely reinforce it.
 
 **Central question: What do I consistently respond to?**
 
-Affinity investigates characteristics and qualities associated with how users evaluate their media experiences.
+Affinity investigates characteristics and qualities associated with how users evaluate, enjoy, and engage with their media Experiences.
 
 It should identify more than genre preferences or simple averages.
 
@@ -490,42 +555,42 @@ A basic discovery might be:
 
 A more meaningful discovery might be:
 
-"Across several media types, you tend to rate stories highly when they involve isolation, constrained environments, and gradually revealing an unfamiliar system."
+"Across several media types, you tend to rate Works highly when they involve isolation, constrained environments, and gradually revealing an unfamiliar system."
 
 The second discovery is more interesting because it attempts to identify underlying characteristics rather than restating conventional categories.
+
+Affinity is the primary intelligence foundation for the initial movie recommender. The recommender must use learned affinities rather than relying only on genre matching or hand-authored rules.
 
 ## 5.1 Two Sources of Affinity Discovery
 
 ### A. Known dimensions
 
-Affinity 2.0 should investigate both characteristics already measured by the application and previously unmeasured characteristics that can be identified through the shared, enriched understanding of archived works.
+Affinity 2.0 should investigate both characteristics already measured by the application and characteristics that can be established through the shared understanding of archived Works.
 
-Both structured and unstructured archive data may contribute to Affinity analysis. WASABI should not be limited to predefined scoring dimensions or characteristics explicitly categorized by the user.
+Both structured and unstructured archive information may contribute to Affinity analysis. WASABI should not be limited to predefined scoring dimensions or characteristics explicitly categorized by the user.
 
-Affinity 2.0 should draw on the shared evidence foundation established for WASABI, including both user-provided archive information and the enriched understanding of individual works.
+Affinity should draw on the shared evidence foundation established for WASABI, including user-provided archive information and sufficiently supported information about individual Works.
 
-This allows Affinity to investigate associations between the user's responses and characteristics that may not be explicitly recorded in the archive but can be established through reliable information about the works themselves.
+This allows Affinity to investigate associations between the user's responses and characteristics that may not be explicitly recorded by the user but can be established from available Work information.
 
-External information must retain its source attribution, relevant reliability, and uncertainty. WASABI-inferred characteristics must remain distinguishable from user-identified characteristics and externally asserted information.
+External information must retain its source attribution and relevant uncertainty. WASABI-inferred characteristics must remain distinguishable from user-identified characteristics and externally asserted information.
 
-Affinity must not treat an inferred characteristic as an established fact merely because it is available in the enriched profile. Its conclusions must remain proportionate to the underlying evidence and its limitations.
+Affinity must not treat an inferred characteristic as an established fact merely because it is available in a Work Profile. Its conclusions must remain proportionate to the underlying evidence and its limitations.
 
 Examples:
 
 - Users consistently rate atmosphere higher than pacing.
 - Games with strong progression systems receive higher gameplay scores.
-- Highly rated films tend to score well in writing and creativity regardless of genre.
+- Highly evaluated films tend to score well in writing and creativity regardless of genre.
 - Evaluations of a particular dimension change over time.
-
-This is the more immediately measurable capability.
 
 Existing scoring dimensions provide structured evidence, but analysis must account for missing scores, sample sizes, media-type differences, and other limitations.
 
-**### B. Previously unmeasured characteristics**
+### B. Characteristics beyond existing scoring dimensions
 
-WASABI should be capable of identifying previously unmeasured characteristics using the shared understanding of archived works, including descriptive profiles and structured characteristics established through content enrichment.
+WASABI should be capable of investigating characteristics that are not themselves existing evaluation dimensions.
 
-This expands the evidence available to Affinity beyond information explicitly recorded by the user. It does not remove the distinction between what a work contains, what external sources assert about it, what WASABI infers, and how the user responds to it.
+These may be identified through the available understanding of archived Works, including descriptive information and structured characteristics.
 
 Illustrative characteristics:
 
@@ -541,44 +606,47 @@ Illustrative characteristics:
 
 These are examples, not an agreed fixed taxonomy.
 
-The goal is not to require users to score every possible characteristic in advance. WASABI should identify promising characteristics from the available understanding of each work, investigate their associations with the user's responses, and expose the evidence supporting those interpretations.
+The goal is not to require users to score every possible characteristic in advance. WASABI should use the structured Work information available to it, investigate promising associations with the user's responses, and expose the evidence supporting those interpretations.
 
 Characteristics must be sufficiently supported before they are used to establish meaningful associations. Their provenance and uncertainty must remain visible, and missing information must not be treated as evidence that a characteristic is absent.
 
 WASABI must preserve the distinction between user-identified characteristics, characteristics asserted by external sources, and characteristics inferred by the system. An inferred characteristic must never silently become a user-confirmed fact.
 
+The initial 2.0 requirement is to maintain enough structured Work characteristics to support useful Affinity analysis and movie recommendations. Comprehensive automated enrichment, extensive descriptive profiles, and broad multi-provider enrichment workflows are not implied by this requirement and remain future 2.x possibilities.
+
 ## 5.2 Evidence Sources and Provenance
 
 Affinity should use the shared, provenance-aware evidence foundation established in Section 3.
 
-This includes the user's recorded evaluations, enjoyment, engagement, and personal observations where available, alongside enriched information about individual works and their structured characteristics.
+This includes the user's recorded evaluations and personal response information, including enjoyment and engagement where available, alongside available information about individual Works and their characteristics.
 
 Affinity retains responsibility for independently determining how characteristics relate to the user's responses. Information and findings from other discovery families may provide additional supporting context, but must not automatically establish Affinity conclusions.
 
-The use of external information does not change Affinity's central purpose: investigating how the characteristics of media relate to the user's experience and responses.
+The use of external information does not change Affinity's central purpose: investigating how the characteristics of media relate to the user's Experience and responses.
 
 Relevant sources include:
 
 1. **Structured archive evidence:** Existing scores, evaluation dimensions, genres, media types, dates, and other structured fields.
 2. **User-authored evidence:** Reviews, notes, observations, descriptions, and other text supplied by the user.
 3. **User-identified characteristics:** Characteristics explicitly recorded, selected, or otherwise identified by the user.
-4. **WASABI-inferred characteristics:** Characteristics identified through analysis of user-authored information and other available archive content.
+4. **Externally sourced Work information:** Claims or descriptions obtained from external sources and associated with their provenance.
+5. **WASABI-inferred characteristics:** Characteristics identified through analysis of available Work information and other archive content.
 
 These sources are not interchangeable.
 
-WASABI must preserve the provenance of each characteristic and make it possible to distinguish an explicitly user-identified characteristic from one inferred by the system.
+WASABI must preserve the provenance of each characteristic and make it possible to distinguish an explicitly user-identified characteristic from one asserted by an external source or inferred by the system.
 
 An inferred characteristic must never silently become a user-confirmed fact.
 
 **External Information**
 
-External information may contribute to Affinity through the shared content-enrichment foundation described in Section 9.2.
+External information may contribute to Affinity through the shared Work-understanding capabilities described in Section 9.2.
 
 Affinity should use only information relevant to its particular analytical questions, and must preserve the distinction between source claims, WASABI interpretations, and user-provided evidence.
 
-External information does not independently establish a user's preferences or responses. It helps WASABI understand the characteristics of the works being evaluated; the user's recorded experience remains the evidence for how they responded to those works.
+External information does not independently establish a user's preferences or responses. It helps WASABI understand the characteristics of the Works being evaluated; the user's recorded Experience remains the evidence for how they responded to those Works.
 
-The reliability, provenance, and uncertainty of external information must remain available when Affinity uses it to support an association.
+The provenance and uncertainty of external information must remain available when Affinity uses it to support an association.
 
 ## 5.3 Stages of Discovery
 
@@ -592,11 +660,11 @@ Affinity should distinguish between individual observations, emerging associatio
 
 These stages must not be collapsed into one confident-sounding statement. WASABI should communicate the distinction between an observed characteristic, a possible association, and an established pattern.
 
+A single Experience may provide useful evidence about an individual Work, but it does not by itself establish a recurring affinity.
+
 ## 5.4 Positive, Negative, Conditional, and Neutral Affinities
 
 Affinity must investigate more than simply whether a characteristic is associated with high or low evaluations.
-
-The intended scope includes:
 
 **Positive affinity**
 
@@ -622,7 +690,7 @@ The same characteristic may have different associations depending on genre, medi
 
 Characteristics that do not show a consistently favorable or unfavorable relationship with user responses, or that produce varied responses across entries.
 
-Neutral or mixed associations may still be meaningful. A characteristic might be consistently present across highly varied experiences, or have little apparent relationship with evaluation.
+Neutral or mixed associations may still be meaningful. A characteristic might be consistently present across highly varied Experiences, or have little apparent relationship with evaluation.
 
 WASABI should distinguish a genuinely neutral or mixed association from a situation where insufficient evidence exists to determine the relationship.
 
@@ -640,15 +708,15 @@ Low evaluations may reflect:
 
 WASABI should not automatically interpret every low evaluation as evidence of a negative preference.
 
-It should distinguish an unfavorable evaluation of a particular work from a recurring negative affinity toward one of its characteristics.
+It should distinguish an unfavorable evaluation of a particular Work from a recurring negative affinity toward one of its characteristics.
 
-Likewise, a high evaluation does not automatically establish that the user enjoyed or felt engaged by the experience.
+Likewise, a high evaluation does not automatically establish that the user enjoyed or felt engaged by the Experience.
 
 Affinity should investigate relationships between characteristics and the user's recorded responses without assuming that evaluation, enjoyment, and engagement are interchangeable.
 
 ## 5.6 Additional Analytical Capabilities
 
-Affinity 2.0 should investigate several additional dimensions of association beyond identifying individual positive or negative preferences.
+Affinity 2.0 should investigate several dimensions of association beyond identifying individual positive or negative preferences.
 
 **Combinations of Characteristics**
 
@@ -659,7 +727,7 @@ For the initial 2.0 scope, this investigation should focus on:
 - Pairs of characteristics.
 - Small groups of characteristics.
 
-For example, isolation and unreliable narration may not independently show a consistent relationship with favorable evaluations, but works combining both characteristics may receive consistently strong evaluations.
+For example, isolation and unreliable narration may not independently show a consistent relationship with favorable evaluations, but Works combining both characteristics may receive consistently strong evaluations.
 
 WASABI should distinguish observed combinations from meaningful associations. Combinations must be supported by sufficient evidence rather than generated indiscriminately.
 
@@ -667,23 +735,19 @@ More complex combinations involving larger numbers of characteristics are deferr
 
 **Temporal Changes in Affinity**
 
-Affinity should investigate whether associations between characteristics and user responses change over time.
+Affinity findings may be compared across earlier and more recent archive periods to help identify whether an association appears to have changed.
 
-For example, a characteristic that was historically associated with unfavorable evaluations may become associated with more favorable evaluations in recent entries.
+The basic 2.0 responsibility is to support meaningful comparisons between current and earlier affinities as part of the broader Evolution capability. The system should preserve the distinction between an earlier pattern and a more recent pattern rather than overwriting the historical interpretation.
 
-Affinity is responsible for investigating how these associations change, while Evolution is responsible for identifying and describing the broader chronological changes in the user's interests, consumption, and evaluations.
-
-The two families may contribute to the same discovery, but their analytical responsibilities must remain distinct.
-
-Historical associations should remain distinguishable from current associations. WASABI must not overwrite an earlier pattern merely because the user's responses have changed.
+Sophisticated temporal affinity modeling, detailed contextual weighting, and complex detection of evolving or conditional affinities are future 2.x considerations.
 
 A change in association should not automatically be interpreted as permanent or explained through unsupported assumptions about the user's motivations.
 
 **Inconsistent Responses**
 
-Affinity should investigate meaningful inconsistencies in how the user responds to works with similar characteristics.
+Affinity should investigate meaningful inconsistencies in how the user responds to Works with similar characteristics.
 
-For example, two works may share several characteristics but receive dramatically different evaluations.
+For example, two Works may share several characteristics but receive dramatically different evaluations.
 
 Rather than automatically treating the difference as noise or an exception, WASABI may investigate whether other characteristics, combinations, or contextual factors help explain the difference.
 
@@ -697,7 +761,7 @@ Affinity should investigate relationships between characteristics and individual
 
 For example, a characteristic may be associated with high atmosphere evaluations but low gameplay evaluations, producing an average overall score that conceals the relationship.
 
-WASABI should preserve these distinctions and investigate whether characteristics contribute differently to individual aspects of a media experience.
+WASABI should preserve these distinctions and investigate whether characteristics contribute differently to individual aspects of a media Experience.
 
 **Enjoyment and Engagement**
 
@@ -712,7 +776,7 @@ It should be capable of investigating:
 
 Missing historical enjoyment or engagement information must remain unknown. WASABI must not infer these measurements from existing evaluations or other unrelated evidence.
 
-The scoring-system implementation of enjoyment remains a separate unresolved design question. Defining Affinity's ability to investigate enjoyment does not require that question to be settled first.
+The scoring-system implementation of enjoyment and engagement remains an open design question. Defining Affinity's ability to investigate these dimensions does not require that question to be settled first.
 
 **Cross-Media and Media-Specific Affinities**
 
@@ -725,7 +789,7 @@ For example:
 - A characteristic may have different relationships with evaluation, enjoyment, or engagement depending on the medium.
 - An apparent cross-media affinity may be primarily driven by one particular media category.
 
-WASABI should not assume that a preference transfers universally between different kinds of media experiences.
+WASABI should not assume that a preference transfers universally between different kinds of media Experiences.
 
 Cross-media analysis should complement, not replace, media-specific analysis.
 
@@ -780,48 +844,52 @@ As the archive grows, a provisional finding may become an established affinity, 
 
 ## 5.8 Provisional Affinity Definition
 
-**Affinity investigates characteristics and qualities associated with how users evaluate, enjoy, and engage with their media experiences, including positive, negative, conditional, neutral, mixed, and inconsistent responses.**
+**Affinity investigates characteristics and qualities associated with how users evaluate, enjoy, and engage with their media Experiences, including positive, negative, conditional, neutral, mixed, and inconsistent responses.**
 
 It should:
 
 1. Analyze existing structured evaluation dimensions and other available measurements.
-2. Identify previously unmeasured characteristics using the shared, enriched understanding of archived works, including relevant external information and WASABI interpretations, while preserving provenance and uncertainty.
-3. Distinguish user-identified characteristics from WASABI-inferred characteristics.
+2. Use sufficiently supported Work characteristics available through the shared evidence foundation, while preserving provenance and uncertainty.
+3. Distinguish user-identified characteristics from externally asserted and WASABI-inferred characteristics.
 4. Identify individual observations and distinguish them from emerging and established affinities.
 5. Investigate positive, negative, conditional, neutral, and mixed associations.
-6. Investigate combinations of characteristics, initially focusing on pairs and small groups.
-7. Examine changes in associations over time.
-8. Investigate inconsistencies between works with similar characteristics.
-9. Analyze associations with individual evaluation dimensions, overall evaluation, enjoyment, and engagement independently.
-10. Support both cross-media and media-specific affinity analysis.
-11. Communicate association strength, confidence, evidence sufficiency, and limitations.
-12. Preserve the distinction between insufficient evidence and evidence that does not demonstrate a meaningful association.
-13. Keep its analytical responsibilities distinct from Relationships, Evolution, and Exceptions.
+6. Investigate combinations of characteristics, initially limited to pairs and small groups.
+7. Support meaningful comparisons between earlier and more recent affinities in coordination with Evolution, without requiring sophisticated temporal affinity modeling.
+8. Investigate inconsistencies between Works with similar characteristics.
+9. Analyze associations with individual evaluation dimensions and overall evaluation.
+10. Investigate enjoyment and engagement independently of evaluation when measurements are available.
+11. Support both cross-media and media-specific affinity analysis.
+12. Communicate association strength, confidence, evidence sufficiency, and limitations.
+13. Preserve the distinction between insufficient evidence and evidence that does not demonstrate a meaningful association.
+14. Keep its analytical responsibilities distinct from Relationships, Evolution, and Exceptions.
 
 Affinity should identify meaningful patterns without assuming that every characteristic represents a universal preference or that every observed association has a definitive explanation.
 
 ## 5.9 Affinity Status
 
-The conceptual investigation is sufficiently developed to proceed to the next discovery family.
+The conceptual investigation is sufficiently developed to establish Affinity as an approved 2.0 capability. Its detailed detection methods, thresholds, and implementation requirements remain open.
 
-**Accepted 2.0 direction:**
+**Approved 2.0 direction:**
 
-- Structured evaluation dimensions and relevant information from the shared, enriched understanding of archived works, including user-provided characteristics, external source information, and WASABI-inferred characteristics, with provenance, reliability, and uncertainty preserved.
-- User-identified and WASABI-inferred characteristic provenance.
+- Associations between available Work characteristics and user responses.
+- Use of existing structured evaluation dimensions and other relevant recorded measurements.
+- Use of sufficiently supported structured characteristics beyond conventional genres and scoring dimensions.
+- Preservation of user-identified, externally asserted, and WASABI-inferred characteristic provenance.
 - Individual observations, emerging associations, and established affinities.
 - Positive, negative, conditional, neutral, and mixed associations.
 - Pairs and small groups of characteristics.
-- Temporal changes in affinities.
 - Investigation of inconsistent responses.
 - Associations with individual evaluation dimensions and overall evaluation.
 - Separate analysis of evaluation, enjoyment, and engagement when measurements are available.
 - Cross-media and media-specific affinity analysis.
-- Explicit treatment of evidence sufficiency, association strength, and confidence.
+- Explicit treatment of evidence sufficiency, association strength, confidence, and limitations.
+- Use of established affinities as the primary intelligence foundation for movie recommendations.
 
 **Future 2.x considerations:**
 
 - More complex combinations involving larger numbers of characteristics.
 - Investigating the independent contributions of overlapping characteristics.
+- Sophisticated temporal affinity modeling and contextual weighting.
 - Substantive user feedback that refines affinity interpretations.
 - Feedback-driven improvements to future affinity analysis.
 
@@ -834,7 +902,7 @@ The conceptual investigation is sufficiently developed to proceed to the next di
 - How association strength and confidence are calculated.
 - How sample sufficiency is determined.
 - How contextual relationships and conditional associations are represented.
-- How temporal changes in affinities are detected and evaluated.
+- How basic comparisons between earlier and more recent affinities should be presented.
 - How characteristic combinations are investigated without generating excessive coincidental patterns.
 - How enjoyment and engagement are measured and represented in the archive.
 
@@ -846,7 +914,7 @@ These are remaining design and technical investigation questions, not reasons to
 
 **Central question: What do seemingly unrelated things in someone's archive have in common?**
 
-Relationships investigates connections between works that aren't necessarily obvious from conventional classifications.
+Relationships investigates connections between Works that aren't necessarily obvious from conventional classifications.
 
 This may be one of WASABI's most distinctive opportunities.
 
@@ -857,7 +925,7 @@ Consider a hypothetical archive:
 - A mystery novel rated 4.8/5.
 - An experimental puzzle game rated 4.9/5.
 
-These works may differ significantly in medium, genre, setting, and narrative convention.
+These Works may differ significantly in medium, genre, setting, and narrative convention.
 
 However, they might share characteristics such as:
 
@@ -875,12 +943,14 @@ These are initial investigative categories, not a finalized taxonomy.
 
 Relationships may investigate connections through several broader mechanisms:
 
-- Similarity: Identifying works or characteristics that share meaningful qualities.
-- Contrast: Identifying meaningful differences between works or characteristics that otherwise appear similar or related.
-- Clustering: Identifying groups of works connected by combinations of characteristics, even when no single characteristic explains the entire grouping.
-- Association: Identifying relationships between characteristics themselves, rather than only identifying characteristics shared by individual works.
+- **Similarity:** Identifying Works or characteristics that share meaningful qualities.
+- **Contrast:** Identifying meaningful differences between Works or characteristics that otherwise appear similar or related.
+- **Clustering:** Identifying groups of Works connected by combinations of characteristics, even when no single characteristic explains the entire grouping.
+- **Association:** Identifying relationships between characteristics themselves, rather than only identifying characteristics shared by individual Works.
 
 These mechanisms are complementary investigative approaches, not necessarily mutually exclusive relationship types. The examples below illustrate possible discoveries rather than establish a finalized taxonomy.
+
+The approved 2.0 core requires meaningful similarities and contrasts between Works based on shared characteristics. More sophisticated clustering, network analysis, and complex relationship taxonomies are future 2.x possibilities.
 
 ### A. Shared characteristics
 
@@ -888,27 +958,27 @@ Works that share qualities despite belonging to different genres or media types.
 
 Example:
 
-A user's highest-rated games and films disproportionately involve isolation and constrained environments.
+A user's highly evaluated games and films disproportionately involve isolation and constrained environments.
 
 ### B. Unexpected genre relationships
 
-Genres or categories that seem unrelated but repeatedly appear together among highly rated entries.
+Genres or categories that seem unrelated but repeatedly appear together among highly evaluated entries.
 
 Example:
 
-A user rates certain psychological horror films and science-fiction games highly. Their shared qualities may be more meaningful than their genre labels.
+A user evaluates certain psychological horror films and science-fiction games highly. Their shared qualities may be more meaningful than their genre labels.
 
 ### C. Cross-media relationships
 
-Discovering that responses to books, games, and films share common patterns.
+Discovering that Works in books, games, and films share common patterns.
 
 Example:
 
-The narrative structures a user enjoys in games also appear in favorite books, even though the experiences deliver them differently.
+The narrative structures a user enjoys in games also appear in favorite books, even though the Experiences deliver them differently.
 
 ### D. Structural relationships
 
-Connections based on how a work is constructed rather than what it is about.
+Connections based on how a Work is constructed rather than what it is about.
 
 Example:
 
@@ -920,7 +990,7 @@ Works that seem similar but produce very different evaluations.
 
 Example:
 
-Two games share a setting, genre, and gameplay structure, but one receives an exceptionally high rating and the other a poor one.
+Two games share a setting, genre, and gameplay structure, but one receives an exceptionally high evaluation and the other a poor one.
 
 These contrasts may be just as informative as similarities.
 
@@ -935,13 +1005,15 @@ The user explicitly selected **all of the following, plus other kinds of connect
 
 This is a broad endorsement of the Relationships concept, not a commitment to a specific implementation or exhaustive taxonomy.
 
+The examples are illustrative. Relationships should remain open to meaningful connections that are not anticipated by the initial categories, provided they can be explained and supported by evidence.
+
 ## 6.3 Scope Boundary: Archive Relationships vs. External Recommendations
 
-WASABI has two distinct capabilities for exploring connections beyond an individual archived work.
+WASABI has two distinct capabilities for exploring connections beyond an individual archived Work.
 
 **Archive-internal relationships**
 
-Relationships investigates works and characteristics already represented in the user's archive, identifying meaningful connections, similarities, contrasts, and associations.
+Relationships investigates Works and characteristics already represented in the user's archive, identifying meaningful connections, similarities, contrasts, and associations.
 
 Its purpose is to reveal what the user's existing collection has in common, including connections the user might not have recognized independently.
 
@@ -949,29 +1021,29 @@ This is an archive-intelligence capability and should remain valuable independen
 
 **External recommendations**
 
-Recommendations looks beyond the archive to identify works the user has not yet recorded. It uses established intelligence, particularly the user's established affinities, to identify potentially relevant works and explain why they may be a good fit.
+Recommendations looks beyond the archive to identify movies the user has not yet recorded. It uses established intelligence, particularly the user's established affinities, to identify potentially relevant Works and explain why they may be a good fit.
 
-This is a personal media companion capability rather than an additional discovery family. Its recommendations should be grounded in established evidence, while remaining distinct from the analysis that produced that evidence.
+This is a product capability in its own right, not an additional discovery family. Its recommendations should be grounded in established evidence, while remaining distinct from the analysis that produced that evidence.
 
 **The boundary**
 
-Relationships answers: _What do the works and characteristics already in my archive have in common?_
+Relationships answers: _What do the Works and characteristics already in my archive have in common?_
 
-Recommendations answers: _What might I want to experience next, and why might it be right for me?_
+Recommendations answers: _What movies outside my archive might I want to experience, and why might they be right for me?_
 
 The two capabilities may draw on related intelligence, but they have different subjects and responsibilities. Recommendations may consume established findings from the intelligence system; it does not replace or redefine the work of the discovery families.
 
 ## 6.4 Current Status
 
-The user has endorsed the broad ambition of Relationships.
+The broad ambition and initial 2.0 responsibility of Relationships are established.
 
 **Sources and provenance of relationship evidence**
 
-Relationships may draw on any relevant information available through the shared, provenance-aware evidence foundation, including:
+Relationships may draw on relevant information available through the shared, provenance-aware evidence foundation, including:
 
-- Structured archive data, such as genres, media types, platforms, and recorded characteristics.
-- Descriptive profiles and structured characteristics established through content enrichment.
-- External source information about individual works.
+- Structured archive data, such as genres, media types, and recorded characteristics.
+- Available descriptive information and structured characteristics about individual Works.
+- External source information about individual Works where available and relevant.
 - User-authored observations and interpretations.
 - WASABI-inferred characteristics and relationships.
 
@@ -982,22 +1054,42 @@ User-provided context may help WASABI investigate or interpret a relationship. H
 The system must retain the distinction between the underlying evidence, WASABI's interpretation, and any subsequent user input.
 
 **Relationship to Affinity**
-Relationships must not be limited to highly rated entries or connections among works the user likes. Two works may share meaningful characteristics even when the user evaluates them very differently.
+
+Relationships must not be limited to highly evaluated Works or connections among Works the user likes. Two Works may share meaningful characteristics even when the user evaluates them very differently.
+
 WASABI should distinguish between identifying a relationship and investigating how the user responds to that relationship.
-Affinity primarily investigates associations between characteristics and the user's evaluations, enjoyment, or engagement. Relationships investigates meaningful connections among works and characteristics, regardless of the user's response.
+
+Affinity primarily investigates associations between characteristics and the user's evaluations, enjoyment, or engagement. Relationships investigates meaningful connections among Works and characteristics, regardless of the user's response.
 
 This distinction allows Relationships to identify connections that may be useful or interesting even when they do not indicate a positive preference.
 
-Still to investigate:
+**Approved 2.0 core**
+
+- Identify basic relationships between Works based on shared characteristics.
+- Identify meaningful similarities and contrasts.
+- Support discovery and provide relevant context for recommendations.
+- Explain the characteristics and evidence behind identified relationships.
+
+**Future 2.x possibilities**
+
+- Sophisticated clustering and network analysis.
+- Extensive relationship taxonomies.
+- Complex multi-step relationship discovery.
+- Large-scale relationship visualization.
+- User-created relationships.
+- More extensive exploration of tentative, emerging, indirect, and provisional connections.
+
+**Still to investigate**
 
 - What qualifies as a meaningful relationship?
 - How should WASABI discover shared characteristics?
-- Which relationship types are genuinely distinct?
-- What can be discovered from existing structured archive data?
-- What requires user-authored notes or additional characteristics?
+- Which relationship mechanisms are genuinely distinct?
+- What can be discovered from available structured archive data?
+- What requires additional Work information or user-authored notes?
 - How should similarity and contrast be represented?
 - How should WASABI avoid inventing connections?
 - How should relationship discoveries differ from Affinity?
+- How should basic relationship findings be presented and explored?
 
 No specific algorithms, AI systems, embeddings, external catalogs, or implementation approaches have been selected.
 
@@ -1005,7 +1097,7 @@ No specific algorithms, AI systems, embeddings, external catalogs, or implementa
 
 Relationships should prioritize uncovering connections the user might not have recognized independently.
 
-The goal is not simply to validate existing assumptions about the user's taste. WASABI should be capable of identifying relationships that challenge expectations, connect seemingly unrelated works, or reveal common qualities across different media types.
+The goal is not simply to validate existing assumptions about the user's taste. WASABI should be capable of identifying relationships that challenge expectations, connect seemingly unrelated Works, or reveal common qualities across different media types.
 
 However, confirmation remains valuable. A discovery that supports something the user has suspected may still provide meaningful evidence and a clearer understanding of why the pattern exists.
 
@@ -1014,7 +1106,7 @@ Potential considerations for prioritizing relationship discoveries include:
 - **Non-obviousness:** Is the connection difficult to recognize through conventional categories?
 - **Evidence strength:** Are the shared characteristics or relationships sufficiently supported?
 - **Specificity:** Does the finding identify a meaningful connection rather than a generic similarity?
-- **Explanatory value:** Does it help explain something about the works or the user's responses?
+- **Explanatory value:** Does it help explain something about the Works or the user's responses?
 - **Surprise:** Does it reveal an unexpected connection or challenge an existing assumption?
 
 WASABI should distinguish between a relationship that is genuinely meaningful and one that is merely unusual.
@@ -1027,11 +1119,11 @@ This principle should guide how Relationships identifies, evaluates, and priorit
 
 **Working principle: Favor revelation while retaining confirmation.**
 
----
-
 # 7. Remaining Discovery Families
 
-These families have been investigated conceptually, and their intended purposes, discovery directions, and preliminary scope boundaries have been established. Their detailed detection methods, evidence requirements, and presentation remain subjects for further investigation.
+Evolution and Exceptions are approved WASABI 2.0 discovery families. Their intended purposes, core responsibilities, and initial scope boundaries are established.
+
+The detailed detection methods, evidence thresholds, and presentation approaches remain subjects for further investigation. Exploratory concepts in this section should not be interpreted as automatic 2.0 launch requirements.
 
 ## 7.1 Evolution
 
@@ -1039,7 +1131,7 @@ These families have been investigated conceptually, and their intended purposes,
 
 Evolution investigates how a user's relationship with media changes over time.
 
-The goal is not necessarily to determine whether someone likes different things now. It is to identify changing interests, periods of concentrated attention, emerging priorities, and recurring phases.
+The goal is not necessarily to determine whether someone likes different things now. It is to identify changing interests, periods of concentrated attention, emerging priorities, and recurring patterns.
 
 Potential areas of investigation include:
 
@@ -1048,15 +1140,17 @@ Potential areas of investigation include:
 - Genres or media types that become more or less prominent in the user's consumption.
 - Characteristics or themes that increasingly attract the user's attention.
 - Interests that emerge, strengthen, fade, or return.
-- Changes in the kinds of experiences the user actively seeks out.
+- Changes in the kinds of Experiences the user records over time.
 
-**Trends and phases are related but distinct.** A trend describes a directional change in the prominence of an interest or characteristic over time. A phase describes a period of concentrated or particularly prominent activity or interest. A phase does not necessarily indicate a sustained directional change, and a trend does not necessarily form a clearly bounded phase. WASABI should be capable of identifying both without forcing one into the other.
+**Trends and phases are related but distinct.** A trend describes a directional change in the prominence of an interest or characteristic over time. A phase describes a period of concentrated or particularly prominent activity or interest. A phase does not necessarily indicate a sustained directional change, and a trend does not necessarily form a clearly bounded phase. WASABI should preserve this conceptual distinction even where more sophisticated phase detection is deferred.
 
-**Moods and phases**
+**Periods of interest**
 
-- Periods of concentrated interest in particular genres, themes, or characteristics.
+Potential areas of investigation include:
+
+- Periods of concentrated activity in particular genres, themes, or characteristics.
 - Temporary interests that may not represent permanent preference changes.
-- Recurring phases in which the user returns to particular kinds of media.
+- Recurring periods in which the user returns to particular kinds of media.
 - Overlapping interests that develop independently of one another.
 
 **Shifting priorities**
@@ -1068,14 +1162,14 @@ Potential areas of investigation include:
 
 **Two complementary perspectives**
 
-Evolution should investigate both:
+Evolution should distinguish between:
 
-- **Consumption and attention:** What the user is exploring, returning to, or spending time with.
-- **Evaluation and experience:** What the user appreciates, enjoys, and finds engaging.
+- **Consumption and attention:** What the user is exploring, returning to, or recording.
+- **Evaluation and experience:** What the user evaluates highly, enjoys, and finds engaging.
 
 These perspectives tell different stories and should not be treated as interchangeable.
 
-A user might consume a large number of science-fiction games during a particular period without necessarily enjoying all of them. Similarly, a work might receive an excellent evaluation without being an especially enjoyable experience.
+A user might consume a large number of science-fiction games during a particular period without necessarily enjoying all of them. Similarly, a Work might receive an excellent evaluation without being an especially enjoyable Experience.
 
 **Important distinctions**
 
@@ -1092,20 +1186,26 @@ For example:
 
 Evolution should not automatically interpret a change in consumption as a change in preference, or a change in evaluation as a change in enjoyment.
 
-It should also be capable of identifying periods of interest rather than relying exclusively on fixed calendar comparisons. These periods may overlap, recur, or have different durations.
+**Approved 2.0 direction**
 
-**Provisional direction**
+Evolution must support basic analysis of activity and evaluations over time, identify meaningful changes in the user's interests and responses where sufficient evidence exists, and allow comparison between current and earlier affinities.
 
-Evolution should help users understand what has been capturing their attention, what has been resonating with them, and how the qualities they prioritize have shifted over time.
+It should use Experience dates and evaluation history where relevant. It must avoid claiming that a preference has changed when the available evidence only establishes a change in activity, archive composition, or recorded evaluations.
 
-**Status:** Conceptual direction established; detailed detection methods, phase thresholds, evidence requirements, and presentation remain unresolved.
+**Emerging direction: interest phases**
 
-#### Phase Detection and Evidence
+Identifying periods of concentrated interest is a promising extension of Evolution. Phase detection should ideally be performed by WASABI from available evidence rather than requiring users to define and maintain phases themselves.
+
+The conceptual distinction between trends and phases is established. The precise detection, classification, boundaries, and presentation of phases remain exploratory and are not a mandatory baseline 2.0 launch requirement.
+
+### Phase Detection and Evidence
+
+The following concepts preserve the detailed Evolution exploration and may guide future requirements work. They are not all approved 2.0 requirements.
 
 **Automatic Phase Detection**
 
-- WASABI is responsible for identifying periods of interest from available archive evidence, including their approximate beginnings, endings, duration, intensity, and recurrence.
-- Users should not be required to define phases, assign interest labels, or manually maintain timelines. Their primary responsibility remains recording and scoring media; WASABI performs the analysis and presents its interpretations.
+- A promising direction is for WASABI to identify periods of interest from available archive evidence, including approximate beginnings, endings, duration, intensity, and recurrence.
+- Users should not have to maintain analytical timelines as a prerequisite for receiving useful discoveries.
 - User-defined or user-adjustable phases may be explored as a future collaborative capability, but are not a core requirement.
 
 **Evidence Strength and Interpretation**
@@ -1114,85 +1214,87 @@ Evolution should help users understand what has been capturing their attention, 
 - Tentative discoveries may be surfaced when potentially useful, provided their uncertainty is communicated clearly and the supporting evidence is inspectable.
 - WASABI's interpretations must never exceed what the available evidence can reasonably support. It should describe observable patterns without inventing explanations for the user's motivations, feelings, or reasons for engaging with particular media.
 
-Evolution may draw on the shared, enriched understanding of archived works, including descriptive profiles, structured characteristics, and relevant external information. This evidence can help WASABI interpret what the user was consuming or engaging with during a particular period, but it must remain distinct from evidence of the user's personal evaluations, enjoyment, or engagement. Provenance, reliability, and uncertainty must be preserved, and characteristics of a work must not be treated as proof of the user's preferences.
+Evolution may draw on available information about archived Works, including structured characteristics and relevant source information. This evidence can help WASABI interpret what the user was consuming during a particular period, but it must remain distinct from evidence of the user's personal evaluations, enjoyment, or engagement. Provenance and uncertainty must be preserved, and characteristics of a Work must not be treated as proof of the user's preferences.
 
 **Recurring Interests and Intensity**
 
 - Evolution should recognize interests that appear, fade, and return over time, rather than treating gaps in activity as permanent loss of interest.
-- It should examine both the absolute amount of activity associated with an interest and its relative prominence within the user's overall activity during the same period.
-- Duration, recurrence, and intensity should be considered together. None should be treated as a direct measure of enjoyment.
+- It may examine both the absolute amount of activity associated with an interest and its relative prominence within the user's overall activity during the same period.
+- Duration, recurrence, and intensity may be considered together. None should be treated as a direct measure of enjoyment.
 - Changes in consumption and attention must remain distinguishable from changes in evaluation, enjoyment, and engagement.
 
 **Overlapping Phases**
 
-- Evolution must support multiple independently detected phases occurring simultaneously. Phases may overlap partially or completely and do not need to share the same beginning or ending.
+- A future phase-detection capability may support multiple independently detected phases occurring simultaneously. Phases may overlap partially or completely and do not need to share the same beginning or ending.
 - WASABI may identify and report temporal overlap between phases, but should not automatically interpret that overlap as evidence of a meaningful connection.
 - Relationships is primarily responsible for investigating whether overlapping phases reveal meaningful connections. Evolution may provide temporal context and supporting evidence for that investigation.
 - Evolution must not imply causation or significance merely because two phases overlap. Any interpretation must be supported by sufficient evidence.
 
 **Hierarchical and Nested Phases**
 
-- WASABI may identify hierarchical relationships between phases when the available evidence supports a meaningful broader-interest and sub-interest relationship.
+- WASABI may eventually identify hierarchical relationships between phases when the available evidence supports a meaningful broader-interest and sub-interest relationship.
 - A shorter or more focused phase may be presented as a subphase of a broader phase, but shared timing or category membership alone is not sufficient to establish that relationship.
 - Phases that overlap without a supported hierarchical relationship should remain independently represented.
 - Hierarchical phase relationships must remain revisable as the archive and its evidence change. WASABI should not preserve an artificial hierarchy when subsequent analysis no longer supports it.
-- **2.0 stretch goal:** Supporting rich hierarchical or nested phase analysis is desirable, but is not a mandatory launch requirement.
+- **Future 2.x / stretch consideration:** Rich hierarchical or nested phase analysis is desirable but is not a mandatory 2.0 launch requirement.
 
 **Changing Phase Composition**
 
-- Evolution should be able to identify changes in the composition of an ongoing phase, even when the overall level of activity remains relatively stable.
-- WASABI should distinguish changes in the overall prominence of an interest from changes in the characteristics or sub-interests that make up that activity.
-- Analysis may examine which characteristics become more or less prominent over time, how those changes relate to one another, and whether the broader interest remains continuous despite shifts in focus.
+- A future Evolution capability may identify changes in the composition of an ongoing phase, even when the overall level of activity remains relatively stable.
+- WASABI could distinguish changes in the overall prominence of an interest from changes in the characteristics or sub-interests that make up that activity.
+- Analysis could examine which characteristics become more or less prominent over time, how those changes relate to one another, and whether the broader interest remains continuous despite shifts in focus.
 - These interpretations should be supported by granular comparisons of activity and should not assume that a change in composition necessarily represents a new or separate phase.
-- **2.0 stretch goal:** Detailed analysis and presentation of changing phase composition is desirable, but is not a mandatory launch requirement.
+- **Future 2.x / stretch consideration:** Detailed analysis and presentation of changing phase composition is not a mandatory 2.0 launch requirement.
 
 **Cross-Media Evolution**
 
-- Evolution should compare activity and interests across media types whenever the available evidence makes such comparisons relevant and meaningful.
-- WASABI should identify patterns of convergence, divergence, and progression across games, films, books, and other supported media types.
-- Analysis should consider whether an interest emerges in one medium before appearing in another, becomes prominent across multiple media types, or develops differently depending on the medium.
+- Evolution should compare activity and interests across media types whenever the available evidence makes those comparisons relevant and meaningful.
+- WASABI should identify basic patterns of convergence, divergence, and progression across games, films, books, and other supported media types.
+- Analysis may consider whether an interest emerges in one medium before appearing in another, becomes prominent across multiple media types, or develops differently depending on the medium.
 - Cross-media similarities must not erase meaningful differences in how users consume, evaluate, enjoy, or engage with different media types.
-- Evolution must support both media-specific and cross-media analysis. WASABI should independently identify trends, phases, and changes within each media type while also investigating meaningful patterns across multiple media types. Cross-media analysis should complement, not replace, media-specific analysis.
+- Cross-media analysis should complement, not replace, media-specific analysis.
 
 **Evolution of Evaluation Dimensions**
 
-- Evolution should track changes in how users evaluate individual scoring dimensions over time, both within specific media types and across the archive as a whole.
-- WASABI should identify whether dimensions such as atmosphere, writing, gameplay, creativity, and other recorded qualities become more or less prominent in the user's evaluations.
-- Analysis should support media-specific trends, archive-wide trends, and comparisons between media types.
+- Evolution should support basic analysis of changes in recorded evaluation dimensions over time, using evaluation history and Experience dates where available.
+- WASABI may identify whether dimensions such as atmosphere, writing, gameplay, creativity, and other recorded qualities become more or less prominent in the user's evaluations.
+- Analysis may support media-specific trends and comparisons between media types where the available evidence permits.
 - Changes in scoring patterns must not automatically be interpreted as changes in personal priorities. WASABI should consider other possible explanations, including changes in the kinds of media consumed, differences in available scoring dimensions, and changes in evaluation standards.
 
 **Evolution of Enjoyment and Engagement**
 
-- Evolution should investigate changes in enjoyment and engagement over time, independently of changes in evaluation.
-- WASABI should identify whether the user's enjoyment of and engagement with different media, characteristics, and experiences become more or less prominent over time.
-- These patterns should be examined within individual media types and across the archive as a whole.
-- WASABI should also investigate how evaluation, enjoyment, and engagement relate to one another, including instances where they reinforce or diverge from each other.
-- Missing historical enjoyment or engagement information must remain unknown. WASABI must not infer these measures from existing scores, reviews, or other unrelated evidence without sufficient support.
+- Evolution may investigate changes in enjoyment and engagement over time when those measurements are available.
+- WASABI should distinguish these changes from changes in evaluation.
+- Missing historical enjoyment or engagement information must remain unknown. WASABI must not infer these measures from existing scores, reviews, or other unrelated evidence.
 
 **Evolution Scope Boundary**
 
-- For 2.0, Evolution should focus on identifying and explaining observable changes in consumption, evaluation, enjoyment, and engagement.
-- WASABI must distinguish these measures and avoid treating changes in archive activity as definitive evidence of changes in the user's underlying preferences or priorities.
-- More sophisticated investigation into the causes of observed changes, including distinguishing preference shifts from availability, circumstances, and changing evaluation standards, is deferred to a future 2.x or 2.0.x release.
+- For 2.0, Evolution focuses on basic trends in activity and evaluations, meaningful changes in interests and responses over time, comparisons between current and earlier affinities, and appropriate use of Experience dates and evaluation history.
+- WASABI must distinguish observable changes in archive activity from changes in the user's underlying preferences or priorities.
+- Sophisticated phase detection, automatic complex taste transitions, detailed temporal affinity modeling, and causal explanations for observed changes are not baseline 2.0 requirements.
 
 **Flexible Phase Boundaries**
 
+If phase detection is pursued, it should account for the possibility that an interest may fade gradually, change abruptly, or remain uncertain.
+
 - WASABI should generally identify the fading of an interest through sustained changes in activity rather than treating every interruption as the end of a phase.
-- Phase detection must also accommodate abrupt changes in consumption when the available evidence supports identifying a sudden transition.
+- Phase detection should also accommodate abrupt changes in consumption when the available evidence supports identifying a sudden transition.
 - WASABI should distinguish between gradual decline, abrupt transition, and uncertain phase boundaries.
 - A sudden reduction in activity should not automatically be interpreted as permanent loss of interest. WASABI should account for the possibility of temporary pauses, shifts in attention, or incomplete evidence.
 
 **Phase Continuity and Interrupted Interests**
 
 - WASABI should distinguish between temporary lulls within an ongoing phase and interruptions that separate activity into distinct phases.
-- Phase continuity should be evaluated using an established time-based threshold. Gaps shorter than the applicable threshold may be treated as lulls within the same phase, while longer gaps may indicate separate phases.
+- Phase continuity may be evaluated using an evidence-sensitive time threshold. Gaps shorter than the applicable threshold may be treated as lulls within the same phase, while longer gaps may indicate separate phases.
 - The threshold should not be assumed to be a universal fixed duration. Its eventual determination should account for the nature and frequency of the observed activity, the user's broader consumption patterns, and the available evidence.
 - Any thresholds or phase boundaries must remain subject to evidence-based interpretation rather than being treated as definitive proof of a change in the user's interests.
 
 **Potential Phase Visualization**
 
 A Gantt-style timeline is a promising visualization for presenting Evolution phases.
+
 Such a presentation could make the duration, recurrence, overlap, and relationships between phases easier to understand. It may also provide a useful way to represent periods of reduced activity, nested phases, and changes in intensity.
+
 This is an exploratory presentation idea, not a finalized interface requirement. Its usefulness should be evaluated alongside the broader discovery-presentation experience.
 
 ## 7.2 Exceptions
@@ -1201,12 +1303,12 @@ This is an exploratory presentation idea, not a finalized interface requirement.
 
 Exceptions investigates individual media entries that stand out from the user's established patterns or are otherwise unusually distinctive.
 
-An unusual entry should not automatically be treated as noise, an error, or an inconsistency. It may represent a meaningful experience that reveals something about the user's relationship with media.
+An unusual entry should not automatically be treated as noise, an error, or an inconsistency. It may represent a meaningful Experience that reveals something about the user's relationship with media.
 
 Exceptions has two complementary purposes:
 
 1. **Explain the exception:** Identify what makes an individual entry unusual or inconsistent with established patterns, and show the supporting evidence.
-2. **Explore its significance:** Consider what the unusual experience might reveal about the user's broader relationship with media, without assuming that one entry establishes a new preference or pattern.
+2. **Explore its significance:** Consider what the unusual Experience might reveal about the user's broader relationship with media, without assuming that one entry establishes a new preference or pattern.
 
 ### Outliers and Exceptions: Distinct Terminology
 
@@ -1220,14 +1322,14 @@ An outlier may stand out because of:
 
 - An unusually high or low evaluation.
 - An unexpected combination of individual scoring dimensions.
-- A notable divergence between evaluation and enjoyment.
+- A notable divergence between evaluation and enjoyment, where both are recorded.
 - Other distinctive characteristics that make the entry meaningfully different from comparable entries.
 
 **Exception**
 
 An entry that meaningfully diverges from an established pattern in the user's archive.
 
-For example, a work may share many characteristics with other highly rated entries but receive a particularly low evaluation. Alternatively, a work may receive an exceptionally high evaluation despite differing substantially from the user's established affinities.
+For example, a Work may share many characteristics with other highly evaluated entries but receive a particularly low evaluation. Alternatively, a Work may receive an exceptionally high evaluation despite differing substantially from the user's established affinities.
 
 The distinction is important:
 
@@ -1244,25 +1346,25 @@ Initial areas of investigation include:
 
 **Unexpectedly high evaluation**
 
-A work receives a particularly high evaluation despite having little in common with the user's typical favorites or established affinities.
+A Work receives a particularly high evaluation despite having little in common with the user's typical favorites or established affinities.
 
 **Unexpectedly low evaluation**
 
-A work receives a particularly low evaluation despite matching many of the characteristics associated with the user's established preferences.
+A Work receives a particularly low evaluation despite matching many of the characteristics associated with the user's established preferences.
 
 **Unusual evaluation profile**
 
 An entry has an unexpected contrast between individual scoring dimensions.
 
-For example, a work might receive exceptionally high creativity and atmosphere scores while receiving relatively low scores for writing or pacing.
+For example, a Work might receive exceptionally high creativity and atmosphere scores while receiving relatively low scores for writing or pacing.
 
 **Enjoyment despite low evaluation**
 
-A work receives a relatively low evaluation but was nevertheless highly enjoyable.
+A Work receives a relatively low evaluation but was nevertheless highly enjoyable, where enjoyment has been recorded.
 
 **Evaluation without enjoyment**
 
-A work scores highly on technical, artistic, or other evaluative dimensions but was not particularly enjoyable to experience.
+A Work scores highly on technical, artistic, or other evaluative dimensions but was not particularly enjoyable to experience, where enjoyment has been recorded.
 
 These are initial investigative categories rather than a finalized taxonomy. They may overlap, and other forms of meaningful distinctiveness may emerge during further investigation.
 
@@ -1270,9 +1372,9 @@ These are initial investigative categories rather than a finalized taxonomy. The
 
 Outlier and exception discovery should account for the distinction between evaluation, enjoyment, and engagement established in Section 2.7.
 
-Where sufficient information exists, WASABI should be capable of identifying unusual relationships between these aspects of a media experience.
+Where sufficient information exists, WASABI should be capable of identifying unusual relationships between these aspects of a media Experience.
 
-A low evaluation does not necessarily indicate low enjoyment, and a high evaluation does not necessarily indicate that the user enjoyed the experience.
+A low evaluation does not necessarily indicate low enjoyment, and a high evaluation does not necessarily indicate that the user enjoyed the Experience.
 
 Missing enjoyment or engagement information must remain unknown. WASABI must not infer these values from existing evaluations.
 
@@ -1306,23 +1408,24 @@ Broader observations must be supported by sufficient evidence. A small number of
 
 ### Scope and Boundaries
 
-**WASABI 2.0 core direction**
+**Approved 2.0 core direction**
 
-- Identify meaningful outliers within individual media categories, using relevant evidence from the shared, enriched understanding of archived works alongside the user's recorded evaluations, enjoyment, and engagement.
-- Identify entries that meaningfully diverge from established patterns within those categories.
-- Explain why an entry stands out, using available evaluation, enjoyment, and other relevant archive evidence.
-- Distinguish standalone outliers from exceptions to established patterns.
-- Present individual discoveries and meaningful broader observations when sufficient evidence exists.
+- Identify basic outliers in evaluations and affinities.
+- Identify individual entries that meaningfully diverge from established patterns.
+- Recognize that exceptions may reveal insights rather than invalidate existing patterns.
+- Explain simply why an entry stands out, using relevant supporting evidence.
+- Preserve the distinction between unusual entries and exceptions to established patterns.
 - Account for missing information and uncertainty rather than treating incomplete data as neutral.
-- Keep the focus on individual media entries rather than classifying entire periods or phases as exceptions.
-
-Outlier detection across the archive as a whole, including comparisons between different media categories and more granular anomaly detection within individual scoring dimensions, may be explored in future releases.
+- Keep initial exception analysis focused on individual media categories.
+- Avoid generalizing from small samples or treating an isolated unusual response as proof of a broader preference.
 
 **Future 2.x possibilities**
 
-- Identifying outliers as candidates for deeper investigation.
-- Investigating whether individual exceptions reveal new affinities, conditional preferences, or relationships.
+- Cross-media outlier detection.
+- A comprehensive exception framework and more sophisticated anomaly detection.
+- Deeper candidate investigation of unusual entries.
 - Identifying recurring exceptions that may represent emerging patterns.
+- More extensive classification and tracking of exceptions.
 - **Substantive user feedback:** Allowing users to challenge discovery interpretations, correct inferred characteristics, and provide additional context about unusual entries, with the possibility of incorporating that feedback into future analysis. Substantive feedback-driven refinement is deferred to 2.x; ordinary correction of user-provided archive information remains separate from this capability.
 
 These capabilities are not required for the initial 2.0 scope.
@@ -1331,25 +1434,25 @@ These capabilities are not required for the initial 2.0 scope.
 
 Exceptions should remain conceptually distinct from Evolution.
 
-Evolution investigates the chronological development of the user's relationship with media, including periods of interest, recurring phases, and changes in consumption, evaluation, enjoyment, and engagement.
+Evolution investigates the chronological development of the user's relationship with media, including changes in activity, evaluation, and other recorded responses.
 
-Exceptions investigates individual experiences that stand out from established patterns or are otherwise unusually distinctive.
+Exceptions investigates individual Experiences that stand out from established patterns or are otherwise unusually distinctive.
 
-An entire phase or period of activity should not be classified as an exception merely because it differs from what came before. Such periods are meaningful parts of the user's chronological experience and belong within Evolution.
+An entire phase or period of activity should not be classified as an exception merely because it differs from what came before. Such periods are meaningful parts of the user's chronological Experience and belong within Evolution.
 
-A phase may contain multiple outliers or exceptions, and an individual exception may occur during an otherwise ordinary phase. Neither should automatically redefine the other.
+A period may contain multiple outliers or exceptions, and an individual exception may occur during an otherwise ordinary period. Neither should automatically redefine the other.
 
 Relationships may investigate connections between unusual entries, while Affinity may establish patterns against which exceptions can be identified. Exceptions should not duplicate those responsibilities.
 
 ### Provisional Exceptions Definition
 
-**Exceptions identifies and explains individual media entries that are unusually distinctive or meaningfully diverge from established patterns in the user's archive, and explores what those experiences may reveal without overstating the available evidence.**
+**Exceptions identifies and explains individual media entries that are unusually distinctive or meaningfully diverge from established patterns in the user's archive, and explores what those Experiences may reveal without overstating the available evidence.**
 
 **Work Profile Relationship Boundary**
 
-Work Profiles may present established, evidence-supported relationships as part of understanding an individual work. However, the Work Profile is not intended to replace the Relationships discovery family or provide a full relationship-exploration interface in 2.0. Tentative and emerging connections, richer bidirectional exploration, and user-created relationships remain future 2.x capabilities.
+Work Profiles may present established, evidence-supported relationships as part of understanding an individual Work. However, the Work Profile is not intended to replace the Relationships discovery family or provide a full relationship-exploration interface in 2.0. Tentative and emerging connections, richer bidirectional exploration, and user-created relationships remain future 2.x capabilities.
 
-**Status:** Conceptual direction established; initial 2.0 scope identified. Detailed detection methods and evidence thresholds remain unresolved.
+**Status:** Conceptual direction established; initial 2.0 scope approved. Detailed detection methods and evidence thresholds remain unresolved.
 
 ---
 
@@ -1357,176 +1460,199 @@ Work Profiles may present established, evidence-supported relationships as part 
 
 ## 8.1 Decisions and Direction Accepted So Far
 
-| Item                                    | Current position                                                                                                                                                                                                                                                                                                                                                                                |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Overall 2.0 direction                   | Mature archive + intelligence platform, with selected companion elements                                                                                                                                                                                                                                                                                                                        |
-| Primary product excitement              | Discovering unexpected patterns in one's own taste                                                                                                                                                                                                                                                                                                                                              |
-| Historical data remediation             | Active archive-maintenance workstream. Historical imported entries are being reviewed, and newer spreadsheet entries need reconciliation. This work is not a prerequisite for defining the intelligence capabilities of 2.0.                                                                                                                                                                    |
-| Discovery families                      | Affinity, Relationships, Evolution, Exceptions                                                                                                                                                                                                                                                                                                                                                  |
-| Family selection                        | All are candidates, but each must earn its place                                                                                                                                                                                                                                                                                                                                                |
-| Evidence philosophy                     | Evidence must precede interpretation                                                                                                                                                                                                                                                                                                                                                            |
-| Explainability                          | Discoveries should expose their supporting evidence and limitations                                                                                                                                                                                                                                                                                                                             |
-| User authority                          | WASABI proposes interpretations; the user retains interpretive authority                                                                                                                                                                                                                                                                                                                        |
-| Intelligence model                      | Independent by default, collaborative by design                                                                                                                                                                                                                                                                                                                                                 |
-| Cross-family synthesis                  | The four discovery families retain independent analytical responsibilities and establish their own findings. Cross-family synthesis may combine independently established findings into broader discoveries, including emergent connections, without becoming a fifth discovery family or allowing one family's conclusions to substitute for another's evidence.                               |
-| Affinity                                | Must investigate positive, negative, conditional, neutral, and mixed associations, while distinguishing insufficient evidence from no demonstrated association.                                                                                                                                                                                                                                 |
-| Relationships                           | Should include all three proposed discovery experiences and other unexpected connections                                                                                                                                                                                                                                                                                                        |
-| External recommendations                | A distinct personal media companion capability, separate from archive-internal Relationships. Recommendations consume established intelligence to identify new works the user may want to experience and explain why.                                                                                                                                                                           |
-| Recommendation media scope              | 2.0 recommendations are limited to movies. Books and games are deferred to 2.x.                                                                                                                                                                                                                                                                                                                 |
-| Recommendation candidates               | Recommend only movies that are new to the user's archive. Previously recorded works are excluded in 2.0, regardless of whether they are completed, in progress, or unwatched.                                                                                                                                                                                                                   |
-| Recommendation evidence                 | Recommendations must be grounded in established affinities. A single strongly established positive affinity may be sufficient; multiple affinities may provide additional support. Weak, emerging, or insufficiently supported associations must not be presented as established evidence.                                                                                                      |
-| Negative affinities in recommendations  | Established negative affinities should be considered as contextual evidence, not automatic exclusion rules. A negative response to one work does not by itself establish a negative affinity. Where relevant, recommendation explanations should identify potential mismatches alongside positive matches.                                                                                      |
-| Recommendation explanations             | Every recommendation must explain why it was selected, connecting it to specific established affinities and inspectable supporting evidence.                                                                                                                                                                                                                                                    |
-| Recommendation presentation             | Recommendations should be presented as an unranked collection, without implying a comparative order or unsupported precision.                                                                                                                                                                                                                                                                   |
-| Recommendation generation               | Intelligence reassessment maintains and updates established affinities. Recommendation generation is a separate capability that consumes the latest available intelligence when recommendations are needed; it is not automatically coupled to every reassessment.                                                                                                                              |
-| Saved recommendations                   | Users may save recommendations for later, view saved recommendations, and remove them. Saving is organizational only: it does not constitute evidence of preference, influence affinities or future recommendation selection, or train the intelligence system. A recommendation remains separate from the archive until the user actually records the work.                                    |
-| Recommendation discovery boundaries     | Exploratory recommendations intended to challenge or broaden established taste, recommendations for previously recorded works, recommendations for books or games, user-triggered refresh, streaming availability, and advanced recommendation feedback or personalization are deferred to 2.x.                                                                                                 |
-| Discovery priority                      | Favor revelation while retaining confirmation                                                                                                                                                                                                                                                                                                                                                   |
-| Relationship discovery                  | Prioritize meaningful, evidence-supported, non-obvious connections without excluding confirmatory findings                                                                                                                                                                                                                                                                                      |
-| Archive completeness                    | Intelligence must account for missing entries, incomplete scores, and limitations in archive coverage                                                                                                                                                                                                                                                                                           |
-| Future import workflow                  | A repeatable spreadsheet import and reconciliation process is a possible future capability, not a finalized commitment                                                                                                                                                                                                                                                                          |
-| Visual and interaction refinement       | Styling consistency is part of the 2.0 planning scope; the extent of the broader UI audit remains to be investigated                                                                                                                                                                                                                                                                            |
-| Evaluation and enjoyment                | Should be distinguishable; a high evaluation does not necessarily indicate high enjoyment                                                                                                                                                                                                                                                                                                       |
-| Enjoyment as a scoring dimension        | Considered valuable and worthy of implementation investigation; final scoring-system role remains unresolved                                                                                                                                                                                                                                                                                    |
-| Engagement                              | Recognized as a potentially distinct aspect of the media experience; its relationship to evaluation and enjoyment remains to be investigated                                                                                                                                                                                                                                                    |
-| Evolution                               | Should investigate consumption trends, periods of interest, shifting priorities, and changes in evaluation, enjoyment, and engagement over time.                                                                                                                                                                                                                                                |
-| Exceptions terminology                  | Distinguish outliers (unusual entries regardless of established patterns) from exceptions (entries that meaningfully diverge from established patterns)                                                                                                                                                                                                                                         |
-| Exceptions discovery priority           | Favor meaningful distinctiveness over statistical rarity                                                                                                                                                                                                                                                                                                                                        |
-| Exceptions presentation                 | Support individual discoveries and broader observations across multiple outliers or exceptions when sufficient evidence exists                                                                                                                                                                                                                                                                  |
-| Exceptions 2.0 scope                    | Identify meaningful outliers and exceptions within individual media categories; explain their supporting evidence                                                                                                                                                                                                                                                                               |
-| Exceptions scope boundary               | Focus on individual media entries; chronological phases and eras belong to Evolution                                                                                                                                                                                                                                                                                                            |
-| Exceptions future scope                 | Cross-media outlier detection, deeper candidate investigation, and recurring-exception analysis are deferred to future releases                                                                                                                                                                                                                                                                 |
-| Evolution phase detection               | WASABI should automatically identify periods of interest from available archive evidence; users should not be required to define or maintain phases                                                                                                                                                                                                                                             |
-| Phase recurrence                        | Interests may fade and return; gaps in activity do not automatically indicate permanent loss of interest                                                                                                                                                                                                                                                                                        |
-| Phase intensity                         | Consider duration, recurrence, absolute activity, and relative prominence together; none independently establishes enjoyment                                                                                                                                                                                                                                                                    |
-| Overlapping phases                      | Multiple independently detected phases may overlap; overlap alone does not establish a meaningful relationship                                                                                                                                                                                                                                                                                  |
-| Phase boundaries                        | Accommodate gradual decline, abrupt transitions, and uncertain boundaries                                                                                                                                                                                                                                                                                                                       |
-| Phase continuity                        | Distinguish temporary lulls from interruptions that may indicate separate phases, using an evidence-sensitive time threshold                                                                                                                                                                                                                                                                    |
-| Nested phases                           | Evidence-supported hierarchy is desirable but a 2.0 stretch goal, not a launch requirement                                                                                                                                                                                                                                                                                                      |
-| Changing phase composition              | Detecting changes in the characteristics or sub-interests within an ongoing phase is a 2.0 stretch goal                                                                                                                                                                                                                                                                                         |
-| Cross-media Evolution                   | Support both media-specific trends and phases and meaningful patterns across media types                                                                                                                                                                                                                                                                                                        |
-| Evaluation over time                    | Track changes in individual evaluation dimensions within media types and across the archive                                                                                                                                                                                                                                                                                                     |
-| Enjoyment and engagement over time      | Investigate changes independently of evaluation, without inferring missing historical information                                                                                                                                                                                                                                                                                               |
-| Evolution scope boundary                | Focus on observable changes in 2.0; sophisticated causal explanations for those changes are deferred to future releases                                                                                                                                                                                                                                                                         |
-| Relationships mechanisms                | Investigate similarity, contrast, clustering, and association as complementary ways of identifying meaningful connections                                                                                                                                                                                                                                                                       |
-| Relationship evidence provenance        | Preserve where relationship evidence originated and how each relationship was established. Distinguish structured archive data, enriched work information, external source claims, WASABI-inferred characteristics and relationships, and user-provided context. User-created relationship records and collaborative refinement of discoveries are deferred to 2.x.                             |
-| Affinity and Relationships boundary     | Affinity investigates how characteristics relate to user responses; Relationships investigates connections among works and characteristics regardless of evaluation                                                                                                                                                                                                                             |
-| Trends and phases                       | Treat directional trends and periods of concentrated interest as distinct but complementary forms of Evolution discovery                                                                                                                                                                                                                                                                        |
-| Phase visualization                     | A Gantt-style timeline is a promising exploratory presentation concept, not a finalized UI requirement                                                                                                                                                                                                                                                                                          |
-| Affinity enjoyment and engagement scope | Investigate associations with enjoyment and engagement in 2.0 when relevant measurements are available. Establishing how these aspects should be measured and represented remains an open design question; introducing new measurements is not yet a settled commitment.                                                                                                                        |
-| Affinity evidence scope                 | Affinity draws on relevant evidence from the shared, provenance-aware evidence foundation, including user archive records and enriched work information; each conclusion retains family-specific reasoning and evidence requirements.                                                                                                                                                           |
-| Affinity evidence provenance            | Distinguish user-identified characteristics, external source claims, and characteristics inferred by WASABI. Preserve provenance, reliability, and uncertainty when using enriched work information to establish or explain associations.                                                                                                                                                       |
-| Affinity discovery stages               | Distinguish individual observations, emerging associations, and established affinities; established affinities require recurring evidence across multiple entries                                                                                                                                                                                                                               |
-| Affinity association types              | Investigate positive, negative, conditional, neutral, and mixed associations                                                                                                                                                                                                                                                                                                                    |
-| Affinity combinations                   | Investigate combinations of characteristics, initially limited to pairs and small groups                                                                                                                                                                                                                                                                                                        |
-| Affinity temporal analysis              | Investigate how associations between characteristics and user responses change over time, while preserving historical patterns                                                                                                                                                                                                                                                                  |
-| Affinity inconsistencies                | Investigate meaningful differences in responses to works with similar characteristics without inventing explanations                                                                                                                                                                                                                                                                            |
-| Affinity evaluation dimensions          | Analyze associations with individual evaluation dimensions as well as overall evaluation                                                                                                                                                                                                                                                                                                        |
-| Affinity enjoyment and engagement       | Investigate enjoyment and engagement independently of evaluation when measurements are available; do not infer missing historical information                                                                                                                                                                                                                                                   |
-| Affinity media scope                    | Support both cross-media and media-specific affinities                                                                                                                                                                                                                                                                                                                                          |
-| Affinity evidence sufficiency           | Distinguish insufficient evidence from evidence that does not demonstrate a meaningful association                                                                                                                                                                                                                                                                                              |
-| Affinity association strength           | Communicate the strength and consistency of observed associations separately from confidence                                                                                                                                                                                                                                                                                                    |
-| Affinity confidence                     | Account for sample size, evidence coverage, and limitations when evaluating confidence                                                                                                                                                                                                                                                                                                          |
-| Affinity provisional findings           | Allow potentially meaningful findings to be presented provisionally when evidence is insufficient to establish an affinity                                                                                                                                                                                                                                                                      |
-| Affinity future expansion               | More complex characteristic combinations, independent-contribution analysis, and feedback-driven refinement remain candidates for future 2.x development. External information is part of the shared enrichment direction for 2.0, not inherently deferred.                                                                                                                                     |
-| Overall discovery experience            | Hybrid of proactive discovery presentation and optional user-directed exploration                                                                                                                                                                                                                                                                                                               |
-| Discovery feed                          | Primary feed ranked by meaningfulness and potential value, rather than recency alone                                                                                                                                                                                                                                                                                                            |
-| Recent discoveries                      | Separate, smaller section highlighting the newest findings regardless of significance                                                                                                                                                                                                                                                                                                           |
-| Discovery exploration                   | Discoveries should provide entry points into broader investigations of evidence and meaningful connections                                                                                                                                                                                                                                                                                      |
-| Visual exploration                      | Contextual visual relationship maps are a promising option; displaying the entire archive graph simultaneously is not the intended direction                                                                                                                                                                                                                                                    |
-| Discovery management                    | Users may optionally dismiss, save, or mark discoveries as interesting; interaction is not required                                                                                                                                                                                                                                                                                             |
-| Discovery management and analysis       | Dismissing, saving, or marking discoveries as interesting must not affect analytical conclusions, scoring, or WASABI's assessment and prioritization of discovery significance in 2.0                                                                                                                                                                                                           |
-| Explainability scope                    | Inspecting the evidence and reasoning behind discoveries is a central 2.0 capability                                                                                                                                                                                                                                                                                                            |
-| Substantive user feedback               | Confirming, rejecting, correcting, or commenting on interpretations is deferred to a future 2.x release; feedback must remain separate from original archive evidence                                                                                                                                                                                                                           |
-| Feedback-driven learning                | Using substantive user feedback to refine future interpretations and analysis is deferred to a future 2.x release                                                                                                                                                                                                                                                                               |
-| Work Profiles                           | 2.0 will provide one unified Work Profile per work, clearly distinguishing information about the work from the user's personal experience. Profiles will be accessible consistently wherever a work appears and may show established, evidence-supported connections. Tentative connections, richer bidirectional relationship exploration, and user-created relationships are deferred to 2.x. |
+The following table summarizes important product decisions and directions. The approved 2.0 capability boundaries are established in the Capability Area Identification document. Detailed requirements and decomposition continue separately.
+
+| Item                                   | Current position                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overall product direction              | Three complementary pillars: Archive, Discovery, and Recommendation.                                                                                                                                                                                                                                                                                                                                                 |
+| Central product promise                | A personal media archive that learns from what the user experiences, uncovers meaningful patterns in their tastes, and uses those discoveries to recommend movies they might love—with explanations.                                                                                                                                                                                                                 |
+| Primary product excitement             | Discovering unexpected patterns in one's own taste.                                                                                                                                                                                                                                                                                                                                                                  |
+| Historical data remediation            | Active archive-maintenance work. Historical records may need correction or completion; external records may need careful reconciliation. This work is distinct from comprehensive import functionality.                                                                                                                                                                                                              |
+| Capability scope                       | First-pass scope triage of all 13 Capability Areas is complete and approved. Detailed requirements and decomposition remain in progress.                                                                                                                                                                                                                                                                             |
+| Discovery families                     | Affinity, Relationships, Evolution, and Exceptions are all approved 2.0 capabilities with distinct responsibilities and bounded core scope.                                                                                                                                                                                                                                                                          |
+| Evidence philosophy                    | Evidence must precede interpretation.                                                                                                                                                                                                                                                                                                                                                                                |
+| Explainability                         | Important discoveries and recommendations should expose their supporting evidence and limitations.                                                                                                                                                                                                                                                                                                                   |
+| User authority                         | WASABI proposes interpretations; the user retains authority over their archive and personal interpretations.                                                                                                                                                                                                                                                                                                         |
+| Intelligence model                     | Independent analysis and explainability are core; substantive user feedback and feedback-driven learning are future 2.x capabilities.                                                                                                                                                                                                                                                                                |
+| Cross-family synthesis                 | The four discovery families retain independent analytical responsibilities and establish their own findings. Cross-family synthesis may combine independently established findings into broader discoveries, including straightforward emergent connections, without becoming a fifth discovery family or allowing one family's conclusions to substitute for another's evidence.                                    |
+| Archive and Experience model           | Works and individual Experiences are separate records; multiple Experiences may belong to one Work.                                                                                                                                                                                                                                                                                                                  |
+| Evaluation and response                | Evaluations belong to individual Experiences. Evaluation, enjoyment, and engagement are distinct; enjoyment and engagement measurement remain open.                                                                                                                                                                                                                                                                  |
+| Archive membership                     | The archive represents Works the user has actually begun or completed experiencing, not merely future intentions.                                                                                                                                                                                                                                                                                                    |
+| External import                        | Comprehensive external import and reconciliation are future 2.x capabilities. A narrower existing-record reconciliation workflow remains under investigation.                                                                                                                                                                                                                                                        |
+| Backup and restoration                 | Reliable backup and full archive restoration are approved 2.0 capabilities. Selective restoration and elaborate recovery are future 2.x.                                                                                                                                                                                                                                                                             |
+| Affinity                               | Must investigate positive, negative, conditional, neutral, and mixed associations, while distinguishing insufficient evidence from no demonstrated association.                                                                                                                                                                                                                                                      |
+| Affinity combinations                  | Combinations of characteristics are within the initial scope, initially focusing on pairs and small groups.                                                                                                                                                                                                                                                                                                          |
+| Affinity evidence                      | Affinity uses available, sufficiently supported Work characteristics and recorded user responses, preserving provenance and uncertainty.                                                                                                                                                                                                                                                                             |
+| Affinity and enjoyment                 | Investigate enjoyment and engagement independently of evaluation when measurements are available. Introducing new measurements is not yet a settled commitment.                                                                                                                                                                                                                                                      |
+| Affinity temporal analysis             | Basic comparison of current and earlier affinities is supported through Evolution. Sophisticated temporal affinity modeling is future 2.x.                                                                                                                                                                                                                                                                           |
+| Affinity and recommendation            | Learned affinities are the primary intelligence foundation for the movie recommender. The recommender must not rely only on genre matching or hand-authored rules.                                                                                                                                                                                                                                                   |
+| Relationships                          | Identify basic relationships between Works based on shared characteristics; identify meaningful similarities and contrasts; explain their supporting evidence.                                                                                                                                                                                                                                                       |
+| Relationship mechanisms                | Similarity, contrast, clustering, and association remain useful investigative concepts. Sophisticated clustering and network analysis are future 2.x.                                                                                                                                                                                                                                                                |
+| Relationship evidence provenance       | Preserve where relationship evidence originated and how each relationship was established. Distinguish structured archive data, available Work information, external source claims, WASABI-inferred characteristics and relationships, and user-provided context. User-created relationship records and collaborative refinement of discoveries are deferred to 2.x.                                                 |
+| Affinity and Relationships boundary    | Affinity investigates how characteristics relate to user responses; Relationships investigates connections among Works and characteristics regardless of evaluation.                                                                                                                                                                                                                                                 |
+| Evolution                              | Basic trends in activity and evaluations; meaningful preference changes over time; comparison of current and earlier affinities; use of evaluation history and Experience dates; no unsupported claims.                                                                                                                                                                                                              |
+| Trends and phases                      | Treat directional trends and periods of concentrated interest as distinct but complementary concepts. Basic trends are 2.0 core; sophisticated phase detection remains an emerging direction or future 2.x capability.                                                                                                                                                                                               |
+| Phase detection                        | Automatic identification of interest phases is a promising direction; users should not have to maintain analytical phases. It is not a mandatory 2.0 launch requirement.                                                                                                                                                                                                                                             |
+| Phase recurrence                       | If phase detection is pursued, interests may fade and return; gaps in activity do not automatically indicate permanent loss of interest.                                                                                                                                                                                                                                                                             |
+| Phase intensity                        | Duration, recurrence, absolute activity, and relative prominence may be considered together; none independently establishes enjoyment.                                                                                                                                                                                                                                                                               |
+| Overlapping phases                     | Multiple independently detected phases may overlap; overlap alone does not establish a meaningful relationship.                                                                                                                                                                                                                                                                                                      |
+| Phase boundaries                       | Accommodate gradual decline, abrupt transitions, and uncertain boundaries if phase detection is implemented.                                                                                                                                                                                                                                                                                                         |
+| Phase continuity                       | Distinguish temporary lulls from interruptions that may indicate separate phases, using an evidence-sensitive time threshold.                                                                                                                                                                                                                                                                                        |
+| Nested phases                          | Evidence-supported hierarchy is desirable but a future 2.x or stretch consideration, not a 2.0 launch requirement.                                                                                                                                                                                                                                                                                                   |
+| Changing phase composition             | Detailed detection of changes in characteristics or sub-interests within an ongoing phase is a future 2.x or stretch consideration.                                                                                                                                                                                                                                                                                  |
+| Cross-media Evolution                  | Support meaningful comparisons across media types while preserving media-specific differences.                                                                                                                                                                                                                                                                                                                       |
+| Evaluation over time                   | Basic analysis of changes in recorded evaluation dimensions using Experience dates and evaluation history.                                                                                                                                                                                                                                                                                                           |
+| Enjoyment and engagement over time     | Investigate changes independently of evaluation when measurements are available; do not infer missing historical information.                                                                                                                                                                                                                                                                                        |
+| Evolution scope boundary               | Focus on observable changes in 2.0; sophisticated phase detection and causal explanations for those changes are not baseline requirements.                                                                                                                                                                                                                                                                           |
+| Exceptions terminology                 | Distinguish outliers (unusual entries regardless of established patterns) from exceptions (entries that meaningfully diverge from established patterns).                                                                                                                                                                                                                                                             |
+| Exceptions discovery priority          | Favor meaningful distinctiveness over statistical rarity.                                                                                                                                                                                                                                                                                                                                                            |
+| Exceptions presentation                | Support individual discoveries and broader observations across multiple outliers or exceptions when sufficient evidence exists.                                                                                                                                                                                                                                                                                      |
+| Exceptions 2.0 scope                   | Identify basic outliers in evaluations and affinities and individual entries that meaningfully diverge from established patterns; provide simple evidence-based explanations.                                                                                                                                                                                                                                        |
+| Exceptions scope boundary              | Focus on individual media categories in the initial scope; chronological phases and eras belong to Evolution.                                                                                                                                                                                                                                                                                                        |
+| Exceptions future scope                | Cross-media outlier detection, deeper candidate investigation, comprehensive anomaly detection, and recurring-exception analysis are future 2.x possibilities.                                                                                                                                                                                                                                                       |
+| Recommendation media scope             | 2.0 recommendations are limited to movies. Books and games are deferred to 2.x.                                                                                                                                                                                                                                                                                                                                      |
+| Recommendation candidates              | Recommend only movies that are new to the user's archive. Previously recorded Works are excluded in 2.0, regardless of whether they are completed, in progress, or unwatched.                                                                                                                                                                                                                                        |
+| Recommendation evidence                | Recommendations must be grounded in established affinities. A single strongly established positive affinity may be sufficient; multiple affinities may provide additional support. Weak, emerging, or insufficiently supported associations must not be presented as established evidence.                                                                                                                           |
+| Negative affinities in recommendations | Established negative affinities should be considered as contextual evidence, not automatic exclusion rules. A negative response to one Work does not by itself establish a negative affinity. Where relevant, recommendation explanations should identify potential mismatches alongside positive matches.                                                                                                           |
+| Recommendation explanations            | Every recommendation must explain why it was selected, connecting it to specific established affinities and inspectable supporting evidence.                                                                                                                                                                                                                                                                         |
+| Recommendation presentation            | Recommendations should be presented as an unranked collection, without implying a comparative order or unsupported precision.                                                                                                                                                                                                                                                                                        |
+| Recommendation generation              | Intelligence reassessment maintains and updates established affinities. Recommendation generation is a separate capability that consumes the latest available intelligence when recommendations are needed; it is not automatically coupled to every intelligence refresh.                                                                                                                                           |
+| Saved recommendations                  | Users may save recommendations for later, view saved recommendations, and remove them. Saving or removing a recommendation is organizational only. It does not constitute evidence of preference or influence the intelligence system. A recommendation remains separate from the archive until the user actually records the Work.                                                                                  |
+| Recommendation discovery boundaries    | Exploratory recommendations intended to challenge or broaden established taste, recommendations for previously recorded Works, recommendations for books or games, user-triggered recommendation refresh, streaming availability, and advanced recommendation feedback or personalization are future 2.x possibilities.                                                                                              |
+| Intelligence lifecycle                 | Archive changes indicate that updated analytical results are available. Existing results remain available until the user chooses to refresh.                                                                                                                                                                                                                                                                         |
+| Intelligence refresh                   | User-triggered batch refresh from the latest saved archive state. Analytical outputs presented together must reflect the same archive snapshot.                                                                                                                                                                                                                                                                      |
+| Automatic reassessment                 | Event-driven publication, scheduled broader reassessment, and sophisticated dependency-based reassessment are not baseline 2.0 requirements. Internal optimizations are acceptable if the user-facing model is preserved.                                                                                                                                                                                            |
+| Discovery priority                     | Favor revelation while retaining confirmation.                                                                                                                                                                                                                                                                                                                                                                       |
+| Archive completeness                   | Intelligence must account for missing entries, incomplete evaluations, and limitations in archive coverage.                                                                                                                                                                                                                                                                                                          |
+| Visual and interaction refinement      | Styling consistency and usability are cross-cutting product quality concerns. The extent of a broader interface audit remains to be investigated.                                                                                                                                                                                                                                                                    |
+| Overall discovery experience           | Hybrid of proactive discovery presentation and optional user-directed exploration.                                                                                                                                                                                                                                                                                                                                   |
+| Discovery feed                         | Primary feed should prioritize meaningfulness and potential value, rather than recency alone.                                                                                                                                                                                                                                                                                                                        |
+| Recent discoveries                     | A separate, smaller section highlighting newer findings is a promising presentation direction.                                                                                                                                                                                                                                                                                                                       |
+| Discovery exploration                  | Discoveries should provide entry points into broader investigations of evidence and meaningful connections.                                                                                                                                                                                                                                                                                                          |
+| Visual exploration                     | Contextual visual relationship maps are a promising option; displaying the entire archive graph simultaneously is not the intended direction.                                                                                                                                                                                                                                                                        |
+| Discovery management                   | Users may optionally dismiss, save, or mark discoveries as interesting; interaction is not required.                                                                                                                                                                                                                                                                                                                 |
+| Discovery management and analysis      | Dismissing, saving, or marking discoveries as interesting must not affect analytical conclusions, scoring, or WASABI's assessment and prioritization of discovery significance in 2.0.                                                                                                                                                                                                                               |
+| Explainability scope                   | Inspecting the evidence and reasoning behind discoveries is a central 2.0 capability.                                                                                                                                                                                                                                                                                                                                |
+| Substantive user feedback              | Confirming, rejecting, correcting, or commenting on interpretations is deferred to a future 2.x release; feedback must remain separate from original archive evidence.                                                                                                                                                                                                                                               |
+| Feedback-driven learning               | Using substantive user feedback to refine future interpretations and analysis is deferred to a future 2.x release.                                                                                                                                                                                                                                                                                                   |
+| Work Profiles                          | 2.0 provides useful Work Profiles combining core Work information, the user's Experiences and evaluations, characteristics, and related findings. Users can inspect and correct important Work information, see basic information origins, and exclude inaccurate or irrelevant information. Extensive enrichment, advanced profile customization, and richer relationship exploration are future 2.x possibilities. |
 
 ## 8.2 Important Open Questions
+
+The following questions remain open for further product and requirements investigation. Their inclusion does not imply that the underlying capability is outside the approved 2.0 scope.
+
+**Discovery and evidence**
 
 - What should count as a discovery rather than a statistic or observation?
 - How should evidence strength and confidence be represented?
 - How should WASABI handle insufficient data?
-- How should previously unmeasured characteristics be identified?
-- For a future 2.x collaboration capability, how should substantive user feedback influence future interpretations?
 - How should the four discovery families maintain distinct analytical responsibilities while sharing evidence and contributing to cross-family synthesis?
 - How should cross-family synthesis combine independently established findings, preserve family-specific evidence and confidence, and distinguish a genuinely emergent discovery from a coincidental overlap?
-- What new data, if any, should the archive collect to support 2.0?
-- Which capabilities can be delivered using the existing archive?
-- Which capabilities justify changes to the underlying data model?
-- What should the user experience feel like when a discovery is presented?
-- How should WASABI determine when an entry is sufficiently distinctive to qualify as an outlier or sufficiently divergent from an established pattern to qualify as an exception?
-- How should WASABI measure archive completeness and score coverage?
-- How should discoveries account for missing evaluations or entries?
-- How should WASABI distinguish an incomplete dataset from a genuine absence of preference?
-- How should historical spreadsheet entries be reconciled with existing database records?
-- What should a future repeatable import and reconciliation workflow support?
-- How should the application's interactive controls and visual styling be made consistent with its existing aesthetic?
-- Which interface elements should be included in a broader visual and interaction audit?
 - How should discoveries be prioritized to balance unexpected revelation with useful confirmation?
-- How should WASABI distinguish evaluation, enjoyment, and engagement?
-- Should enjoyment become a universal scoring dimension or be handled differently?
-- How should historical entries accommodate a scoring dimension that did not previously exist?
-- Should users be able to revisit selected historical entries and add enjoyment scores?
-- How should WASABI represent missing enjoyment data without treating it as neutral?
-- How should Evolution distinguish consumption trends from changing enjoyment or appreciation?
-- How should WASABI identify periods of interest that overlap, recur, or do not align with fixed calendar periods?
-- Should enjoyment be recorded using a numerical scale, a binary response, or another form of measurement?
-- How should WASABI determine the amount and duration of evidence required to classify an interest or phase as an established pattern rather than an emerging or tentative one?
-- How should WASABI determine the appropriate time threshold for distinguishing a temporary lull from an interruption that separates two phases?
-- How should phase boundaries account for the frequency and nature of different kinds of media activity?
-- How should WASABI determine whether a relationship is meaningful when it connects works with very different evaluations?
 - How should WASABI assess and prioritize the meaningfulness of discoveries?
 - How should discovery prioritization balance evidence strength, explanatory value, specificity, and non-obviousness?
 - How should users navigate from an initial discovery into related evidence and findings?
 - What contextual visualizations would make relationships easier to explore without overwhelming the user?
 - How should saved and dismissed discoveries behave as the underlying archive and its analysis change?
-- How should WASABI identify, classify, and validate previously unmeasured characteristics using the shared evidence foundation, including enriched work information, external source claims, and WASABI-generated interpretations?
+
+**Archive and historical information**
+
+- What new data, if any, should the archive collect to support 2.0?
+- Which capabilities can be delivered using the existing archive?
+- Which capabilities justify changes to the underlying data model?
+- How should WASABI measure archive completeness and evaluation coverage?
+- How should discoveries account for missing evaluations or entries?
+- How should WASABI distinguish an incomplete dataset from a genuine absence of preference?
+- How should known external records be reconciled with existing database records while preserving the archive as authoritative?
+- What should a future repeatable import and reconciliation workflow support?
+- How should the application's interactive controls and visual styling be made consistent with its existing aesthetic?
+- Which interface elements should be included in a broader visual and interaction audit?
+
+**Evaluation, enjoyment, and engagement**
+
+- How should WASABI distinguish evaluation, enjoyment, and engagement in the user experience?
+- Should enjoyment become a universal scoring dimension or be handled differently?
+- How should historical entries accommodate a scoring dimension that did not previously exist?
+- Should users be able to revisit selected historical entries and add enjoyment information?
+- How should WASABI represent missing enjoyment data without treating it as neutral?
+- How should Evolution distinguish consumption trends from changing enjoyment or appreciation?
+- Should enjoyment be recorded using a numerical scale, a binary response, or another form of measurement?
+- How should engagement be captured without conflating it with enjoyment or evaluation?
+
+**Evolution**
+
+- How should WASABI identify periods of interest that overlap, recur, or do not align with fixed calendar periods if phase detection is pursued?
+- How should WASABI determine the amount and duration of evidence required to classify a trend or phase as established rather than emerging or tentative?
+- How should WASABI determine the appropriate time threshold for distinguishing a temporary lull from an interruption that separates two phases?
+- How should phase boundaries account for the frequency and nature of different kinds of media activity?
+- How should basic comparisons between current and earlier affinities be presented?
+- What level of temporal analysis is useful without requiring sophisticated phase or causal modeling?
+
+**Relationships and Exceptions**
+
+- How should WASABI determine whether a relationship is meaningful when it connects Works with very different evaluations?
+- How should WASABI distinguish a meaningful similarity from superficial overlap?
+- How should basic relationship findings be presented and explored?
+- How should WASABI determine when an entry is sufficiently distinctive to qualify as an outlier or sufficiently divergent from an established pattern to qualify as an exception?
+- How should Affinity and Exceptions coordinate when an inconsistent response also qualifies as an unusual individual entry?
+- How should Affinity and Evolution coordinate when an association changes over time?
+
+**Affinity and Work understanding**
+
+- How should previously unmeasured characteristics be identified and classified using the available shared evidence foundation?
 - How should inferred characteristics be validated, represented, and revised as archive evidence changes?
 - What evidence thresholds should distinguish provisional associations from established affinities?
 - How should association strength and confidence be calculated and communicated without implying false precision?
 - How should WASABI investigate pairs and small groups of characteristics while controlling for coincidental combinations?
 - How should Affinity represent conditional associations across genres, media types, contexts, and evaluation dimensions?
-- How should Affinity detect and explain changes in associations over time?
 - How should WASABI investigate inconsistent responses without forcing an unsupported explanation?
 - How should enjoyment and engagement be measured and represented so they can become independent subjects of Affinity analysis?
 - How should cross-media affinity comparisons account for differences in media-specific scoring dimensions and available evidence?
-- How should Affinity and Exceptions coordinate when an inconsistent response also qualifies as an unusual individual entry?
-- How should Affinity and Evolution coordinate when an association changes over time?
-- How should WASABI select external information sources for different types of media and subject areas?
+
+**Recommendation**
+
 - How should WASABI identify and assemble a suitable candidate pool of external movies for recommendation?
 - What criteria should guide candidate evaluation against established positive and negative affinities, without turning contextual mismatches into automatic exclusions?
 - What external movie information is necessary to identify candidates, evaluate their relevance, and support evidence-based recommendation explanations?
 - How should potential movie-data providers be evaluated for catalog coverage, metadata quality, reliability, licensing, cost, and API limitations?
 - How should saved recommendations behave as the archive and its established affinities change?
+- How should recommendation generation use the latest available intelligence without being automatically coupled to intelligence refresh?
+
+**Work identity, provenance, and profiles**
+
+- How should WASABI select external information sources for different types of media and subject areas?
 - How should source reliability be evaluated in a subject-specific way, and how should that differ from WASABI's confidence in its own interpretations?
 - How should WASABI distinguish independent corroboration from repeated claims that originate from the same underlying source?
-- How should work-matching confidence be calibrated, and what evidence is sufficient for automatic association?
+- How should Work-matching confidence be calibrated, and what evidence is sufficient for automatic association?
 - How should the shared characteristic vocabulary evolve while maintaining semantic consistency and avoiding unnecessary duplication or drift?
 - How should WASABI represent competing source claims, ambiguous interpretations, and insufficient information without manufacturing certainty?
-- How should changes to enriched work profiles trigger targeted reassessment, cross-family investigation, and broader periodic reassessment?
+- How should Work Profile information origins and limitations be communicated clearly without requiring a comprehensive source-management interface?
+- How should changes to Work information be reflected in the next user-triggered intelligence refresh?
 - How should enrichment coverage, missing information, and unresolved uncertainty be communicated to users?
-
----
 
 # 9. Investigation Process Going Forward
 
-The four discovery families have now been investigated individually at the conceptual level.
+The initial conceptual investigation of the four discovery families has established their distinct responsibilities and their place in the WASABI 2.0 product.
 
-The next step is to examine how they work together as a unified intelligence system.
+The next planning stage is to translate the product direction into a more detailed understanding of the capabilities required across the entire product.
 
-This review should establish:
+The first-pass scope triage of all 13 Capability Areas has been completed and approved. The Capability Area Identification document records the approved 2.0 Core and future 2.x boundaries.
 
-1. How the four families complement one another.
-2. Where their responsibilities overlap and where their boundaries should remain distinct.
-3. How discoveries in one family may inform or provide evidence for another.
-4. Whether the families represent independent capabilities, complementary analytical perspectives, or some combination of the two.
-5. How discoveries should be prioritized and presented as part of a cohesive product experience.
-6. Which capabilities belong in the core 2.0 scope, which are stretch goals, and which should be deferred.
+Capability decomposition is now the active planning activity. It develops the high-level capability areas into more specific responsibilities, clarifies their boundaries, identifies relevant information and evidence, and investigates dependencies before detailed requirements and implementation decisions are established.
 
-Detailed investigation of individual families may continue where important questions remain unresolved.
+The decomposition should preserve the distinctions between:
 
-We should not jump prematurely into implementation plans, technologies, or feature lists.
-The goal is to understand what WASABI 2.0 should be before deciding how to build it.
+- **Approved 2.0 scope:** Capabilities explicitly included in the initial product scope.
+- **Established decisions:** Product and conceptual decisions already agreed upon.
+- **Detailed exploration:** Concepts examined in greater depth without necessarily having complete requirements.
+- **Emerging directions:** Promising approaches that need further investigation or agreement.
+- **Open questions:** Matters that remain unresolved.
+- **Future 2.x:** Capabilities deliberately deferred beyond the initial release.
+- **Implementation proposals:** Possible technical or architectural approaches that are not product decisions.
+
+The work should continue incrementally. Detailed investigation of an individual capability may expose dependencies or questions that require revisiting another area, but this should not silently expand the approved scope.
+
+We should not jump prematurely into implementation plans, technologies, or feature lists. The goal is to understand what WASABI 2.0 should do before deciding how to build it.
 
 **Unified Intelligence Experience**
 
@@ -1550,7 +1676,7 @@ The intended experience is a hybrid of a discovery feed and an exploratory envir
 
 The primary discovery feed should prioritize findings according to their meaningfulness, significance, and potential value to the user rather than chronological order alone.
 
-A separate, smaller section should highlight the most recently generated discoveries, regardless of their significance. This allows users to remain aware of WASABI's ongoing analytical activity without allowing recency to dominate the primary discovery experience.
+A separate, smaller section highlighting newer discoveries is a promising presentation direction. It would allow users to remain aware of recent analytical results without allowing recency to dominate the primary discovery experience.
 
 Meaningfulness and statistical strength should not be treated as interchangeable. A rare or statistically unusual observation is not automatically an important discovery, and a less unusual finding may provide substantial explanatory value.
 
@@ -1558,7 +1684,7 @@ The methods WASABI uses to assess and prioritize meaningfulness remain to be inv
 
 **Exploration**
 
-Discoveries should serve as entry points into a broader exploratory experience. Users should be able to inspect supporting evidence, examine contributing entries, investigate related findings, and follow meaningful connections throughout their archive.
+Discoveries should serve as entry points into a broader exploratory experience. Users should be able to inspect supporting evidence, examine contributing Works and Experiences, investigate related findings, and follow meaningful connections throughout their archive.
 
 Exploration should be optional. WASABI must provide valuable discoveries independently rather than requiring users to conduct their own investigations to receive value from the application.
 
@@ -1572,7 +1698,7 @@ Users should have the option to manage discoveries without being required to par
 
 WASABI should provide useful discovery and prioritization by default. Users who prefer a passive experience should not need to dismiss, save, rate, or otherwise interact with findings.
 
-Optional discovery-management capabilities may include:
+Optional discovery-management capabilities include:
 
 - **Dismiss:** Remove a discovery from the user's active discovery presentation without deleting its supporting evidence or necessarily invalidating the analysis.
 - **Save:** Preserve a discovery for convenient access and later reference.
@@ -1580,38 +1706,40 @@ Optional discovery-management capabilities may include:
 
 These interactions are intended to support personal organization and exploration. They must not be required for WASABI to function effectively.
 
-For the initial 2.0 scope, these actions should not influence analytical conclusions, scoring, or the system's assessment and prioritization of discovery significance.
+For the initial 2.0 scope, these actions must not influence analytical conclusions, scoring, or the system's assessment and prioritization of discovery significance.
 
 Learning from user interaction to personalize future discovery analysis or prioritization is a possible future capability, but is outside the current 2.0 scope.
 
 ## 9.1 Supporting Workstreams
 
-In addition to investigating the four discovery families, WASABI 2.0 planning should account for several supporting areas of work.
+In addition to investigating the four discovery families, WASABI 2.0 planning must account for the archive, work understanding, user experience, recommendation, and other supporting capabilities identified in the Capability Area Identification document.
 
-These workstreams may progress alongside discovery-family research, but their detailed implementation should not be allowed to prematurely determine the product's direction.
+These areas may progress alongside capability decomposition, but their detailed implementation should not be allowed to prematurely determine the product's direction.
 
-These areas help establish the reliability, usability, and presentation of the overall product. They should support the central intelligence ambition rather than displace it.
+They help establish the reliability, usability, and presentation of the overall product. They should support the three product pillars rather than displace them.
 
 **A. Archive integrity and completeness**
 
-The archive must provide a sufficiently reliable foundation for analysis.
+The archive must provide a sufficiently reliable foundation for the rest of the product.
 
 Areas for investigation include:
 
-- Completing historical entries with missing scores.
-- Reconciling newer spreadsheet entries with the database.
-- Identifying incomplete or inconsistent records.
+- Completing historical records with missing or inaccurate information.
+- Correcting Work and Experience information without losing relevant history.
+- Distinguishing missing, unknown, incomplete, and intentionally unrecorded information.
+- Identifying possible duplicate or inconsistent records.
 - Understanding how missing information affects analytical results.
 - Communicating archive coverage and evidence sufficiency to the user.
-- Considering a future repeatable import and reconciliation workflow.
+- Establishing reliable backup, restoration, and export capabilities.
+- Considering the boundaries of a narrow existing-record reconciliation workflow.
 
-Current historical data remediation is an active concern. The design of a more comprehensive future import workflow remains open.
+Current historical data remediation is an active concern. The design of comprehensive external import and reconciliation remains future 2.x scope.
 
 **B. Visual and interaction consistency**
 
 WASABI's interface should present a cohesive visual language across its screens and interactive elements.
 
-Some controls currently retain default browser styling that contrasts sharply with the application's aesthetic. The white-and-blue sliders are one example.
+Some controls may retain default browser styling that contrasts sharply with the application's aesthetic. The white-and-blue sliders are one example.
 
 Areas worth investigating include:
 
@@ -1626,59 +1754,103 @@ These are potential audit areas rather than a finalized implementation checklist
 
 The intention is to improve visual and interaction consistency, not necessarily redesign the entire application.
 
+Accessibility, reliability, resilience, performance, privacy, security, and user data control are cross-cutting quality expectations. They should inform capability decomposition and subsequent design work rather than be treated as additional product pillars.
+
 **C. Intelligence and discovery**
 
-The four proposed discovery families remain the primary subject of product investigation:
+The four discovery families are established 2.0 capabilities:
 
 1. Affinity.
 2. Relationships.
 3. Evolution.
 4. Exceptions.
 
-Their value, evidence requirements, distinctiveness, and relationship to one another must be established before implementation decisions are made.
+Their detailed requirements, evidence needs, boundaries, and dependencies must be developed through capability decomposition.
+
+The shared evidence foundation, cross-family synthesis, intelligence lifecycle, and discovery experience are supporting capabilities that allow the families to operate as a coherent product.
+
+**D. Work identity and content understanding**
+
+The product requires reliable identification and sufficiently structured understanding of archived Works.
+
+The initial scope includes core descriptive information and meaningful structured characteristics that can support Affinity, Relationships, and movie recommendations. Users must be able to inspect and correct important information and distinguish known information from unknown or uncertain information.
+
+Broad automated enrichment, extensive multi-provider source management, and sophisticated identity resolution are not implied by the initial scope.
+
+**E. External movie recommendation**
+
+The initial recommender must identify movies outside the user's archive using established learned affinities.
+
+Recommendations must consider positive and negative preference evidence, use meaningful characteristics beyond genre, and explain why a movie is being recommended.
+
+Candidate discovery, provider selection, matching, and recommendation generation remain areas for further requirements investigation. The recommendation capability must remain distinct from intelligence refresh.
 
 **Overall priority**
 
-The archive provides the foundation, visual consistency supports the experience, and intelligence remains the defining product ambition.
+The Archive provides the reliable personal record. Discovery develops an evidence-supported understanding of the user's tastes and experiences. Recommendation uses that understanding to help the user explore movies.
 
-Supporting workstreams should be evaluated according to how they improve the reliability, usability, and value of that ambition.
+Supporting workstreams should be evaluated according to how they improve the reliability, usability, and value of these three pillars.
 
-### 9.2 Content Understanding and Work Enrichment
+## 9.2 Content Understanding and Work Enrichment
 
-WASABI 2.0 should develop a substantially richer understanding of the individual works contained in the user's archive.
+WASABI 2.0 requires a reliable, structured understanding of the individual Works contained in the user's archive.
 
-The goal is not simply to collect additional metadata. WASABI should build an evidence-supported understanding of what each work contains, how it is structured, and what meaningful characteristics distinguish it. This understanding should provide a shared foundation for discovery, comparison, relationship analysis, and other forms of archive intelligence.
+The goal is not simply to collect additional metadata. WASABI must be able to identify a Work and maintain enough descriptive information and meaningful characteristics to support the initial discovery capabilities and movie recommendations.
 
-Enrichment should be attempted automatically for every archived work. A work should not need to meet a minimum information threshold to receive a Work Profile or an enrichment attempt. When information is sparse or unavailable, WASABI should represent those limitations explicitly rather than filling gaps with unsupported assumptions.
+This understanding should be available through a shared foundation so that the relevant capabilities can use it without each family maintaining an independent or conflicting representation of a Work.
+
+The initial 2.0 scope is deliberately bounded. It does not require an exhaustive descriptive profile, broad automated enrichment of every possible aspect of every Work, or extensive multi-provider metadata management.
+
+**Approved 2.0 foundation**
+
+The initial Work-understanding capability must support:
+
+- Reliable identification of the Work represented by an archive record.
+- Core descriptive information, such as title, media type, creator, and relevant release information.
+- Sufficient structured characteristics to support useful Affinity analysis and movie recommendations.
+- Shared characteristics across media types, with media-specific characteristics where appropriate.
+- A distinction between genres and characteristics.
+- The ability to inspect and correct important Work information.
+- A clear distinction between established, inferred, uncertain, conflicting, and unknown information.
+- Basic visibility into the origins of important imported or enriched information.
+- Preservation of relevant provenance and uncertainty.
+
+The system should not require every possible descriptive field to be populated. Missing information must remain distinguishable from a known absence of a characteristic.
+
+The following areas preserve broader conceptual exploration. They may inform future requirements, but must not be interpreted as a commitment to deliver every capability described below in the initial 2.0 release.
 
 **A. Two Complementary Layers of Understanding**
 
-Each work should have two complementary forms of enriched information:
+Work understanding may eventually include two complementary forms of information:
 
 **Descriptive Profile**
 
-A descriptive profile provides a substantive account of the work itself. Depending on the medium and available evidence, this may include:
+A descriptive profile could provide a substantive account of the Work itself. Depending on the medium and available evidence, this may include:
 
 - Narrative, subject matter, and themes.
 - Setting, environment, and atmosphere.
 - Characters and their roles.
 - Structure, progression, and presentation.
 - Mechanics, systems, and player agency where applicable.
-- Other meaningful qualities that help explain what the work is and what distinguishes it.
+- Other meaningful qualities that help explain what the Work is and what distinguishes it.
 
-The descriptive profile should be as informative as the available evidence reasonably permits. These examples are not a mandatory metadata checklist. The depth and nature of the description should reflect the work and the information that can actually be established.
+The descriptive profile should be as informative as the available evidence reasonably permits. These examples are not a mandatory metadata checklist. The depth and nature of the description should reflect the Work and the information that can actually be established.
+
+A comprehensive descriptive profile is an emerging direction, not a prerequisite for every archived Work in the initial 2.0 scope.
 
 **Structured Characteristics**
 
-WASABI should also identify meaningful characteristics from the descriptive understanding of each work.
+WASABI must maintain enough meaningful structured characteristics to support the approved discovery and recommendation capabilities.
 
-These characteristics provide a structured way to compare works, identify recurring qualities, and support analytical questions across the archive.
+These characteristics provide a structured way to compare Works, identify recurring qualities, and support analytical questions across the archive.
 
 Examples might include isolation, unreliable narration, environmental storytelling, nonlinear progression, restricted environments, or psychological tension.
 
-Descriptive information and structured characteristics should complement one another. The description provides context and nuance; structured characteristics make meaningful qualities identifiable and comparable.
+Descriptive information and structured characteristics should complement one another. A description provides context and nuance; structured characteristics make meaningful qualities identifiable and comparable.
 
 Neither layer should be treated as a substitute for the other.
+
+The initial 2.0 requirement concerns sufficient, useful characteristics—not exhaustive characterization or a complete descriptive profile for every Work.
 
 **B. Shared and Media-Specific Understanding**
 
@@ -1692,13 +1864,13 @@ At the same time, meaningful distinctions must be preserved. Examples include:
 - Books: narrative perspective, prose style, structure, and thematic development.
 - Video: cinematography, editing, narrative structure, and tone.
 
-These are illustrative areas of understanding, not fixed requirements for every work.
+These are illustrative areas of understanding, not fixed requirements for every Work.
 
 The system should support both cross-media comparisons and media-specific interpretation without forcing different forms of media into identical descriptive or analytical structures.
 
 **C. An Evolving Characteristic Vocabulary**
 
-WASABI's structured characteristics should use an evolving vocabulary rather than an uncontrolled collection of labels.
+WASABI's structured characteristics should use a coherent vocabulary rather than an uncontrolled collection of labels.
 
 Characteristics may have meaningful relationships, including:
 
@@ -1709,15 +1881,15 @@ Characteristics may have meaningful relationships, including:
 
 Related characteristics must retain their distinct meanings. The existence of a relationship between two concepts does not establish that they are interchangeable or that one necessarily implies the other.
 
-The vocabulary should support:
+The vocabulary should be capable of supporting:
 
 - Creation of genuinely new characteristics when existing concepts cannot adequately describe a meaningful quality.
 - Identification and consolidation of duplicates, synonyms, and equivalent concepts.
-- Management of meaningful relationships between characteristics.
+- Representation of meaningful relationships between characteristics.
 - Stability against gradual changes in meaning or increasingly broad application.
 - More specific concepts when an existing concept is insufficient, rather than silently redefining the existing concept.
 
-The origin and development of characteristics should remain traceable, including their supporting evidence and whether they originated from external information, WASABI interpretation, or information explicitly identified or recorded by the user.
+The origin and development of characteristics should remain traceable where relevant, including whether they originated from external information, WASABI interpretation, or information explicitly identified or recorded by the user.
 
 **Shared, Media-Specific, and Archive-Specific Concepts**
 
@@ -1725,143 +1897,173 @@ The characteristic system should accommodate three complementary scopes:
 
 - **Shared concepts:** Characteristics applicable across WASABI's supported media types.
 - **Media-specific concepts:** Characteristics meaningful to a particular medium or its distinctive forms of expression.
-- **Archive-specific interpretations:** Concepts or interpretations that emerge from the particular works and patterns within an individual user's archive.
+- **Archive-specific interpretations:** Concepts or interpretations that emerge from the particular Works and patterns within an individual user's archive.
 
 An archive-specific interpretation should not automatically become a shared characteristic. Its broader usefulness and consistency should be established before it is incorporated into the shared vocabulary.
+
+A comprehensive vocabulary-management system and extensive semantic relationship framework are future 2.x possibilities. The initial 2.0 requirement is a sufficiently consistent set of characteristics to support the approved product capabilities.
 
 **D. Genre Classification**
 
 Genre classification should remain distinct from structured characteristics.
 
-Genres provide recognizable classifications of a work, while structured characteristics describe more specific qualities that may occur across multiple genres.
+Genres provide recognizable classifications of a Work, while structured characteristics describe more specific qualities that may occur across multiple genres.
 
-WASABI should not impose an arbitrary hard limit of three genres per work.
+WASABI should not impose an arbitrary hard limit of three genres per Work.
 
 Instead, genre assignments should distinguish between:
 
-- **Primary genres:** A limited set of genres that represent the work's central or dominant classifications.
-- **Secondary genres:** Additional meaningful genres that help describe the work without necessarily defining its central identity.
+- **Primary genres:** A limited set of genres that represent the Work's central or dominant classifications.
+- **Secondary genres:** Additional meaningful genres that help describe the Work without necessarily defining its central identity.
 
 Secondary genres should not have an arbitrary numerical ceiling, but every assignment must remain defensible and supported by evidence. Removing the hard limit must not result in indiscriminate labeling.
 
-Primary and secondary classifications describe the work itself. They must not be determined by how highly the user evaluates or enjoys it.
+Primary and secondary classifications describe the Work itself. They must not be determined by how highly the user evaluates or enjoys it.
 
-Genre classifications may evolve as WASABI obtains better information or revises its understanding of a work.
+Genre classifications may evolve as WASABI obtains better information or revises its understanding of a Work.
 
 **E. Source Information, Reliability, and Ambiguity**
 
 WASABI should preserve the distinction between information asserted by sources and interpretations developed by WASABI.
 
-Source information should retain its origin and be evaluated according to its relevance and reliability for the particular subject being established.
+Important imported or enriched information should retain its origin. Source reliability should be considered in relation to the particular subject being established.
 
-Source reliability should be assessed by subject area rather than through a single universal reliability score. A source may be highly reliable for release information but less reliable for thematic interpretation or other descriptive claims.
-
-Source reliability must also remain distinct from WASABI's confidence in its own conclusions.
+Source reliability must remain distinct from WASABI's confidence in its own conclusions. A source may be reliable for release information but less reliable for thematic interpretation or other descriptive claims.
 
 Multiple sources repeating the same underlying information should not automatically be treated as independent corroboration.
 
-When sources disagree or provide competing interpretations, WASABI should preserve those differences rather than silently selecting one account and presenting it as definitive.
+When sources disagree or provide competing interpretations, WASABI should avoid silently selecting one account and presenting it as definitive.
 
 The system should distinguish between:
 
-- Multiple valid interpretations of a work.
+- Multiple valid interpretations of a Work.
 - Unresolved disagreement between sources.
 - Insufficient information to establish a conclusion.
 
-Ambiguity may be a legitimate property of a work. A work may meaningfully cross genre boundaries, support multiple interpretations, or resist a single definitive classification.
+Ambiguity may be a legitimate property of a Work. A Work may meaningfully cross genre boundaries, support multiple interpretations, or resist a single definitive classification.
 
 **True ambiguity is superior to manufactured certainty.**
 
 WASABI should communicate what can be established, what remains uncertain, and where competing interpretations exist. Unsupported details should remain unknown rather than being guessed.
 
+The initial 2.0 scope requires sufficient provenance and uncertainty information for important imported or enriched claims. Comprehensive source comparison, sophisticated reliability scoring, and advanced evidence lineage are future 2.x possibilities.
+
 **F. Work Identity and External Matching**
 
-Each specific work or release should have its own distinct identity and descriptive profile.
+Each specific Work or release should have a sufficiently reliable identity.
 
 Different versions, remakes, remasters, expanded editions, and adaptations should not automatically be treated as interchangeable.
 
 For example, an original release of a game and its later remake may share substantial characteristics while differing meaningfully in narrative, mechanics, presentation, or other qualities. Each should retain its own identity while preserving established relationships to the other.
 
-Matching an archived entry to an externally identified work should account for uncertainty.
+Matching an archived entry to an externally identified Work must account for uncertainty.
 
-The intended direction is:
+The following is an exploratory matching direction:
 
-- **High confidence:** WASABI may automatically associate an entry with the likely matching work.
-- **Moderate confidence:** WASABI should present a likely match and relevant alternatives for review.
+- **High confidence:** WASABI may associate an entry with a likely matching Work when the available evidence is sufficiently reliable.
+- **Moderate confidence:** WASABI may present a likely match and relevant alternatives for review.
 - **Low confidence:** WASABI should leave the match unresolved rather than make an unsupported association.
 
-Users should have a way to correct an incorrect match.
+Users must be able to correct important Work identity information.
 
-A correction should improve the affected entry, but should not automatically become a universal matching rule for unrelated works. Broader feedback-driven refinement may be investigated separately.
+A correction should improve the affected record, but should not automatically become a universal matching rule for unrelated Works. Broader feedback-driven refinement may be investigated separately.
+
+The precise confidence thresholds, automatic matching rules, and sophisticated identity-resolution behavior remain open questions. Extensive multi-provider identity resolution is future 2.x scope.
 
 **G. Continuous Enrichment and Reassessment**
 
-Enrichment should be an ongoing process rather than a one-time operation performed when a work first enters the archive.
+Work information may change as new or better evidence becomes available.
 
-When new or better evidence becomes available, WASABI should be capable of:
+An evolving understanding of a Work may eventually involve:
 
-- Updating the descriptive profile.
+- Updating descriptive information.
 - Reassessing structured characteristics and genre classifications.
-- Revisiting relationships between characteristics and works.
-- Preserving the provenance and history of relevant changes.
-- Reconsidering affected findings and discoveries.
-- Revising or withdrawing conclusions that are no longer supported.
+- Revisiting relationships between characteristics and Works.
+- Preserving the provenance of relevant changes.
+- Making updated information available to discovery capabilities.
+- Reconsidering affected findings during a subsequent intelligence refresh.
 
-Changes to information about a work must not overwrite or alter the user's original archive record or personal experience.
+Changes to information about a Work must not overwrite or alter the user's original archive record or personal Experience.
 
-The enriched understanding of a work and the user's experience of that work must remain distinct, even as both evolve over time.
+The enriched understanding of a Work and the user's Experience of that Work must remain distinct, even as both evolve over time.
 
-This process should complement the broader reassessment model established in Section 3.
+The user-triggered intelligence refresh model described in Section 3 governs when updated analytical results are generated. Continuous automated enrichment and automatic publication of reassessed findings are not baseline 2.0 requirements.
 
 **H. User Inspection and Correction**
 
-Users should be able to inspect and, where appropriate, correct or exclude information within a work's enriched profile.
+Users must be able to inspect and correct important Work information.
 
-The system should distinguish between different kinds of user intervention:
+The system should preserve the distinction between different kinds of user intervention:
 
-- Correcting descriptive information about a work.
-- Challenging or correcting a characteristic or interpretation established by WASABI.
-- Excluding information obtained from an external source.
+- Correcting descriptive information about a Work.
+- Correcting an important characteristic or interpretation associated with a Work.
+- Excluding information that is inaccurate or irrelevant.
+- Correcting the user's own archive record or personal Experience information.
 
-These actions have different meanings and should not be conflated with editing the user's own archive record.
+These actions have different meanings and should not be conflated.
 
-The user should retain authority over their personal archive while being able to inspect, correct, and challenge the information and interpretations presented in an individual work's enriched profile. These capabilities concern WASABI's understanding of the work itself and must remain distinct from substantive feedback on discovery-family conclusions or feedback-driven refinement of analytical reasoning, which are deferred to 2.x.
+The user should retain authority over their personal archive while being able to inspect, correct, and exclude important information presented about an individual Work.
+
+Basic inspection, correction, and exclusion are part of the approved 2.0 direction. Comprehensive source management, extensive annotation, and sophisticated enrichment-feedback workflows are future 2.x possibilities.
+
+These capabilities concern information about an individual Work. They do not constitute a general feedback mechanism for confirming, rejecting, or refining discovery-family conclusions. Substantive feedback on discoveries and feedback-driven refinement of analytical reasoning remain deferred to 2.x.
 
 **I. Coverage and Uncertainty**
 
-Every archived work should receive an enrichment attempt, regardless of how much information is available.
+WASABI should make the coverage and limitations of Work information understandable to the user.
 
-WASABI should make the coverage and limitations of each enriched profile understandable to the user.
-
-A profile may contain substantial descriptive information, partial information, unresolved interpretations, or very little established information. These differences should be represented transparently.
+A Work may have substantial descriptive information, partial information, unresolved interpretations, or very little established information. These differences should be represented transparently.
 
 Missing information must not be interpreted as evidence that a characteristic, theme, or other quality is absent.
 
 WASABI should distinguish between what is established, what is inferred, what is disputed, and what remains unknown.
 
+The initial 2.0 scope requires this distinction where it materially affects Work identity, important characteristics, discovery evidence, or recommendation explanations. A comprehensive coverage-management interface is not required.
+
 **Scope Direction**
 
-Content understanding and work enrichment are intended to be part of the shared intelligence foundation for WASABI 2.0, not isolated features created only when a particular discovery requires additional information.
+Work identity and content understanding are part of the shared foundation for WASABI 2.0.
 
-The objective is to develop a richer, continuously maintained understanding of the entire archive so that all four discovery families can draw on relevant evidence.
+The objective is to establish reliable Work identities, core descriptive information, and sufficient structured characteristics for the four discovery families and the movie recommender to operate meaningfully.
 
 The exact external information sources, enrichment methods, validation procedures, update frequency, and user-interaction mechanisms remain subjects for further investigation.
 
+Broad automated enrichment, extensive descriptive profiles, comprehensive multi-provider metadata coverage, sophisticated source reliability management, and continuous enrichment workflows remain future 2.x possibilities unless separately approved.
+
 ### 9.3 Work Profiles
 
-WASABI 2.0 introduces a unified **Work Profile** for every individual book, game, or video in the archive.
+WASABI 2.0 should provide a useful **Work Profile** that brings together important information about an individual Work, the user's Experiences with it, and relevant established connections.
 
-The Work Profile provides a consistent destination for understanding a work, the user's experience of it, and its established connections to other works. It brings together the enriched understanding established through Section 9.2 with the user's own archive record, while keeping these distinct sources of information clearly separated.
+The Work Profile provides a consistent place to inspect a Work and understand its relationship to the user's archive and tastes. It should keep information about the Work distinct from the user's own records and responses.
 
-A Work Profile should exist for every archived work, regardless of how much information WASABI can establish about it. Its completeness and coverage should be transparent, including what is known, what remains uncertain, and what information is unavailable.
+The approved 2.0 scope is a useful, coherent profile—not an exhaustive content dossier or comprehensive source-management interface.
+
+**Approved 2.0 profile responsibilities**
+
+A Work Profile should bring together:
+
+- Core descriptive information about the Work.
+- The user's individual Experiences and their evaluations.
+- Relevant structured characteristics.
+- Relevant established findings or connections.
+- Basic visibility into the origins of important enriched information.
+- The ability to inspect and correct important Work information.
+- A simple way to exclude information that is inaccurate or irrelevant.
+- Context that helps explain the relationship between the Work and the user's tastes.
+
+The profile should remain useful when some information is unavailable. Missing or uncertain information must not be replaced with unsupported assumptions.
+
+The following sections preserve the more detailed Work Profile exploration. They describe useful directions and possible future extensions, not a requirement that every detail be implemented in the initial 2.0 release.
 
 **A. A Consistent Destination**
 
-Every representation of a work throughout WASABI should provide a consistent, intuitive path to its Work Profile.
+A consistent Work Profile is the preferred presentation direction.
 
-This should apply across the Library, discoveries, recommendations, lists, and other relevant views. Users should not need to navigate through a particular feature to access a work's profile.
+Representations of a Work throughout WASABI—such as the Library, discoveries, recommendations, and lists—should provide an intuitive path to its profile where appropriate.
 
-Contextual entry points may direct users to relevant sections or information within the profile, but the Work Profile remains the common destination.
+Contextual entry points may direct users to relevant information within the profile, but the Work Profile should remain the common destination for understanding an individual Work.
+
+The exact navigation model and whether every appearance of a Work must link directly to the profile remain interface-design questions.
 
 **B. Three Complementary Areas of Understanding**
 
@@ -1869,67 +2071,69 @@ The Work Profile brings together three distinct but related areas:
 
 **Information About the Work**
 
-This area presents WASABI's enriched understanding of the work, including:
+This area presents the important information WASABI has established about the Work, including:
 
-- Descriptive information about its narrative, setting, themes, characters, structure, mechanics, and other relevant qualities.
-- Primary and secondary genre classifications.
-- Structured characteristics and their meaningful relationships.
-- Relevant source information and provenance.
-- WASABI's interpretations, including their supporting evidence, confidence, uncertainty, and any unresolved disagreements.
-- The completeness and coverage of the available information.
+- Core descriptive information.
+- Relevant genre classifications.
+- Structured characteristics.
+- Important source or information origins.
+- Relevant uncertainty or unresolved ambiguity.
 
-The information presented should reflect what can be established about the work rather than what the user thinks or feels about it.
+More extensive descriptive profiles, detailed source comparison, comprehensive provenance displays, and sophisticated confidence information are possible future extensions.
 
-**The User's Experience**
+The information presented should reflect what can be established about the Work rather than what the user thinks or feels about it.
 
-This area presents the user's personal archive record, including:
+**The User's Experiences**
 
-- Scores and individual evaluation dimensions.
-- Completion status.
-- Notes and personal observations.
-- Reviews and other recorded reflections.
-- Other information documenting the user's experience of the work.
+This area presents the user's personal archive records, including:
 
-The user's experience must remain distinct from WASABI's description and interpretation of the work. WASABI must not overwrite personal observations with externally sourced information or allow the user's evaluation to determine the work's characteristics and genres.
+- Individual Experiences and their lifecycle states.
+- Evaluations and relevant evaluation dimensions.
+- Personal response information and notes, where recorded.
+- Experience dates and relevant history.
 
-**Established Connections**
+The user's Experiences must remain distinct from WASABI's description and interpretation of the Work. WASABI must not overwrite personal observations with externally sourced information or allow the user's evaluation to determine the Work's characteristics and genres.
 
-This area presents evidence-supported relationships between the work and other works.
+**Established Connections and Findings**
 
-Connections may include shared characteristics, established relationships such as remakes or adaptations, and other meaningful associations that WASABI can support with sufficient evidence.
+This area presents relevant established findings and evidence-supported connections that help explain the Work's relationship to the user's tastes or other archived Works.
 
-Connections should be explainable rather than presented as unsupported similarity claims. Their provenance and relevant limitations should remain inspectable.
+Connections should be explainable rather than presented as unsupported similarity claims. Their relevant evidence and limitations should remain inspectable.
+
+The initial Work Profile should not become a full relationship-exploration interface. More extensive bidirectional exploration, tentative connections, and complex relationship visualization remain future 2.x possibilities.
 
 **C. Coverage, Uncertainty, and Evolving Information**
 
-The Work Profile should communicate the current state of WASABI's understanding without implying that every work can be described with equal completeness.
+The Work Profile should communicate the important limitations of WASABI's understanding without implying that every Work can be described with equal completeness.
 
-Profiles may contain substantial information, partial information, competing interpretations, or very little established information. These differences should be represented transparently.
+Profiles may contain substantial information, partial information, competing interpretations, or very little established information. These differences should be represented honestly.
 
-The profile should distinguish between established information, WASABI interpretations, unresolved ambiguity, and information that remains unknown.
+The profile should distinguish between established information, WASABI interpretations, unresolved ambiguity, and information that remains unknown where those distinctions affect the user's understanding.
 
-As new evidence becomes available, the enriched information and established connections may change. The Work Profile should reflect WASABI's current understanding while preserving the provenance and history necessary to understand meaningful changes.
+As new evidence becomes available, Work information and established connections may change. The Work Profile should reflect the current available understanding while preserving relevant provenance.
 
-Updates to information about a work must not alter the user's original archive record or recorded experience.
+Updates to information about a Work must not alter the user's original archive record or recorded Experience.
 
 **D. Inspection and User Authority**
 
-Users should be able to inspect the information and interpretations presented in a Work Profile and, where appropriate, correct or exclude information.
+Users should be able to inspect important information and interpretations presented in a Work Profile and, where appropriate, correct or exclude information.
 
 The profile should support a clear distinction between:
 
-- Correcting descriptive information about a work.
-- Challenging or correcting a WASABI interpretation.
-- Excluding information obtained from an external source.
-- Editing the user's own archive record or personal observations.
+- Correcting descriptive information about a Work.
+- Correcting an important characteristic or interpretation associated with a Work.
+- Excluding information that is inaccurate or irrelevant.
+- Editing the user's own archive record or personal Experience information.
 
 These actions represent different kinds of intervention and must not be conflated.
 
-The user retains authority over their personal archive and should be able to inspect, correct, and exclude information in a Work Profile. These capabilities apply to the information and interpretations about an individual work presented in that profile. They do not constitute a general feedback mechanism for confirming, rejecting, or refining discovery-family conclusions. Substantive feedback on discoveries and feedback-driven refinement of analytical interpretations remain deferred to 2.x.
+The user retains authority over their personal archive and should be able to inspect, correct, and exclude important information in a Work Profile. These capabilities apply to information about an individual Work and do not constitute a general feedback mechanism for confirming, rejecting, or refining discovery-family conclusions.
+
+Substantive feedback on discoveries and feedback-driven refinement of analytical interpretations remain deferred to 2.x.
 
 **E. Connections and Relationship Scope**
 
-In 2.0, Work Profiles may present established, evidence-supported relationships that contribute to understanding an individual work.
+In 2.0, Work Profiles may present relevant established, evidence-supported relationships and findings that contribute to understanding an individual Work.
 
 The initial Work Profile is not intended to be a full relationship-exploration interface or a replacement for the Relationships discovery family.
 
@@ -1937,9 +2141,10 @@ The following capabilities remain deferred to 2.x:
 
 - Tentative, emerging, or provisional connections.
 - Richer bidirectional relationship exploration, including connections based on contrast, indirect relationships, and less obvious associations.
-- User-created relationships, allowing users to manually connect works based on their own observations or interpretations.
+- User-created relationships, allowing users to manually connect Works based on their own observations or interpretations.
+- Extensive relationship visualization and network exploration.
 
-These capabilities may expand how users explore relationships without changing the Work Profile's role as the central destination for understanding an individual work.
+These capabilities may expand how users explore relationships without changing the Work Profile's role as a central destination for understanding an individual Work.
 
 **F. Design Principle**
 
@@ -1947,20 +2152,28 @@ A Work Profile should be useful as an independently inspectable reference while 
 
 Users should be able to explore it when interested, but ordinary use of WASABI should not require them to browse or manually maintain profiles.
 
-The Work Profile is intended to make WASABI's understanding of individual works accessible, transparent, and useful throughout the application without making profile management a prerequisite for receiving value from the intelligence system.
+The Work Profile is intended to make WASABI's important understanding of individual Works accessible, transparent, and useful throughout the application without making profile management a prerequisite for receiving value from the intelligence system.
 
 ---
 
 # 10. Guiding Product Ambition
 
-The central ambition emerging from this discussion is:
+WASABI 2.0 is built around three connected ambitions:
 
-**WASABI should help people discover, understand, and explore patterns in their own relationship with media that they might never have recognized on their own.**
+**Archive:** Provide a reliable, flexible, and user-controlled record of the Works someone has experienced and their individual Experiences with those Works.
+
+**Discovery:** Develop an evidence-supported understanding of the user's tastes and experiences by identifying affinities, relationships, changes over time, and exceptions—and by combining these perspectives when doing so produces additional insight.
+
+**Recommendation:** Use established discoveries, particularly learned affinities, to identify movies outside the user's archive that the user may enjoy, while explaining the positive and negative evidence behind each recommendation.
+
+The central ambition is:
+
+**WASABI should help people discover, understand, and explore patterns in their own relationship with media that they might never have recognized on their own—and use those discoveries to find movies they might love.**
 
 It should be capable of independent investigation, transparent about its evidence, open to user context and interpretation, and careful about the distinction between what it knows and what it merely suspects.
 
 The product should not simply tell users what they like.
 
-It should help them discover _how_, _when_, and _in what ways_ they respond to the things they experience—and give them the tools to explore those discoveries further.
+It should help them discover _how_, _when_, and _in what ways_ they respond to the things they experience—and give them meaningful ways to explore those discoveries further.
 
-**Working principle: WASABI can tell you what it sees, show you why it sees it, and invite you to decide what it means.**
+**Working principle: WASABI can tell you what it sees, show you why it sees it, and use what it learns to help you discover what to experience next.**
