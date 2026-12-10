@@ -1,0 +1,1394 @@
+# WASABI 2.0 — Master Handoff, Decisions & Project Continuity Record
+
+**Last consolidated:** December 10, 2026  
+**Project:** WASABI 2.0  
+**Repository:** https://github.com/zjtheilen/media-tracker  
+**Authoritative development branch:** `v2_0_dev`  
+**Current verified branch commit:** `b907f238`  
+**Commit message:** `docs: establish WASABI 2.0 capability scope`
+
+---
+
+# 1. Purpose and Authority
+
+This document preserves the product direction, approved scope, established decisions, detailed capability exploration, emerging directions, unresolved questions, existing implementation baseline, documentation status, and collaboration rules for WASABI 2.0.
+
+It is intended to provide continuity across conversations and serve as a backup when resuming project work.
+
+It is a supplementary project record, not a replacement for the Git repository.
+
+## Source-of-truth hierarchy
+
+1. The current Git repository, particularly the authoritative `v2_0_dev` branch, is the source of truth for documentation and implementation.
+2. Explicit user-approved decisions establish product direction and requirements.
+3. Current planning documents and specifications record those decisions and their development.
+4. Conversation history provides additional decision context, but must be checked against the repository.
+5. Uploaded documents are reference snapshots and may become outdated.
+6. This handoff is a continuity aid and must be reconciled with current project sources when necessary.
+
+Never silently resolve a conflict between these sources. Investigate it and explain the discrepancy.
+
+## Status terminology
+
+This document uses the following labels:
+
+- **APPROVED 2.0 SCOPE:** The user explicitly approved the capability boundary for the initial release.
+- **ESTABLISHED DECISION:** A product or conceptual decision explicitly agreed upon or recorded as a decision in the planning/decomposition work.
+- **DETAILED EXPLORATION:** A capability has been explored in more detail, but its full requirements or decomposition are not necessarily complete.
+- **EMERGING DIRECTION:** A promising direction that should be retained but is not yet a binding requirement.
+- **OPEN QUESTION:** A matter deliberately unresolved.
+- **FUTURE 2.x:** A capability explicitly deferred beyond the initial release.
+- **EXISTING IMPLEMENTATION FACT:** A fact about the current application, not automatically a WASABI 2.0 requirement.
+- **PROPOSAL:** A possible approach that has not been approved.
+
+These distinctions must be maintained in future conversations and documentation.
+
+---
+
+# 2. Project Definition and Product Vision
+
+WASABI is a personal media archive and taste-intelligence application.
+
+WASABI 2.0 evolves the application beyond conventional media tracking. Its purpose is to help users understand their own tastes, uncover meaningful patterns in their experiences, and discover movies they might enjoy.
+
+## Central product promise
+
+WASABI 2.0 is a personal media archive that learns from what you experience, uncovers meaningful patterns in your tastes, and uses those discoveries to recommend movies you might love — explaining why.
+
+## Three approved product pillars
+
+### 2.1 Archive
+
+A reliable, flexible, and user-controlled record of the Works someone has experienced and their individual Experiences with those Works.
+
+The archive preserves evaluations, personal responses, and the history of those experiences.
+
+### 2.2 Discovery
+
+An intelligence system that investigates the archive to uncover meaningful patterns in the user's tastes and experiences.
+
+It identifies affinities, relationships, changes over time, and exceptions, combining these perspectives when doing so produces additional insight.
+
+Discoveries must be grounded in evidence and explainable to the user.
+
+### 2.3 Recommendation
+
+A capability that uses established discoveries, particularly learned affinities, to identify movies outside the user's archive that they may enjoy.
+
+Recommendations must account for positive and negative preferences and explain their supporting evidence.
+
+## Relationship between the pillars
+
+The Archive provides the evidence.
+
+Discovery develops an understanding of the user's tastes.
+
+Recommendation uses that understanding to help the user explore movies they might love.
+
+The three pillars are complementary parts of one product experience, not independent products.
+
+---
+
+# 3. Product and Collaboration Principles
+
+The following principles govern project work.
+
+## 3.1 Product principles
+
+- Evidence before interpretation.
+- Concepts before implementation.
+- Evolution, not rewrite.
+- Preserve useful existing behavior where appropriate without allowing the existing architecture to dictate the 2.0 product model.
+- The archive is authoritative; intelligence is derived.
+- Observations, interpretations, and established findings are distinct.
+- Work characteristics and personal responses are distinct.
+- Explainability is a core product capability.
+- Uncertainty must be represented honestly.
+- Missing information must not be silently interpreted as neutral, negative, or positive evidence.
+- Users retain authority over their archive and personal interpretations.
+- Advanced capabilities should be preserved as future possibilities rather than silently included in 2.0.
+
+## 3.2 Repository rules
+
+- Repository: `https://github.com/zjtheilen/media-tracker`
+- Authoritative development branch: `v2_0_dev`.
+- The user performs all repository edits, commands, branch operations, and commits.
+- ChatGPT must never modify repository files, code, branches, or commits on the user's behalf.
+- Provide exact file paths, sections, proposed replacements, and commands.
+- Review user-supplied diffs carefully before recommending commits.
+- Do not assume a proposed change has been applied.
+- Do not assume a commit occurred without confirmation or Git evidence.
+- Avoid unnecessary changes outside the current scope.
+
+## 3.3 Collaboration style
+
+- Work incrementally in small, clearly defined phases.
+- Explore requirements before implementation.
+- Ask focused questions when decisions are needed, preferably one at a time.
+- Do not prematurely resolve open questions.
+- Explain tradeoffs and make recommendations while leaving final decisions to the user.
+- Preserve established decisions across conversations.
+- Use the current repository when conversation history and documentation disagree.
+- Provide concise handoff summaries at natural stopping points.
+
+---
+
+# 4. Approved 2.0 Capability Scope
+
+The first-pass scope triage of all 13 Capability Areas has been completed and approved by the user.
+
+The capability-area identification document is the approved initial scope baseline.
+
+The scope establishes the responsibilities of the product without prescribing implementation, architecture, technology, or detailed interface design.
+
+The distinction is:
+
+- **2.0 Core:** Required initial-release capabilities.
+- **2.x:** Advanced capabilities deferred to future releases.
+
+The following summaries preserve the approved boundaries.
+
+## CA-01 — Archive and Collection Management
+
+**APPROVED 2.0 CORE**
+- Separate Works and individual Experiences.
+- Multiple Experiences per Work.
+- Record Experience status, dates, evaluations, and personal responses.
+- Essential editing, correction, and history.
+- Basic duplicate detection and safe archive maintenance.
+- Reliable backup and full archive restoration.
+- Usable export for user ownership and portability.
+
+**FUTURE 2.x**
+- Complex Work merging and comprehensive undo.
+- Advanced duplicate-review workflows.
+- Selective restoration and elaborate recovery.
+- Comprehensive external-data import and reconciliation.
+- Supplementary metadata handling.
+- Automated cloud backups and advanced backup management.
+
+**Important:** CA-01 has been explored in more detail than the other capability areas. Its detailed decomposition remains in progress. The first-pass scope triage being complete does not mean CA-01 requirements are complete.
+
+## CA-02 — Work Identity and Content Understanding
+
+**APPROVED 2.0 CORE**
+- Reliable identification of Works.
+- Core descriptive metadata, such as title, media type, creator, and release information.
+- Sufficient structured characteristics for useful affinity analysis and movie recommendations.
+- Inspection and correction of important Work information.
+- Distinguish known information from unknown or uncertain information.
+- Consistent understanding across supported media types, with shared and media-specific characteristics.
+
+**FUTURE 2.x**
+- Extensive multi-provider metadata enrichment.
+- Sophisticated identity resolution across conflicting sources.
+- Detailed source comparison and reliability scoring.
+- Advanced classification of ambiguous characteristics.
+- Broad automated enrichment workflows.
+
+## CA-03 — Shared Evidence and Knowledge Foundation
+
+**APPROVED 2.0 CORE**
+- Preserve provenance of important imported and enriched information.
+- Trace recommendation explanations to supporting information and patterns.
+- Distinguish established information from uncertain or inferred information.
+- Avoid treating repeated claims from the same underlying source as independent evidence.
+- Provide sufficient transparency to understand conclusions.
+
+**FUTURE 2.x**
+- Comprehensive generalized evidence-management framework.
+- Sophisticated confidence and reliability scoring across all sources.
+- Advanced evidence lineage and dependency management.
+- Extensive inspection and management interfaces.
+
+## CA-04 — Media Experience and Response Modeling
+
+**APPROVED 2.0 CORE**
+- Separate Work and Experience records.
+- Multiple independent Experiences per Work.
+- Experience lifecycle states: Started, Paused, Completed, Abandoned.
+- Evaluations associated with individual Experiences.
+- Evaluation revision history distinguishing corrections from reassessments.
+- Basic personal response information needed to understand preferences.
+
+**FUTURE 2.x**
+- Extensive enjoyment and engagement measurement.
+- Detailed media-specific response models.
+- Sophisticated contextual Experience analysis.
+- Additional response dimensions beyond initial recommender needs.
+
+**Important:** The distinction between evaluation, enjoyment, and engagement is fundamental. Their precise measurement and capture remain open design questions.
+
+## CA-05 — Affinity Intelligence
+
+**APPROVED 2.0 CORE**
+- Identify characteristics associated with positive and negative evaluations.
+- Recognize combinations of characteristics, not just isolated genres or categories.
+- Distinguish strong patterns from weak or insufficient evidence.
+- Account for mixed and conditional preferences.
+- Explain supporting archive evidence.
+- Use affinities as the primary intelligence foundation for movie recommendations.
+
+**FUTURE 2.x**
+- Sophisticated context-dependent affinities.
+- Advanced temporal affinity evolution.
+- Highly granular weighting and confidence.
+- Complex multi-characteristic interactions.
+- Extensive visualization.
+
+**NON-NEGOTIABLE:** The initial recommendation engine must use actual learned affinities, not merely genre matching or hand-authored rules.
+
+## CA-06 — Relationship Intelligence
+
+**APPROVED 2.0 CORE**
+- Basic relationships between Works based on shared characteristics.
+- Identify meaningful similarities and contrasts.
+- Support discovery and enrich recommendations.
+- Explain the characteristics behind relationships.
+
+**FUTURE 2.x**
+- Sophisticated clustering and network analysis.
+- Extensive relationship taxonomies.
+- Complex multi-step relationship discovery.
+- Large-scale visualization.
+
+**Principle:** Affinity drives the recommender. Relationship adds a discovery dimension and is not a prerequisite for recommendations.
+
+## CA-07 — Evolution Intelligence
+
+**APPROVED 2.0 CORE**
+- Basic trends in media activity and evaluations.
+- Identify meaningful preference changes over time.
+- Compare current affinities with earlier periods.
+- Use evaluation history and Experience dates.
+- Avoid claims of meaningful change without sufficient evidence.
+
+**FUTURE 2.x**
+- Sophisticated interest-phase detection.
+- Automatic complex taste transitions.
+- Detailed temporal affinity modeling.
+- Advanced causal explanations.
+- Predictive taste-evolution modeling.
+
+## CA-08 — Exception Intelligence
+
+**APPROVED 2.0 CORE**
+- Identify basic outliers in evaluations and affinities.
+- Recognize that exceptions may reveal insights rather than invalidate patterns.
+- Provide simple explanations of why something stands out.
+
+**FUTURE 2.x**
+- Dedicated comprehensive exception framework.
+- Sophisticated anomaly detection.
+- Complex exception classification.
+- Extensive tracking and exploration.
+
+## CA-09 — Cross-Family Intelligence and Synthesis
+
+**APPROVED 2.0 CORE**
+- Combine findings from different intelligence areas.
+- Identify straightforward, meaningful connections.
+- Support broader discovery and recommendation explanations.
+- Avoid presenting contradictory findings as universally true.
+
+**FUTURE 2.x**
+- Sophisticated multi-stage reasoning.
+- Extensive chains of derived findings.
+- Complex automated hypothesis generation.
+- Advanced dependency and synthesis management.
+
+## CA-10 — Intelligence Lifecycle and Reassessment
+
+**APPROVED 2.0 CORE**
+- Indicate when archive changes mean updated analytical results are available.
+- User-triggered refresh of derived intelligence.
+- Refresh from the latest saved archive information.
+- Ensure analytical outputs presented together reflect the same underlying archive state.
+- Update or withdraw findings no longer supported.
+- Keep existing results available until the user chooses to refresh.
+
+**FUTURE 2.x**
+- Sophisticated dependency tracking.
+- Granular automatic reassessment.
+- Complex finding version histories and lifecycle management.
+- Advanced scheduling and background optimization.
+
+**ESTABLISHED PRODUCT PRINCIPLE**
+
+The archive is authoritative. Scores, findings, affinities, and other analytical results are derived from a particular saved archive state.
+
+Archive changes indicate that updated analytical results are available. They do not mean existing results are necessarily wrong.
+
+Existing results remain available until the user chooses to refresh.
+
+A refresh uses the latest saved archive state.
+
+All analytical outputs presented together must reflect the same underlying archive state.
+
+Internal caching and precomputation are allowed if they preserve this conceptual user-facing model.
+
+Recommendation generation is separate from intelligence reassessment. It consumes the latest available intelligence rather than being automatically coupled to every intelligence refresh.
+
+## CA-11 — Discovery Experience and Exploration
+
+**APPROVED 2.0 CORE**
+- Coherent discovery experience.
+- Clear presentation of findings, evidence, and uncertainty.
+- Navigation between related findings and underlying Works.
+- Basic filters and narrowing.
+- Simple controls to save, dismiss, or mark discoveries interesting.
+
+**FUTURE 2.x**
+- Sophisticated discovery workbench.
+- Extensive visualization and customization.
+- Advanced tools and complex filtering.
+- Proactive workflows beyond the initial experience.
+
+## CA-12 — Work Profiles and User Agency
+
+**APPROVED 2.0 CORE**
+- Useful Work Profiles combining core Work information, personal Experiences and evaluations, characteristics, and related findings.
+- Inspect and correct important Work information.
+- Basic visibility into origins of enriched information.
+- Simple controls to exclude inaccurate or irrelevant information.
+- Context explaining the relationship between the Work and the user's tastes.
+
+**FUTURE 2.x**
+- Comprehensive enrichment and source management.
+- Extensive profile customization.
+- Sophisticated annotation and feedback workflows.
+- Confirming, rejecting, or correcting discoveries to train intelligence.
+
+## CA-13 — External Media Discovery and Recommendation
+
+**APPROVED 2.0 CORE**
+- Functioning engine recommending movies not already in the archive.
+- Recommendations driven by learned archive affinities.
+- Positive and negative preferences considered.
+- Candidate matching on meaningful characteristics, not just genre.
+- Explanations grounded in archive evidence and patterns.
+- Inspection of recommendations and their rationale.
+- Recommendations presented as an unranked collection.
+- Save recommendations for later.
+- View saved recommendations.
+- Remove saved recommendations.
+- Saving or removing recommendations does not itself influence intelligence.
+
+**FUTURE 2.x**
+- Book and game recommendations.
+- Broader external metadata provider coverage.
+- Advanced ranking controls and recommendation filters.
+- Context-specific recommendation modes.
+- Learning from explicit recommendation feedback.
+
+---
+
+# 5. Additional Established Product Decisions
+
+These decisions supplement the CA scope baseline.
+
+## 5.1 Work and Experience model
+
+**ESTABLISHED DECISIONS**
+- A Work represents the media item itself.
+- An Experience represents an individual occasion or period of experiencing that Work.
+- One Work can have multiple Experiences.
+- Evaluations and personal responses belong to individual Experiences.
+- Work-level information and Experience-specific information must remain distinct.
+- Personal response notes belong to individual Experiences rather than being treated as general Work notes.
+- Factual Work metadata must remain distinct from user personal information.
+- Work-level personal attributes are distinct from Experience responses.
+
+The conceptual separation between Work and Experience is established. The complete detailed data model and implementation requirements remain to be decomposed.
+
+## 5.2 Experience lifecycle
+
+**ESTABLISHED DECISIONS**
+- Initial Experience state is Started.
+- Lifecycle states are Started, Paused, Completed, and Abandoned.
+- Abandoned is reversible.
+- The user decides whether to resume an existing abandoned Experience or begin a new one.
+- Lifecycle changes are explicitly recorded by the user.
+- Inactivity does not automatically change an Experience's state in baseline 2.0.
+- Experience lifecycle history is preserved.
+- Evaluations are optional and independent of lifecycle state.
+- Completion does not establish enjoyment.
+- Abandonment does not establish dissatisfaction.
+
+## 5.3 Archive membership and future intentions
+
+**ESTABLISHED DIRECTION**
+- Archive membership represents actual experienced media, not merely an intention to experience something.
+- A Work enters the archive when an Experience has actually started or been completed.
+- Watchlists, reading lists, and similar pre-experience intention queues are outside the baseline 2.0 archive model.
+
+The detailed handling of historical or unusual archive cases should be addressed during requirements decomposition.
+
+## 5.4 Evaluation and response
+
+**ESTABLISHED CONCEPTUAL DISTINCTIONS**
+
+Evaluation, enjoyment, and engagement are separate dimensions.
+
+- **Evaluation:** The user's assessment of qualities or merit.
+- **Enjoyment:** How much the user enjoyed the Experience.
+- **Engagement:** How strongly the Work held the user's attention or drew them into the Experience.
+
+A user may evaluate something highly without enjoying it equally.
+
+A user may enjoy something without evaluating it equally highly.
+
+Completion and abandonment are behavioral or lifecycle signals, not direct measures of evaluation or enjoyment.
+
+Missing historical enjoyment or engagement information remains unknown. WASABI must not infer it from existing scores.
+
+**ESTABLISHED HISTORY DIRECTION**
+- Evaluation revisions are preserved.
+- Recorded and effective timestamps are distinct concepts.
+- Correction and reassessment are distinguishable concepts.
+- Classification of a revision as a correction or reassessment is optional rather than assumed for every change.
+
+**OPEN QUESTIONS**
+- How should enjoyment and engagement be measured or captured?
+- Which dimensions should be shared across media types?
+- Which dimensions need media-specific treatment?
+- How should evaluation revision history be presented?
+
+## 5.5 Dates and temporal context
+
+**ESTABLISHED DIRECTION**
+- Experience dates and archive dates are distinct.
+- The date a user experienced a Work is not necessarily the date it entered the archive.
+- Historical start and completion dates should be recordable.
+- Historical lifecycle changes should be supported.
+- Date corrections should preserve history.
+- The time information was recorded by WASABI is distinct from the time the underlying Experience occurred.
+
+**OPEN QUESTIONS**
+- Which timestamps are mandatory?
+- What date precision should be supported?
+- What timezone behavior is required?
+- Which temporal information needs to be displayed to users?
+
+## 5.6 Media-specific completion
+
+**ESTABLISHED DIRECTION**
+- Completion is distinct from evaluation and enjoyment.
+- Some media have subjective or variable completion expectations.
+- Optional user-defined completion context is relevant, particularly for video games.
+
+The exact completion-context model remains open.
+
+---
+
+# 6. Detailed CA-01 Archive Decisions
+
+CA-01 has undergone detailed capability exploration beyond the approved scope triage.
+
+The following decisions and directions are recorded in the November 20 and November 26 decomposition checkpoints.
+
+These are detailed CA-01 findings, not evidence that the entire CA-01 decomposition is complete.
+
+## 6.1 Record removal and restoration
+
+**ESTABLISHED DECISIONS**
+- Removing an Experience does not remove its Work or other Experiences.
+- Removing a Work recoverably removes the Work and all associated Experiences.
+- Work and Experience removal are independently managed.
+- Recoverably removed records remain available indefinitely.
+- Automatic expiration or deletion of Trash records is not permitted in baseline 2.0.
+- A dedicated Recently Removed/Trash area is required.
+- Restoring a Work restores Experiences removed as a consequence of that Work removal.
+- Experiences independently removed beforehand remain removed.
+- Independent Experience restoration requires its parent Work to be active.
+- Permanently deleting an Experience deletes only that Experience.
+- Permanently deleting a Work deletes all associated Experiences.
+- Permanent deletion requires explicit confirmation.
+- The user must be able to inspect the scope and affected records before permanent deletion.
+
+**OPEN PRESENTATION QUESTIONS**
+- How should Trash and Recently Removed be presented?
+- What should the restoration interactions look like?
+- How should permanent deletion confirmation be structured?
+
+## 6.2 Archive completeness and information state
+
+**ESTABLISHED DIRECTION**
+- Missing information should be actively identified and communicated where relevant.
+- Completeness assessment should account for Experience lifecycle.
+- Incomplete records remain valid unless a separate integrity issue exists.
+- Missing, unknown, incomplete, and intentionally unrecorded information must not be conflated.
+- Archive completeness should not force users to fill every available field.
+
+**OPEN QUESTIONS**
+- What should the system-defined completeness baseline include?
+- What optional user-defined completeness expectations should be supported?
+- How should completeness change as an Experience progresses through its lifecycle?
+
+## 6.3 Inconsistent information
+
+**ESTABLISHED DECISIONS**
+- Inconsistent information should be flagged for user review rather than automatically corrected.
+- Users may acknowledge an inconsistency as intentional.
+- Dismissed inconsistency flags should be remembered.
+
+The exact detection and presentation requirements remain to be developed.
+
+## 6.4 Duplicate detection
+
+**ESTABLISHED DECISIONS**
+- Works and Experiences are considered separately for duplicate detection.
+- Automatic duplicate merging is not permitted.
+- Users can dismiss a duplicate suggestion as "Not a duplicate."
+- Dismissed duplicate suggestions should be remembered.
+- Explicit reconsideration or rechecking of dismissed suggestions should be supported.
+
+**ESTABLISHED DESIGN PRINCIPLE**
+Title similarity alone is insufficient to establish identity.
+
+Different releases, editions, remakes, adaptations, and similarly named Works must not be automatically merged.
+
+**OPEN QUESTIONS**
+- What matching evidence should be used?
+- How should uncertain matches be presented?
+- What criteria should trigger a duplicate suggestion?
+- How should a user request reconsideration?
+
+## 6.5 Record history and change provenance
+
+**EMERGING DIRECTION**
+- General record-change history should preserve previous and new values.
+- Meaningful changes to Work and Experience relationships should be preserved.
+- Information source and change actor or process should be distinguishable.
+- Change reasons may be recorded when known, but are optional.
+
+These are emerging directions, not all fully specified requirements.
+
+## 6.6 Reconciliation
+
+**DETAILED EXPLORATION / ESTABLISHED DIRECTION**
+- Reconciliation concerns existing archive records.
+- The archive remains authoritative until the user accepts an external change.
+- The user reviews and decides whether to accept external changes.
+- Reconciliation should avoid unintended duplication and loss of information.
+- Discovery of entirely new records is excluded from this narrower existing-record reconciliation model.
+
+**OPEN QUESTION**
+- How should uncertain external record matching be handled?
+
+**SCOPE QUALIFICATION**
+The approved CA-01 boundary defers comprehensive external-data import, reconciliation, and supplementary metadata workflows to 2.x.
+
+This does not mean every narrower archive-maintenance or existing-record reconciliation responsibility is excluded from 2.0.
+
+## 6.7 Remaining CA-01 decomposition work
+
+**CURRENT STATUS: IN PROGRESS**
+
+The decomposition document identifies these remaining investigation areas:
+
+1. Detailed requirements for Work and Experience record maintenance.
+2. Backup, restoration, export, and data portability.
+3. Effects of record correction, removal, and permanent deletion on intelligence findings and supporting evidence.
+
+The following candidate capability groupings were identified as starting points, not an approved final decomposition:
+
+- Work Record Management.
+- Experience Record Management.
+- Archive Information State.
+- Archive Integrity and Remediation.
+- Record Authority and Separation.
+- Archive Evolution and Maintenance.
+- Backup and Restoration.
+- Data Portability.
+- Archive Reconciliation.
+
+Do not present these candidate groupings as a finalized architecture or technical module list.
+
+---
+
+# 7. Discovery and Intelligence Model
+
+## 7.1 Four discovery families
+
+**ESTABLISHED PRODUCT STRUCTURE**
+
+There are four discovery families:
+
+1. Affinity.
+2. Relationships.
+3. Evolution.
+4. Exceptions.
+
+Cross-family Synthesis is an overarching capability, not a fifth family.
+
+Each family has distinct responsibilities and evidence requirements.
+
+Synthesis combines independently established findings. It must not erase their distinct meanings or treat one family's reasoning as proof of another family's conclusions.
+
+## 7.2 Affinity Intelligence
+
+**ESTABLISHED CONCEPTUAL PRINCIPLES**
+- Affinity investigates relationships between user responses and Work characteristics.
+- Positive and negative associations matter.
+- Mixed and conditional preferences matter.
+- Insufficient evidence is distinct from no demonstrated association.
+- A single Experience does not by itself establish a recurring affinity.
+- Low evaluation does not automatically mean dislike.
+- High evaluation does not automatically mean enjoyment.
+- Association strength is distinct from confidence in a finding.
+- A strong observed association may still have limited confidence if evidence is limited or inconsistent.
+- Positive and negative preferences must both be considered by the recommender.
+
+**APPROVED 2.0 SCOPE**
+Meaningful combinations of characteristics, bounded evidence sufficiency, and explainable affinities.
+
+**FUTURE 2.x**
+More complex combinations, highly granular weighting, advanced context-dependent and temporal affinity modeling.
+
+## 7.3 Relationship Intelligence
+
+**ESTABLISHED CONCEPTUAL PRINCIPLES**
+- Investigates connections among Works and characteristics.
+- Includes meaningful similarities and contrasts.
+- Is independent of whether the user liked or disliked the connected Works.
+- Must distinguish meaningful relationships from superficial overlap.
+- Explains why Works are related.
+- Relationships are internal to the archive.
+- External Works discovered for the user belong to Recommendation.
+
+**APPROVED 2.0 SCOPE**
+Basic meaningful similarities and contrasts with explanations.
+
+**FUTURE 2.x**
+Sophisticated clustering, network analysis, extensive taxonomies, complex multi-step discovery, and large-scale visualization.
+
+## 7.4 Evolution Intelligence
+
+**ESTABLISHED CONCEPTUAL DISTINCTIONS**
+- A trend describes directional change.
+- A phase describes a period of concentrated interest or activity.
+- Trends and phases are not interchangeable.
+- Phases may recur.
+- Phases may overlap.
+- Gaps in activity do not automatically establish that an interest has ended.
+- Activity, evaluation, enjoyment, and engagement remain distinct signals.
+- Meaningful change requires sufficient evidence.
+
+**APPROVED 2.0 SCOPE**
+Basic trends, meaningful preference changes, comparison of current and earlier affinities, and temporal use of Experience and evaluation history.
+
+**FUTURE 2.x**
+Sophisticated phase detection, automatic complex taste transitions, detailed temporal modeling, advanced causal explanations, predictive modeling.
+
+**EMERGING DIRECTION**
+WASABI should identify phases without requiring users to manually create or maintain them.
+
+Nested phases and detailed changes in phase composition are not mandatory initial-release requirements.
+
+## 7.5 Exception Intelligence
+
+**ESTABLISHED CONCEPTUAL DISTINCTIONS**
+- An outlier and an exception are not interchangeable.
+- Statistical rarity alone does not establish meaningfulness.
+- An exception may reveal an unusual individual response or divergence from an established pattern.
+- Exceptions should be grounded in relevant evidence.
+- A small number of unusual entries should not be used to make unsupported broad claims.
+
+**APPROVED 2.0 SCOPE**
+Basic outliers in evaluations and affinities with simple explanations.
+
+**FUTURE 2.x**
+Comprehensive exception frameworks, sophisticated anomaly detection, complex classifications, extensive tracking.
+
+The initial exploration emphasizes individual media categories. Broader cross-media exception analysis is future scope.
+
+## 7.6 Cross-family Synthesis
+
+**APPROVED 2.0 SCOPE**
+- Combine findings from different discovery families.
+- Identify straightforward meaningful connections.
+- Support broader discoveries and recommendation explanations.
+- Preserve contradictory or conditional findings without presenting them as universally true.
+
+**FUTURE 2.x**
+Sophisticated multi-stage reasoning, long chains of derived findings, extensive automated hypothesis generation, advanced dependency management.
+
+## 7.7 Discovery presentation and exploration
+
+**APPROVED 2.0 SCOPE**
+- Coherent discovery experience.
+- Clear findings with evidence and uncertainty.
+- Navigation to related findings and underlying Works.
+- Basic filtering and narrowing.
+- Save, dismiss, and mark interesting controls.
+
+**ESTABLISHED DIRECTION**
+Discovery should help users encounter meaningful revelations while retaining useful confirmation of what they already suspect.
+
+**EMERGING PRESENTATION DIRECTIONS**
+- A hybrid of proactive discovery presentation and optional user-directed exploration.
+- A primary discovery feed focused on meaningfulness and potential value rather than simply recency.
+- A separate, smaller area for recent discoveries.
+- Discoveries as entry points into broader investigations of evidence and connections.
+- Contextual visual relationship maps may help users explore connections.
+- Showing the entire archive graph simultaneously is not the intended direction.
+
+These presentation directions should be retained, but exact interaction and visual designs remain open.
+
+## 7.8 Discovery management and feedback
+
+**ESTABLISHED DECISIONS**
+- Users can save, dismiss, or mark discoveries interesting.
+- These controls are organizational and navigational.
+- They do not change analytical conclusions or the system's assessment of discovery significance in baseline 2.0.
+
+**FUTURE 2.x**
+- Substantive feedback that confirms, rejects, or corrects discoveries.
+- Feedback-driven learning.
+- Advanced annotation and interpretation-management workflows.
+
+---
+
+# 8. Recommendation Model
+
+## 8.1 Approved recommendation scope
+
+- Movies only in 2.0.
+- Recommend movies not already in the archive.
+- Use established learned affinities.
+- Consider positive and negative preferences.
+- Match on meaningful characteristics, not just genre.
+- Explain recommendations using archive evidence and established patterns.
+- Present an unranked collection.
+- Allow users to save recommendations, view saved recommendations, and remove them.
+- Saving and removing recommendations does not itself influence intelligence.
+
+## 8.2 Established conceptual principles
+
+- Affinity is the primary intelligence foundation for recommendation.
+- Relationship findings may enrich context but are not a prerequisite.
+- Recommendations must not be based solely on conventional genre matching.
+- A strongly established positive affinity may be sufficient to support a recommendation.
+- Multiple affinities may provide additional support.
+- Weak, emerging, or insufficiently supported associations must not be presented as established evidence.
+- Negative affinities are contextual evidence, not automatic exclusion rules.
+- Explanations should make meaningful matches understandable and identify relevant mismatches where appropriate.
+- Recommendations should be new to the user's archive.
+- A recommendation does not become an archive Work merely because it was displayed or saved.
+
+## 8.3 Recommendation lifecycle
+
+**ESTABLISHED DECISIONS**
+- Recommendations are presented as an unranked collection.
+- Users can save recommendations for later.
+- Users can view saved recommendations.
+- Users can remove saved recommendations.
+- Saving/removing is not preference evidence and does not train intelligence.
+
+**FUTURE 2.x**
+- Recommendation feedback-driven learning.
+- Advanced ranking and filtering controls.
+- Context-specific recommendation modes.
+- User-triggered recommendation refresh and more sophisticated recommendation lifecycle behavior, where specified in future scope.
+
+## 8.4 Relationship to intelligence refresh
+
+Recommendation generation is separate from CA-10 intelligence reassessment.
+
+The recommender uses the latest available established intelligence.
+
+Do not assume every intelligence refresh automatically generates new recommendations.
+
+Do not assume saving or removing a recommendation changes candidate selection or analytical conclusions.
+
+## 8.5 Open recommendation questions
+
+- Which external movie catalogs and providers should be used?
+- How should external candidates be identified and assembled?
+- Which characteristics are necessary for candidate matching?
+- What information is needed to explain candidate matches?
+- How should provider reliability and missing data be handled?
+- How should conflicting positive and negative affinities be explained?
+- What candidate coverage is sufficient for a useful initial recommender?
+- How should saved recommendations behave as the archive changes?
+- How should recommendation availability and external catalog changes be communicated?
+
+These questions should be resolved without expanding the approved movie-only scope.
+
+---
+
+# 9. Work Understanding, Evidence, and Work Profiles
+
+## 9.1 Work understanding
+
+**APPROVED 2.0 SCOPE**
+- Reliable Work identity.
+- Core descriptive metadata.
+- Enough structured characteristics for useful affinities and movie recommendations.
+- Shared characteristics across supported media types.
+- Media-specific characteristics where appropriate.
+- Inspection and correction of important Work information.
+- Distinguish known, unknown, and uncertain information.
+
+**ESTABLISHED CONCEPTUAL PRINCIPLES**
+- Work understanding does not establish how the user feels about a Work.
+- External information cannot independently establish enjoyment, evaluation, or engagement.
+- Genres and structured characteristics are related but not interchangeable.
+- Multiple interpretations and conflicting information should not be erased through artificial certainty.
+- Shared characteristics and archive-specific interpretations must remain distinguishable.
+- Work identity and candidate identification for external recommendation are separate responsibilities.
+
+**FUTURE 2.x**
+- Extensive multi-provider enrichment.
+- Sophisticated identity resolution.
+- Detailed source reliability scoring.
+- Advanced ambiguity management.
+- Broad automated enrichment workflows.
+- Comprehensive characteristic vocabulary management.
+
+## 9.2 Genres and characteristics
+
+**ESTABLISHED DIRECTION**
+- Genres should remain distinct from structured characteristics.
+- Primary and secondary genre distinctions are useful.
+- An arbitrary hard limit of three genres per Work should not be imposed.
+- Shared characteristics can support cross-media understanding.
+- Media-specific characteristics remain appropriate when concepts do not transfer meaningfully across media.
+
+**EMERGING DIRECTION**
+- An evolving characteristic vocabulary may need semantic, hierarchical, contrasting, and associative relationships.
+- Vocabulary governance may eventually need more sophisticated management.
+
+These broader vocabulary-management capabilities are not automatically initial 2.0 requirements.
+
+## 9.3 Identity and editions
+
+**ESTABLISHED DIRECTION**
+- Different releases, remakes, remasters, editions, and adaptations must not be casually conflated.
+- Identity matching should preserve ambiguity when evidence is insufficient.
+- Work identity must be reliable enough to support archive integrity and meaningful external information association.
+
+Detailed identity resolution and source matching remain under investigation.
+
+## 9.4 Shared evidence and provenance
+
+**APPROVED 2.0 SCOPE**
+- Preserve provenance of important imported/enriched information.
+- Distinguish established information from uncertain or inferred information.
+- Avoid treating duplicated underlying claims as independent evidence.
+- Explain recommendations using traceable supporting information and patterns.
+
+**ESTABLISHED CONCEPTUAL PRINCIPLES**
+- Source reliability is distinct from WASABI's confidence in an interpretation.
+- Source reliability is subject-specific.
+- Repeated claims from the same underlying source are not independent corroboration.
+- Evidence, observations, interpretations, and findings are distinct.
+- Information should retain its origin and limitations when shared across capabilities.
+
+**FUTURE 2.x**
+- Comprehensive source-management interface.
+- Extensive reliability scoring.
+- Sophisticated evidence lineage and dependency management.
+- Broad source comparison and conflict-resolution workflows.
+
+## 9.5 Work Profiles
+
+**APPROVED 2.0 SCOPE**
+
+A useful Work Profile combines:
+1. Core information about the Work.
+2. The user's Experiences and evaluations.
+3. Work characteristics.
+4. Related established findings.
+
+The profile should preserve the distinction between factual Work information and the user's personal Experiences.
+
+Users should be able to:
+- Inspect important Work information.
+- Correct important Work information.
+- See basic origins of enriched information.
+- Exclude inaccurate or irrelevant information.
+- Understand how the Work relates to their tastes.
+
+**EMERGING PRESENTATION DIRECTION**
+A unified profile should provide a consistent way to inspect an archived Work and its relevant information.
+
+**FUTURE 2.x**
+- Comprehensive enrichment and source management.
+- Extensive customization.
+- Sophisticated annotations.
+- Advanced relationship exploration.
+- Comprehensive history and reliability-management interfaces.
+
+A Work Profile is not intended to become a comprehensive metadata-management workbench in 2.0.
+
+---
+
+# 10. Archive Preservation, Backup, and Portability
+
+## 10.1 Approved 2.0 responsibilities
+
+- Reliable backup.
+- Full archive restoration.
+- Usable export for user ownership and portability.
+- Safe archive maintenance.
+- Preserve Works, Experiences, personal information, and relevant history.
+
+## 10.2 Future 2.x boundaries
+
+- Automated cloud backups.
+- Advanced backup management.
+- Selective restoration.
+- Elaborate recovery workflows.
+- Comprehensive external-data import and reconciliation.
+- Supplementary metadata handling.
+
+## 10.3 Existing portability contract
+
+**EXISTING DOCUMENTATION FACT**
+
+`docs/planning/portable-archive-format.md` describes the existing portable archive format.
+
+It should not be treated as the final WASABI 2.0 backup/export contract.
+
+The 2.0 Work/Experience model, personal attributes, history, enriched information, provenance, and saved recommendations may require a broader portability contract.
+
+The exact 2.0 export and restoration requirements remain part of CA-01 decomposition.
+
+---
+
+# 11. Existing Implementation Baseline
+
+The codebase investigation is a read-only research artifact describing the application as investigated on `v2_0_dev` on November 13, 2026.
+
+It is evidence about the existing product, not an automatic constraint on the 2.0 design.
+
+## 11.1 Existing application architecture
+
+**EXISTING IMPLEMENTATION FACTS**
+- FastAPI backend.
+- Vanilla JavaScript frontend.
+- SQLite persistence.
+- Local, single-user-oriented application.
+- No investigated user/tenant model.
+- No authentication layer.
+- No cloud synchronization architecture in the investigated code.
+
+Principal components include:
+- `main.py` — application, validation, entry CRUD, API endpoints.
+- `db.py` — SQLite connection, schema creation, migrations.
+- `models/entry.py` — current entry model and score calculation.
+- `models/media_item.py` — lightweight media representation.
+- `models/services/` — archive analysis, statistics, traits, intelligence.
+- `models/recommendations/` — recommendation scaffolding and unfinished services.
+- Frontend HTML and JavaScript modules — library, forms, analytics, lists, Archive Profile.
+
+## 11.2 Existing archive model
+
+The current application uses a composite entry model.
+
+Work identity, user experience, evaluation, completion, and archive information are represented together rather than as separate Work and Experience records.
+
+Existing capabilities include entry creation, retrieval, amendment, deletion/purge, scoring, and portable archive operations.
+
+The existing model does not provide the full 2.0 Work/Experience distinction.
+
+## 11.3 Existing intelligence systems
+
+The current application includes:
+- Designations.
+- Identities.
+- Observations.
+- Findings.
+- Archive statistics.
+- Genre metrics.
+- Derived traits.
+- Archive Profile generation.
+
+These are substantive v1 systems with existing tests and historical design work.
+
+They should not be discarded or casually renamed.
+
+However, they should not automatically be treated as equivalent to the 2.0 discovery families.
+
+The current evidence structures can explain aggregate metrics and genre values, but are not yet the shared, provenance-aware evidence foundation envisioned for 2.0.
+
+Current findings are regenerated from the archive when the Archive Profile is built. They are not independently persisted as managed findings with their own complete lifecycle, version history, and dependency relationships.
+
+Whether all future findings should be persistent, computed, or use a combination remains an architecture/product question.
+
+## 11.4 Existing recommendation implementation
+
+The recommendation package contains a Recommendation dataclass and modules for models, engine, scoring, and signals.
+
+The investigated functions are stubs:
+- `collect_signals()` returns an empty dictionary.
+- `calculate_match_score()` returns zero.
+- `generate_recommendations()` returns an empty list.
+
+The Recommendations interface identifies the feature as unavailable and awaiting model calibration.
+
+The investigated code has no functioning:
+- Recommendation API endpoint.
+- External movie catalog integration.
+- Candidate discovery/evaluation process.
+- Recommendation persistence.
+- Save, view, or remove workflow.
+
+Existing recommendation-related values in Designation and Identity definitions are not consumed by a functioning recommender.
+
+**Conclusion:** The approved CA-13 recommendation capability is a new capability to be built, not an existing functioning recommender to be lightly modified.
+
+## 11.5 Existing portable archive
+
+The existing portable archive format provides a tested preservation mechanism.
+
+It is designed around the existing flat-entry model, not the complete 2.0 Work/Experience model.
+
+The investigation identified discrepancies between documentation and runtime behavior, including:
+- Duplicate warnings described in documentation but not generated by UUID-based preview comparison.
+- Recent additions labeled by archive date but sorted by `date_consumed`.
+- Monthly archive activity grouped by `date_consumed`.
+- Legacy favorite and historical fields that persist and round-trip but are not exposed through the standard entry response or active standard UI workflow.
+
+These discrepancies should be retained for future reconciliation.
+
+## 11.6 Existing testing baseline
+
+The codebase investigation did not execute the automated test suite.
+
+The README reported 429 passing tests and zero failures at the time of investigation.
+
+That number is a repository-reported baseline, not an independently verified test result.
+
+The decision-and-implementation map reportedly contains a different figure of 384 passing tests. This discrepancy needs investigation before either figure is presented as the current verified total.
+
+No private live database or runtime archive data was inspected during the codebase investigation.
+
+## 11.7 Important implementation principle
+
+Existing implementation is evidence about the current product, not an automatic constraint on the 2.0 product model.
+
+Preserve valuable existing behavior where appropriate, but do not let existing structures dictate conceptual product decisions prematurely.
+
+---
+
+# 12. Open Questions and Unresolved Work
+
+The following questions must remain open until deliberately investigated and decided.
+
+## 12.1 CA-01 and archive
+
+- What are the detailed Work and Experience record-management requirements?
+- What exactly should backup preserve?
+- What exactly should full restoration restore?
+- What should the final 2.0 export contract contain?
+- How should record correction, removal, and permanent deletion affect intelligence findings and evidence?
+- Should findings preserve references to evidence no longer in the active archive?
+- How should archive date, Experience dates, and modification timestamps be represented?
+- What completeness expectations should be system-defined?
+- Which completeness expectations should be user-defined?
+- What criteria should trigger duplicate suggestions?
+- How should uncertain duplicate matches be presented?
+- How should uncertain external record matching be handled?
+- What detailed reconciliation responsibilities are necessary for baseline 2.0?
+- Which legacy fields and workflows should be retained, retired, or migrated?
+
+## 12.2 Experience and response
+
+- How should enjoyment and engagement be measured or captured?
+- Which response dimensions should be shared across media?
+- Which response dimensions should be media-specific?
+- How should evaluation history be presented?
+- What date precision and timezone behavior should be supported?
+- How should completion context work for video games and other subjective media?
+
+## 12.3 Work identity and content understanding
+
+- Which external information providers should be used?
+- How should identity candidates be matched and evaluated?
+- How should competing identity claims be represented?
+- How should characteristic vocabulary be governed?
+- How should uncertain or conflicting characteristics be presented?
+- Which information should be user-correctable or excludable?
+- What is sufficient structured Work information for the initial recommender?
+
+## 12.4 Intelligence
+
+- What evidence thresholds should support an established affinity?
+- How should mixed and conditional affinities be explained?
+- How should association strength and confidence be communicated?
+- What thresholds should identify meaningful Evolution trends?
+- How should Evolution phases be recognized?
+- How should Exception significance be determined?
+- How should discovery meaningfulness be evaluated?
+- How should conflicting findings be represented in Synthesis?
+- How should evidence changes caused by archive corrections or deletion affect findings?
+- Should findings be persisted, computed, or handled through a combination?
+
+## 12.5 Discovery experience
+
+- What should the primary discovery feed contain?
+- How should recent discoveries be separated from other discoveries?
+- How should contextual relationship maps work?
+- How should saved and dismissed discoveries behave as archive analysis changes?
+- How should users navigate from findings to supporting Works and evidence?
+
+## 12.6 Recommendation
+
+- Which external movie catalogs/providers should be used?
+- How should external candidates be discovered and evaluated?
+- What movie characteristics are necessary for meaningful matching?
+- How should positive and negative affinity evidence be combined?
+- How should missing or conflicting candidate information be handled?
+- How should saved recommendations behave when the archive changes?
+- How should availability and external catalog changes be communicated?
+
+These questions should be resolved within the approved 2.0 boundaries. They must not be used to silently expand initial release scope.
+
+---
+
+# 13. Documentation Update Plan
+
+The documentation update plan reconciles the repository's existing documents with the approved WASABI 2.0 scope.
+
+## 13.1 Main planning documents
+
+### A. `docs/planning/v2_0-capability-area-identification.md`
+
+**STATUS: SCOPE BASELINE COMMITTED**
+
+This document establishes the capability areas and their approved initial scope boundaries.
+
+Verified branch commit:
+- `b907f238`
+- `docs: establish WASABI 2.0 capability scope`
+
+It should remain the initial scope reference.
+
+### B. `docs/planning/v2_0-plan.md`
+
+**STATUS: CURRENT ACTIVE DOCUMENTATION TASK**
+
+Required reconciliation:
+
+1. Section 1.2 — Intended Product Direction:
+   - Align with Archive, Discovery, and Recommendation.
+2. Section 2.6 — Archive Completeness and Historical Data:
+   - Narrow external import/reconciliation commitments.
+   - Distinguish historical archive remediation from a finalized general import feature.
+3. Section 3.4 — Ongoing Analysis and Discovery Reassessment:
+   - Replace automatic/event-driven reassessment with user-triggered batch refresh.
+   - Preserve the shared analytical snapshot principle.
+4. Section 4 — Discovery Families:
+   - Treat all four families as established 2.0 capabilities with bounded scope.
+5. Section 8 — Working Decisions and Open Questions:
+   - Reconcile stale decisions and add the approved refresh model.
+   - Preserve genuinely open questions.
+6. Section 9.2 — Content Understanding and Work Enrichment:
+   - Narrow enrichment and evidence commitments to approved 2.0 scope.
+7. Section 9.3 — Work Profiles:
+   - Align with the approved CA-12 boundary.
+8. Section 10 — Guiding Product Ambition:
+   - Ensure it reflects the three pillars and bounded 2.0 ambition.
+9. Review the complete document for contradictions and implied future commitments.
+
+Preserve useful conceptual work. Do not rewrite the entire document.
+
+### C. `docs/planning/v2_0-capability-decomposition.md`
+
+**STATUS: DETAILED CA-01 DECOMPOSITION IN PROGRESS**
+
+Required updates:
+- Record completion of first-pass scope triage for CA-01 through CA-13.
+- Do not imply that detailed decomposition of all 13 CAs is complete.
+- Update outdated focus text where appropriate.
+- Reconcile CA-01 decision summaries with the approved scope.
+- Preserve the November 20 and November 26 exploration checkpoints.
+- Reclassify advanced backup, restoration, export, import, and reconciliation capabilities correctly.
+- Retain remaining CA-01 questions and investigation tasks.
+
+The document should continue to identify CA-01 decomposition as in progress.
+
+## 13.2 Authority and consistency documents
+
+### D. `README.md`
+
+- Clarify that it describes the existing released application.
+- Distinguish the existing application from the WASABI 2.0 target.
+- Add a WASABI 2.0 planning documentation section.
+- Reconcile the documentation authority list.
+
+### E. `docs/planning/roadmap.md`
+
+- Clarify that Phase 1–7 describes historical/existing application development.
+- Do not present it as the WASABI 2.0 release roadmap.
+- Point readers to WASABI 2.0 planning documents.
+- Preserve completed-phase history and implementation facts.
+
+### F. `docs/planning/decision-and-implementation-map.md`
+
+- Clarify that it governs existing intelligence implementation decisions, not WASABI 2.0 product scope.
+- Investigate its reported 384 passing tests against the README/roadmap figure of 429.
+- Reconcile the discrepancy without inventing a new result.
+
+### G. `docs/planning/forgotten-features-register.md`
+
+- Clarify that it preserves historical product intent.
+- It does not establish current 2.0 release commitments.
+- Review its authority statement pointing to the old roadmap for sequencing.
+
+### H. `docs/planning/portable-archive-format.md`
+
+- Identify it as the existing portable archive format contract.
+- Clarify that it is not the final WASABI 2.0 backup/export contract.
+- A separate portability contract may be required for the Work/Experience model and richer history.
+
+## 13.3 Separate integrity investigation
+
+### I. `docs/planning/identity-evidence-mapping.md`
+
+Its title and purpose describe an Identity Fixture Contract, including exact fixture definitions and fixture-level constraints.
+
+There is also a document named `identity-fixture-contract.md`.
+
+Compare the two before changing or removing either from documentation authority lists.
+
+Do not silently rename or delete either document.
+
+## 13.4 Documents generally recommended to remain unchanged
+
+These existing implementation contracts, research records, and historical investigations should not be rewritten merely to align them with the new 2.0 scope.
+
+Examples include:
+- `v2_0-codebase-investigation.md`
+- Archive Profile presentation and E2E edge-case documents.
+- Intelligence contracts.
+- Identity and designation contracts.
+- Intelligence alignment and forensic audits.
+- Identity catalog and investigation records.
+- Designation and identity research.
+- Supporting intelligence research.
+- Historical terminology and API rename records.
+
+Preserve historical provenance, including older branch names where they accurately describe the work at the time.
+
+---
+
+# 14. Current Project Progress and Immediate Next Steps
+
+## 14.1 Completed
+
+- Product pillars agreed: Archive, Discovery, Recommendation.
+- First-pass scope triage completed for all 13 Capability Areas.
+- User approved the proposed 2.0 Core and 2.x boundaries.
+- Capability-area identification document reviewed and committed.
+- CA-01 archive integrity, correction, duplicate detection, and reconciliation explored at capability level.
+- Codebase investigation completed as a read-only research artifact.
+- Documentation update inventory established.
+
+## 14.2 In progress
+
+`docs/planning/v2_0-plan.md`
+
+A proposed replacement for Section 1.2, Intended Product Direction, has been supplied.
+
+The user has not yet confirmed applying that replacement.
+
+The next action is to review the user's updated Section 1.2 or diff.
+
+Do not assume the change has been applied.
+
+## 14.3 Recommended editing sequence
+
+Continue with:
+
+1. Review and finalize Section 1.2 — Intended Product Direction.
+2. Update Section 2.6 — Archive Completeness and Historical Data.
+3. Update Section 3.4 — Ongoing Analysis and Discovery Reassessment.
+4. Update Section 4 — Discovery Families.
+5. Reconcile Section 8 — Working Decisions and Open Questions.
+6. Update Section 9.2 — Content Understanding and Work Enrichment.
+7. Update Section 9.3 — Work Profiles.
+8. Review Section 10 — Guiding Product Ambition.
+9. Review the complete document for remaining contradictions.
+10. Review the complete diff and recommend a commit.
+
+Afterward:
+- Update `v2_0-capability-decomposition.md`.
+- Update authority and consistency documentation.
+- Address the portable archive contract.
+- Investigate the identity-document naming/purpose issue separately.
+
+## 14.4 Editing method
+
+For each document:
+
+1. Fetch the current version from `v2_0_dev`.
+2. Inspect the exact relevant sections.
+3. Identify contradictions with approved decisions.
+4. Provide exact replacement text or insertion instructions.
+5. Have the user apply the changes.
+6. Review the resulting diff.
+7. Check for duplication, missing decisions, accidental changes, and contradictions.
+8. Recommend a commit message when the document is ready.
+
+The user performs all edits and commits.
+
+---
+
+# 15. Important Continuity Warnings
+
+When resuming WASABI work, do not make these mistakes:
+
+1. Do not describe WASABI 2.0 as merely a media tracker with additional analytics.
+2. Do not forget the three pillars: Archive, Discovery, Recommendation.
+3. Do not describe Synthesis as a fifth discovery family.
+4. Do not conflate Work and Experience.
+5. Do not assume one Work has only one Experience.
+6. Do not infer enjoyment or dissatisfaction from lifecycle state or evaluation.
+7. Do not treat missing information as neutral or negative evidence.
+8. Do not merge Works automatically based on title similarity.
+9. Do not treat all external claims as independent evidence.
+10. Do not treat source reliability, interpretation confidence, and association strength as the same thing.
+11. Do not treat Affinity and Relationship as interchangeable.
+12. Do not base recommendations solely on genre matching.
+13. Do not rank recommendations in the initial release.
+14. Do not recommend Works already in the archive.
+15. Do not let saving or removing recommendations train intelligence.
+16. Do not let saving, dismissing, or marking discoveries interesting change analytical conclusions.
+17. Do not automatically replace presented intelligence results when the archive changes.
+18. Do not confuse recommendation generation with intelligence reassessment.
+19. Do not promise comprehensive enrichment or import workflows in 2.0.
+20. Do not treat the existing portable archive format as the complete 2.0 portability contract.
+21. Do not discard or casually rename the existing v1 intelligence systems.
+22. Do not assume current implementation details dictate the 2.0 product architecture.
+23. Do not confuse completed first-pass scope triage with completed detailed decomposition.
+24. Do not treat every concept in historical planning documents as an approved requirement.
+25. Do not modify repository files or commit on the user's behalf.
+
+---
+
+# 16. Source Coverage and Limitations of This Handoff
+
+This consolidated record draws on:
+
+1. `v2_0-plan.md`
+2. `v2_0-capability-area-identification.md`
+3. `v2_0-codebase-investigation.md`
+4. `v2_0-capability-decomposition.md`
+5. The available conversation decisions and project handoff context.
+6. The verified `v2_0_dev` branch state for the capability-scope commit.
+
+The original capability identification document was labeled Working Draft in its document metadata. Its first-pass scope boundaries were subsequently reviewed and explicitly approved by the user in conversation and committed.
+
+The detailed CA-01 decomposition contains established decisions, exploration, emerging directions, and open questions. It must not be treated as a fully finalized requirements specification.
+
+This document is not a literal transcript-by-transcript audit of every historical chat. Complete access to every separate conversation was not available during consolidation.
+
+When a later conversation or repository source provides additional evidence, update this handoff rather than assuming this version is exhaustive.
+
+---
+
+**END OF WASABI 2.0 MASTER HANDOFF**
