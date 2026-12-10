@@ -1,7 +1,9 @@
 # WASABI 2.0 — Capability Area Identification
 
-**Status:** Working Draft  
-**Purpose:** Identify the major capability areas required to realize the WASABI 2.0 Product Vision & Discovery Design.
+**Status:** Approved Capability Area Map and 2.0 Scope Baseline  
+**Purpose:** Define the major capability areas required to realize the WASABI 2.0 Product Vision & Discovery Design and establish the approved scope boundary for the initial 2.0 release.
+
+**Scope authority:** This document records the approved first-pass release scope for CA-01 through CA-13. Detailed requirements and implementation decisions may further refine these boundaries but must not silently expand the 2.0 commitment.
 
 ## 1. Purpose and Scope
 
@@ -9,9 +11,27 @@ This document identifies the major areas of capability that WASABI 2.0 must supp
 
 It serves as an intermediate planning step between the product vision and detailed requirements discovery. It establishes the responsibilities of the product at a conceptual level without prescribing implementation, technology, architecture, or specific interface designs.
 
-The capability areas are derived from the accepted Product Vision & Discovery Design. They are intended to represent the complete product, not merely its intelligence and discovery functions.
+The capability areas are derived from the accepted Product Vision & Discovery Design. They represent the responsibilities of the complete product, not merely its intelligence and discovery functions.
 
-The areas and their boundaries remain subject to review before detailed requirements are established.
+The capability areas describe what WASABI must ultimately be able to support. They do not imply that every capability or feature within an area belongs in the initial 2.0 release.
+
+The approved 2.0 scope boundary for each area is established in Section 5. Capabilities identified as 2.x or later remain part of the broader product direction where appropriate, but are not commitments for the initial release.
+
+Detailed requirements discovery may refine how an approved 2.0 capability is fulfilled. It must not silently promote deferred capabilities into the initial release or remove an established core responsibility.
+
+### WASABI 2.0 Product Pillars
+
+WASABI 2.0 is organized around three complementary product pillars:
+
+1. **Archive** — Maintain a reliable, user-controlled personal media archive representing the user's Works, individual Experiences, and associated information.
+2. **Discovery** — Learn from the archive to uncover meaningful, evidence-supported patterns and relationships in the user's tastes.
+3. **Recommendation** — Use those learned patterns to identify movies the user might enjoy, with explanations grounded in the user's archive.
+
+These pillars describe the product's central responsibilities and value. They are not additional Capability Areas; the thirteen areas below define the capabilities that collectively deliver them.
+
+The defining promise of WASABI 2.0 is:
+
+> WASABI 2.0 is a personal media archive that learns from what you experience, uncovers meaningful patterns in your tastes, and uses those discoveries to recommend movies you might love — explaining why.
 
 ## 2. Capability Area Overview
 
@@ -30,6 +50,17 @@ The areas and their boundaries remain subject to review before detailed requirem
 | CA-11 | Discovery Experience and Exploration        | Present discoveries and provide meaningful ways to navigate, investigate, and explore intelligence findings.                                         |
 | CA-12 | Work Profiles and User Agency               | Provide unified work-level experiences and preserve the user's ability to inspect, manage, and interpret information.                                |
 | CA-13 | External Media Discovery and Recommendation | Identify and recommend external media works using established affinity evidence, with transparent explanations of recommendation rationale.          |
+
+### Interpreting the Capability Areas
+
+The thirteen Capability Areas describe the broader responsibilities of WASABI. Their inclusion does not mean that every responsibility listed in their definitions is required for the initial 2.0 release.
+
+The release boundary for each area is defined in Section 5:
+
+- **2.0 Core** identifies the minimum capabilities required for a coherent and worthwhile initial release.
+- **2.x** identifies valuable capabilities that can follow without undermining the initial product.
+
+A Capability Area may therefore contain responsibilities distributed across multiple release stages. The scope classification applies to the capabilities described, not to the existence or importance of the Capability Area itself.
 
 These capability areas collectively represent the product's responsibilities. They are conceptually distinct but interconnected, and they should not be interpreted as independent technical modules or a prescribed implementation architecture.
 
@@ -56,11 +87,10 @@ Its capability responsibilities include:
 - Identifying and addressing duplicate, inconsistent, or incomplete archive records.
 - Preserving the distinction between the user's original records and information subsequently enriched or interpreted by WASABI.
 - Supporting the continued evolution of the archive without treating historical records as immutable.
-- Supporting archive backup and restoration so the user's collection and recorded Experiences can be preserved and recovered.
-- Supporting data portability so the user retains control over their archived information beyond the application.
-- Supporting external data import through controlled mapping, duplicate identification, conflict review, and user-approved application of incoming information. Import may introduce new Works and Experiences as well as propose changes to existing records.
-- Preserving information received through imports that cannot be represented by native WASABI fields, keeping it distinguishable from native archive information and associated with the relevant records.
-- Supporting reconciliation of externally maintained information against existing archive records, presenting proposed differences for user review while avoiding unintended duplication or loss of information.
+- Supporting reliable archive backup and full restoration so the user's collection, Experiences, and essential archive history can be preserved and recovered.
+- Supporting usable data export so the user retains control over and can take their archived information beyond the application.
+- Supporting safe archive maintenance, including basic duplicate detection, correction, and preservation of important record history.
+- Supporting external data import and reconciliation as broader archive capabilities. Their detailed workflows, supplementary information handling, and advanced import management are not required for the initial 2.0 release.
 
 **Boundary:** The archive is the authoritative source for the user's recorded Works, Experiences, and personal information. It maintains the records and their history but does not independently determine what an Experience means or how the user's response should be interpreted. Those conceptual responsibilities belong to Media Experience and Response Modeling (CA-04). Factual Work understanding and external enrichment belong to Work Identity and Content Understanding (CA-02). Missing archive information must not be silently interpreted as a neutral response or representative evidence.
 
@@ -72,17 +102,15 @@ This area is responsible for identifying the works represented in the user's arc
 
 Its capability responsibilities include:
 
-- Identifying the actual work associated with an archived entry.
-- Resolving ambiguous work identities and representing matching confidence.
-- Maintaining descriptive information about works.
-- Identifying, extracting, and organizing structured characteristics.
+- Reliably identifying the actual work associated with an archived entry.
+- Maintaining sufficient descriptive information to distinguish and understand archived works.
+- Maintaining core descriptive metadata, including titles, media types, creators, and relevant release information.
+- Identifying and organizing the characteristics needed to support meaningful discovery and movie recommendations.
 - Supporting shared characteristics across media types and media-specific characteristics where appropriate.
-- Maintaining relationships between genres and characteristics without treating them as interchangeable.
-- Preserving multiple interpretations, conflicting information, and unknown characteristics.
-- Evaluating the reliability and provenance of external information.
-- Distinguishing externally sourced claims from characteristics inferred by WASABI or explicitly identified by the user.
-- Maintaining an evolving understanding as new information becomes available.
-- Allowing the user to inspect, correct, or exclude information associated with an individual work.
+- Preserving the distinction between known information, unknown information, conflicting claims, and inferred characteristics.
+- Preserving the provenance of important externally sourced or inferred information.
+- Allowing the user to inspect and correct important information associated with an individual work.
+- Providing a sufficiently consistent understanding of archived works to support the product's intelligence and recommendation capabilities.
 
 **Boundary:** Understanding a work does not establish how the user feels about it. External information can describe a work, but it cannot independently establish the user's enjoyment, evaluation, or engagement. This area establishes work-level understanding; the Shared Evidence and Knowledge Foundation governs how that information and its provenance are made available to the rest of the product.
 
@@ -164,6 +192,7 @@ Its capability responsibilities include:
 - Supporting comparisons across media types and within individual media types.
 - Considering both positive and negative affinity evidence when investigating potential recommendations.
 - Communicating the evidence, association strength, confidence, and limitations behind findings.
+- Providing the primary learned preference intelligence used by External Media Discovery and Recommendation (CA-13), including evidence of both positive and negative affinities.
 
 **Boundary:** Affinity concerns the user's responses to characteristics of works. It is not simply a measure of which works are similar, nor should it equate low evaluation with dislike or high evaluation with enjoyment.
 
@@ -269,24 +298,32 @@ More extensive chains of derived findings are not a baseline 2.0 requirement.
 
 ### CA-10 — Intelligence Lifecycle and Reassessment
 
-**Purpose:** Keep WASABI's intelligence responsive to changes in the archive, enriched work information, and supporting evidence.
+**Purpose:** Keep WASABI's derived intelligence consistent with the latest saved archive information while preserving the user's control over when updated results are calculated.
 
-This area is responsible for coordinating the reassessment and continued maintenance of intelligence findings as the information supporting them changes.
+This area is responsible for identifying when changes to the archive make updated analytical results available and coordinating their refresh.
 
 Its capability responsibilities include:
 
-- Identifying which findings and dependent interpretations may be affected by changes in supporting evidence.
-- Supporting targeted, cross-family, and broader periodic reassessment.
-- Maintaining the status of findings as evidence changes.
-- Identifying findings that may be outdated or require renewed investigation.
-- Supporting incremental reassessment where appropriate rather than requiring unnecessary full recalculation.
-- Preserving the relationship between findings and the evidence available when they were established or reassessed.
-- Communicating reassessment status and relevant changes to the other product capabilities.
-- Supporting automated lifecycle management without requiring users to coordinate routine intelligence maintenance.
+- Identifying when saved archive changes mean updated analytical results are available.
+- Communicating that updated results are available without implying that previously calculated results were necessarily incorrect.
+- Allowing the user to explicitly request a refresh of derived intelligence.
+- Calculating refreshed results from the latest saved archive information.
+- Maintaining consistency across analytical outputs so that outputs presented together reflect the same underlying archive state.
+- Keeping existing results available until the user chooses to refresh them.
+- Updating or withdrawing findings that are no longer supported by the latest archive information.
+- Ensuring that refreshed analytical outputs use a consistent underlying archive state.
 
-**Boundary:** Intelligence lifecycle management coordinates when and how findings are reassessed; it does not own the analytical reasoning or conclusions of individual discovery families. Each family remains responsible for evaluating its own evidence, while Cross-Family Intelligence and Synthesis remains responsible for combining independently established findings.
+**Boundary:** Derived intelligence represents the current state of the archive from which it was calculated. The archive remains the authoritative source of recorded information; scores, findings, affinities, relationships, rankings, and other analytical outputs are derived interpretations rather than independent authoritative records.
 
-Reassessment should respond to meaningful changes in evidence without treating every archive modification as a reason to recalculate everything. The precise scheduling, dependency management, and execution mechanisms remain implementation and requirements questions.
+**Boundary:** Intelligence lifecycle management coordinates when derived results are refreshed; it does not own the analytical reasoning or conclusions of individual discovery families. Each family remains responsible for evaluating its own evidence, while Cross-Family Intelligence and Synthesis remains responsible for combining independently established findings.
+
+The user-triggered refresh model allows users to record multiple changes before requesting updated results. Existing results remain available until that refresh occurs.
+
+The product must not present analytical outputs based on inconsistent archive states as though they describe the same current understanding.
+
+Internal caching, precomputation, and other performance optimizations may be used, provided they do not change this conceptual model.
+
+Sophisticated dependency tracking, granular automatic reassessment, complex finding histories, and advanced background analysis management remain outside the baseline 2.0 commitment.
 
 ### CA-11 — Discovery Experience and Exploration
 
@@ -307,6 +344,7 @@ Its capability responsibilities include:
 - Supporting optional discovery management, such as saving, dismissing, or marking discoveries as interesting.
 - Communicating when discoveries or their supporting findings have changed following reassessment.
 - Providing a consistent experience for exploring findings from different discovery families and cross-family synthesis.
+- Providing basic ways to filter, narrow, and explore discoveries without requiring a comprehensive analytics workbench.
 
 **Boundary:** This area is responsible for presenting and exploring intelligence findings, not generating or validating their analytical conclusions. Discovery prioritization and presentation must not silently alter the underlying evidence, findings, or their significance.
 
@@ -331,6 +369,8 @@ Its capability responsibilities include:
 - Making established, evidence-supported relationships accessible through Work Profiles.
 - Providing appropriate ways to navigate between a work and its established connections or related discoveries.
 - Preserving the user's ability to interpret discoveries without requiring them to accept WASABI's conclusions.
+- Providing sufficient context to understand how a work relates to the user's recorded Experiences and established taste patterns.
+- Providing basic controls to exclude information the user considers inaccurate or irrelevant.
 
 Boundary: Work Profiles bring together information and established findings but do not independently generate or validate intelligence conclusions. Correcting or excluding work-level information is not the same as providing general feedback on whether a discovery-family conclusion is valid.
 
@@ -358,6 +398,9 @@ Its capability responsibilities include:
 - Allowing users to save recommendations for later, view saved recommendations, and remove them.
 - Keeping saved recommendations distinct from archived works and recorded media experiences.
 - Keeping recommendation generation separate from routine intelligence reassessment while allowing it to consume the latest available established findings.
+- Matching external movie candidates against the characteristics associated with the user's learned affinities rather than relying solely on conventional genre or category matching.
+- Excluding works already recorded in the user's archive from the initial recommendation candidate set.
+- Keep recommendation organization separate from the archive and from intelligence learning; saving or removing a recommendation does not itself influence WASABI's intelligence.
 
 **Baseline 2.0 scope:** Recommendations are limited to movies that have not previously been recorded in the user's archive. Recommendations are grounded in established affinities and may reflect either positive or negative evidence. Exploratory recommendations intended to challenge or broaden established taste, recommendations for previously recorded works, and recommendations for books or games remain outside the baseline 2.0 commitment.
 
@@ -431,56 +474,280 @@ The user's archive, recorded experiences, and personal intelligence should be tr
 
 The product should protect personal information, provide appropriate control over how it is stored and used, and avoid exposing or sharing user data without the user's authorization. External information services and integrations should not undermine the user's control over their personal archive and information.
 
-## 5. Known Scope Boundaries
+## 5. Approved 2.0 Release Scope
 
-The following boundaries have been established in the Product Vision & Discovery Design. They should be preserved during capability and requirements discovery.
+This section establishes the approved first-pass release boundary for all thirteen Capability Areas.
 
-**Established baseline 2.0 scope:**
+The classifications reflect the scope review of CA-01 through CA-13. They distinguish the capabilities required for a coherent and worthwhile initial 2.0 release from valuable extensions that can follow.
 
-- External media recommendations are limited to movies that have not previously been recorded in the user's archive.
-- Recommendations are grounded in established positive and negative affinities and must provide evidence-based explanations.
-- Recommendations are presented as an unranked collection.
-- Users can save recommendations for later, view saved recommendations, and remove them. These actions are organizational only and do not influence WASABI's intelligence.
-- Shared work enrichment supports the product's understanding of archived works across supported media types, independently of the narrower movie-only recommendation scope.
-- Each archived work has a unified Work Profile that brings together descriptive information, the user's recorded experience, and established connections.
-- Users can inspect, correct, or exclude work-level information without that action becoming general feedback on discovery-family conclusions.
-- Archive preservation, restoration, portability, and reconciliation are product responsibilities, although their detailed requirements remain to be established.
+The capability definitions in Section 3 describe the broader responsibilities of WASABI. This section determines which portions of those responsibilities are included in the initial release.
 
-**Identified as future 2.x or otherwise outside the baseline 2.0 commitment:**
+### 5.1 CA-01 — Archive and Collection Management
 
-- General user feedback on discovery-family findings, including confirmation, rejection, correction, or commentary, and feedback-driven learning.
-- User-created work relationships and richer bidirectional relationship exploration.
-- More extensive chains of derived findings.
-- Causal explanations for observed evolution.
-- Broader cross-media exception analysis and more extensive recurring exception patterns.
-- More complex affinity combinations and advanced refinement mechanisms.
-- Nested evolution phases as a stretch goal.
-- Recommendations intended to challenge or broaden established taste beyond existing affinities.
-- Recommendations for works already recorded in the archive.
-- Recommendations for books and games.
-- Advanced recommendation feedback, personalization based on user choices, and learning from saves or removals.
-- User-triggered recommendation refresh.
-- Streaming availability information and availability-based recommendation filtering.
+**2.0 Core:**
 
-**Still requiring investigation rather than being treated as settled commitments:**
+- Separate Work and individual Experience records, including multiple Experiences associated with one Work.
+- Recording Experience status, dates, evaluations, and personal response information.
+- Essential archive editing, correction, and preservation of important record history.
+- Basic duplicate detection and safe archive maintenance.
+- Reliable backup and full archive restoration.
+- Usable archive export to preserve user ownership and portability.
 
-- How enjoyment and engagement are measured or captured.
-- How missing and incomplete archive information should affect particular analyses.
+**2.x:**
+
+- Complex Work merging and comprehensive undo behavior.
+- Advanced duplicate-review workflows.
+- Selective restoration and elaborate recovery options.
+- Comprehensive external data import, reconciliation, and supplementary metadata handling.
+- Automated cloud backups and advanced backup management.
+
+### 5.2 CA-02 — Work Identity and Content Understanding
+
+**2.0 Core:**
+
+- Reliable identification of archived Works.
+- Core descriptive metadata, including titles, media types, creators, and relevant release information.
+- Sufficient structured characteristics to support useful affinity analysis and movie recommendations.
+- The ability to inspect and correct important Work information.
+- Clear distinctions between known, unknown, conflicting, and inferred information.
+- Support a consistent understanding of Works across supported media types, with sufficient shared and media-specific characteristics for the initial intelligence capabilities.
+
+**2.x:**
+
+- Extensive metadata enrichment from multiple external providers.
+- Sophisticated identity resolution across conflicting sources.
+- Detailed source comparison and reliability scoring.
+- Advanced classification and interpretation of ambiguous characteristics.
+- Broad automated enrichment workflows.
+
+### 5.3 CA-03 — Shared Evidence and Knowledge Foundation
+
+**2.0 Core:**
+
+- Preserve the source and provenance of important imported or enriched information.
+- Trace discovery and recommendation explanations to the information and patterns supporting them.
+- Distinguish established information from uncertain or inferred information.
+- Avoid treating repeated claims from the same underlying source as independent evidence.
+- Provide enough transparency to understand why WASABI reached a conclusion.
+
+**2.x:**
+
+- A comprehensive generalized evidence-management framework.
+- Sophisticated confidence and reliability scoring across all information sources.
+- Advanced evidence dependency and lineage management.
+- Extensive interfaces for inspecting and managing evidence.
+
+### 5.4 CA-04 — Media Experience and Response Modeling
+
+**2.0 Core:**
+
+- Preserve the distinction between Works and individual Experiences.
+- Support multiple independent Experiences of the same Work.
+- Support the Started, Paused, Completed, and Abandoned lifecycle states.
+- Associate evaluations with individual Experiences.
+- Preserve evaluation revision history, distinguishing corrections from reassessments.
+- Capture the basic personal response information needed to understand preferences.
+
+**2.x:**
+
+- Extensive enjoyment and engagement measurement systems.
+- Detailed media-specific response models.
+- Sophisticated contextual analysis of individual Experiences.
+- Additional dimensions of personal response beyond what the initial recommendation engine requires.
+
+### 5.5 CA-05 — Affinity Intelligence
+
+**2.0 Core:**
+
+- Identify characteristics associated with positive and negative evaluations.
+- Recognize meaningful combinations of characteristics, not only isolated genres or categories.
+- Distinguish strong patterns from weak or insufficient evidence.
+- Account for mixed and conditional preferences.
+- Explain which archive evidence supports an affinity.
+- Provide the primary intelligence foundation for movie recommendations.
+
+**2.x:**
+
+- Sophisticated context-dependent affinity modeling.
+- Advanced temporal evolution of affinities.
+- Highly granular weighting and confidence systems.
+- Complex interactions among many characteristics.
+- Extensive affinity exploration and visualization tools.
+
+### 5.6 CA-06 — Relationship Intelligence
+
+**2.0 Core:**
+
+- Identify basic relationships between Works based on shared characteristics.
+- Identify meaningful similarities and contrasts.
+- Provide enough relationship analysis to enrich discovery and support recommendations.
+- Explain the characteristics and evidence behind a relationship.
+
+**2.x:**
+
+- Sophisticated clustering and network analysis.
+- Extensive relationship taxonomies.
+- Complex multi-step relationship discovery.
+- Large-scale exploration and visualization of relationship networks.
+
+### 5.7 CA-07 — Evolution Intelligence
+
+**2.0 Core:**
+
+- Identify basic trends in media activity and evaluations.
+- Identify meaningful changes in preferences over time.
+- Show how current affinities compare with earlier periods.
+- Use evaluation history and Experience dates as supporting information.
+- Avoid claiming that a change is meaningful without sufficient evidence.
+
+**2.x:**
+
+- Sophisticated interest-phase detection.
+- Automatic identification of complex taste transitions.
+- Detailed temporal affinity modeling.
+- Advanced explanations of why preferences may have changed.
+- Predictive modeling of future taste evolution.
+
+### 5.8 CA-08 — Exception Intelligence
+
+**2.0 Core:**
+
+- Identify basic outliers in evaluations and affinities.
+- Recognize that exceptions may reveal something interesting rather than invalidate an established pattern.
+- Provide simple explanations of why something stands out.
+
+**2.x:**
+
+- A dedicated comprehensive exception-detection framework.
+- Sophisticated statistical anomaly detection.
+- Complex exception classification and interpretation.
+- Extensive exception tracking and exploration.
+
+### 5.9 CA-09 — Cross-Family Intelligence and Synthesis
+
+**2.0 Core:**
+
+- Combine findings from different intelligence areas.
+- Identify straightforward, meaningful connections among findings.
+- Support broader discovery and recommendation explanations.
+- Avoid presenting contradictory findings as universally true.
+
+**2.x:**
+
+- Sophisticated multi-stage reasoning.
+- Extensive chains of derived findings.
+- Complex automated hypothesis generation.
+- Advanced cross-family dependency and synthesis management.
+
+### 5.10 CA-10 — Intelligence Lifecycle and Reassessment
+
+**2.0 Core:**
+
+- Clearly indicate when archive changes mean updated analytical results are available.
+- Allow the user to request a refresh of derived intelligence.
+- Refresh results from the latest saved archive information.
+- Maintain consistency across analytical outputs so they reflect the same underlying archive state.
+- Update or withdraw findings that are no longer supported.
+- Keep existing results available until the user chooses to refresh.
+
+**2.x:**
+
+- Sophisticated dependency tracking between findings.
+- Highly granular automatic reassessment.
+- Complex finding version histories and lifecycle management.
+- Advanced scheduling and background analysis optimization.
+
+### 5.11 CA-11 — Discovery Experience and Exploration
+
+**2.0 Core:**
+
+- Provide a coherent experience for browsing and exploring discoveries.
+- Present findings clearly, including supporting evidence and uncertainty.
+- Allow navigation between related findings and the Works behind them.
+- Provide basic filtering and ways to narrow exploration.
+- Support simple discovery management, including saving, dismissing, or marking discoveries as interesting.
+
+**2.x:**
+
+- A sophisticated discovery workbench.
+- Extensive visualization and customization.
+- Advanced exploration tools and complex filtering.
+- Proactive discovery workflows beyond the initial experience.
+
+### 5.12 CA-12 — Work Profiles and User Agency
+
+**2.0 Core:**
+
+- Provide useful Work Profiles combining core Work information, personal Experiences and evaluations, relevant characteristics, and related findings.
+- Allow users to inspect and correct important Work information.
+- Provide basic visibility into the origins of enriched information.
+- Provide simple controls to exclude information the user considers inaccurate or irrelevant.
+- Provide sufficient context to understand how a Work relates to the user's tastes.
+
+**2.x:**
+
+- Comprehensive enrichment and source management.
+- Extensive profile customization.
+- Sophisticated annotation and feedback workflows.
+- Confirming, rejecting, or correcting discoveries as a means of training the intelligence.
+
+### 5.13 CA-13 — External Media Discovery and Recommendation
+
+**2.0 Core:**
+
+- Provide a functioning engine that recommends movies not already recorded in the user's archive.
+- Ground recommendations in affinities genuinely learned from the user's archive.
+- Consider both positive and negative preferences.
+- Match candidates using meaningful characteristics rather than relying solely on genre matching.
+- Explain recommendations by connecting them to evidence and patterns in the user's archive.
+- Allow users to inspect recommendations and their rationale.
+- Present recommendations as an unranked collection.
+- Allow users to save recommendations for later, view saved recommendations, and remove them.
+- Keep recommendation organization separate from intelligence learning; saving or removing a recommendation does not itself influence WASABI's intelligence.
+
+**2.x:**
+
+- Recommendations across books, games, and music.
+- Broader external metadata-provider coverage.
+- Advanced ranking controls and recommendation filters.
+- Context-specific recommendation modes.
+- Learning from explicit recommendation feedback.
+
+### 5.14 Scope Interpretation
+
+The 2.0 Core classifications describe the minimum capabilities required for the initial release. They do not prescribe detailed implementation or require every conceivable refinement of a capability to be completed.
+
+A capability should not be expanded into a larger feature set merely because the broader Capability Area definition describes that possibility.
+
+Likewise, deferring advanced functionality must not undermine the core responsibility that remains in 2.0.
+
+The 2.x classifications represent valuable extensions, not rejected product ideas. Their eventual scope and priority may be refined as the product evolves.
+
+The classification of a capability as 2.x does not establish a delivery date or guarantee that it will be included in a particular subsequent release.
+
+### 5.15 Remaining Open Questions
+
+The following subjects still require detailed requirements or design investigation. Their inclusion here does not change the approved release boundary:
+
+- Precise completeness expectations for archive records.
+- Detailed Work identity resolution and matching criteria.
 - Characteristic vocabulary governance and enrichment coverage.
-- Work identity resolution and confidence handling.
-- Discovery significance and presentation priorities.
-- Evolution phase detection and temporal thresholds.
-- The breadth and complexity of cross-family synthesis.
-- The detailed presentation and navigation of Work Profiles and contextual visual exploration.
-- Archive remediation and the longer-term import and reconciliation workflow.
-- Detailed requirements for backup, restoration, export, and data portability.
+- Detailed interpretation of missing and incomplete information in individual analyses.
+- The exact evidence and sufficiency requirements for affinity findings.
+- The detailed algorithms and thresholds used by the intelligence capabilities.
+- How enjoyment and engagement may be measured or captured beyond the established evaluation model.
+- The detailed presentation and navigation of discoveries and Work Profiles.
 - External movie candidate discovery, candidate evaluation, and the selection of suitable information providers.
+- The detailed behavior and presentation of user-triggered analytical refresh.
+- Detailed backup, restoration, and export formats and workflows.
 
-These questions should be resolved during capability and requirements discovery, not through premature implementation decisions.
+These questions should be resolved through subsequent requirements discovery without reopening the approved high-level scope unless an explicit scope review is undertaken.
 
 ## 6. Capability Relationships
 
 The capability areas are conceptually connected, but they should not be treated as interchangeable. Each area has a distinct responsibility, and information may be shared without transferring ownership of the reasoning or conclusions that a capability is responsible for establishing.
+
+These relationships describe the responsibilities of the broader product. They do not imply that every capability described is included in the initial 2.0 release. The release scope for each area is established in Section 5.
 
 At a high level:
 
@@ -490,7 +757,7 @@ At a high level:
 4. **Media Experience and Response Modeling (CA-04)** provides the conceptual basis for representing and interpreting the user's responses to individual works.
 5. **Affinity, Relationships, Evolution, and Exceptions Intelligence (CA-05–CA-08)** independently investigate their respective discovery questions using the shared evidence foundation.
 6. **Cross-Family Intelligence and Synthesis (CA-09)** combines independently established family findings into broader and potentially emergent discoveries.
-7. **Intelligence Lifecycle and Reassessment (CA-10)** coordinates reassessment as the archive, enriched information, and supporting evidence change.
+7. **Intelligence Lifecycle and Reassessment (CA-10)** identifies when updated analytical results are available and coordinates user-triggered refresh while maintaining consistency across derived outputs.
 8. **Discovery Experience and Exploration (CA-11)** presents findings and provides ways for users to navigate and investigate discoveries and their supporting evidence.
 9. **Work Profiles and User Agency (CA-12)** brings together information and established connections for individual works while preserving the user's ability to inspect, correct, manage, and interpret that information.
 10. **External Media Discovery and Recommendation (CA-13)** identifies and evaluates external candidate works using established intelligence findings and provides transparent explanations for recommendations.
@@ -510,8 +777,20 @@ The user's archive remains the authoritative record of their collection and reco
 
 ## 7. Outcome of This Identification
 
-This capability map establishes a proposed high-level model of what WASABI 2.0 must support.
+This document establishes the thirteen Capability Areas that collectively describe the responsibilities of WASABI 2.0.
 
-It provides the basis for the next planning activity: decomposing each capability area into more specific capabilities, identifying the information and evidence each requires, establishing dependencies, and eventually defining functional and quality requirements.
+It also establishes the approved first-pass release scope for each area, distinguishing the minimum capabilities required for a coherent initial 2.0 release from valuable capabilities deferred to 2.x or later.
 
-No specific implementation, technology, architecture, or final feature prioritization is established by this document.
+The capability map and scope baseline provide the foundation for subsequent requirements discovery and planning.
+
+Detailed requirements work should:
+
+- Refine the 2.0 Core capabilities without silently expanding their scope.
+- Identify dependencies and shared information requirements between Capability Areas.
+- Preserve the conceptual boundaries and responsibilities established here.
+- Distinguish unresolved design questions from approved product decisions.
+- Retain deferred capabilities as future possibilities without treating them as initial release commitments.
+
+Any proposed material change to the approved 2.0 scope should be made explicitly and reflected in this document before it is treated as an established release commitment.
+
+This document does not prescribe implementation, technology, architecture, or detailed interface design.
