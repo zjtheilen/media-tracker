@@ -19,6 +19,53 @@ Media Tracker combines a working media archive with a layered intelligence syste
 
 ---
 
+## Current Application
+
+The existing application is the foundation from which WASABI 2.0 is being developed.
+
+The current release provides a personal media archive, scoring system, and archive intelligence capabilities. Its implementation and existing behavior are documented throughout this README and the supporting planning documentation.
+
+Descriptions of existing functionality, architecture, API endpoints, and intelligence systems refer to the current application. They should not be interpreted as claims that the planned WASABI 2.0 capabilities have already been implemented.
+
+## WASABI 2.0 Development
+
+WASABI 2.0 is an evolution of the existing application into a more comprehensive personal media archive and taste-intelligence system.
+
+Its approved product direction has three complementary pillars:
+
+- **Archive** — A reliable, flexible, user-controlled record of Works and individual Experiences, including evaluations, personal responses, and history.
+- **Discovery** — Intelligence that identifies meaningful affinities, relationships, changes over time, and exceptions within the archive. Findings should be grounded in evidence and explainable.
+- **Recommendation** — A movie recommendation capability that uses established discoveries, particularly learned affinities, to recommend movies outside the archive and explain why they may appeal to the user.
+
+The central product promise is:
+
+> WASABI 2.0 is a personal media archive that learns from what you experience, uncovers meaningful patterns in your tastes, and uses those discoveries to recommend movies you might love — explaining why.
+
+The four approved discovery families are:
+
+- Affinity
+- Relationships
+- Evolution
+- Exceptions
+
+Cross-family synthesis connects independently established findings without becoming a separate discovery family.
+
+The approved first-pass scope for all 13 Capability Areas is documented. Detailed requirements, capability decomposition, and implementation planning continue separately.
+
+### WASABI 2.0 Planning Documentation
+
+The following documents govern the 2.0 development direction:
+
+- **[WASABI 2.0 Development Plan](docs/planning/v2_0-plan.md)** — Overall product direction, established decisions, development principles, and current planning position.
+- **[WASABI 2.0 Capability Area Identification](docs/planning/v2_0-capability-area-identification.md)** — Approved first-pass scope boundaries for all 13 Capability Areas.
+- **[WASABI 2.0 Capability Decomposition](docs/planning/v2_0-capability-decomposition.md)** — Detailed capability requirements and decomposition work.
+
+These documents describe the intended 2.0 product and its evolving requirements. They do not, by themselves, establish that a capability has been implemented.
+
+The existing application documentation below continues to describe the current implementation unless explicitly identified otherwise.
+
+---
+
 ## Download
 
 **WASABI v1.2.0** is available as a standalone Windows executable.
@@ -42,18 +89,23 @@ Portable archives are independent of the application's SQLite database schema an
 ## Screenshots
 
 ### Archive Profile
+
 ![WASABI Archive Profile](docs/images/archive-profile.png)
 
 ### Library
+
 ![WASABI Library](docs/images/library.png)
 
 ### Scoring
+
 ![WASABI Scoring](docs/images/scoring.png)
 
 ### Lists
+
 ![WASABI Lists](docs/images/lists.png)
 
 ### Analytics
+
 ![WASABI Analytics](docs/images/analytics.png)
 
 ---
@@ -108,8 +160,8 @@ For direct development-time inspection, schema exploration, validation, and ad-h
 
 This provides two distinct database access paths:
 
-* **Application runtime:** Python `sqlite3` → SQLite
-* **Development inspection:** `sqlite3` CLI → SQLite
+- **Application runtime:** Python `sqlite3` → SQLite
+- **Development inspection:** `sqlite3` CLI → SQLite
 
 The CLI is a development and analysis tool rather than a separate application data-access layer. It is particularly useful for validating application behavior against the underlying database and for investigating archive-level patterns without routing every question through the application.
 
@@ -504,13 +556,31 @@ Current regression baseline:
 
 The project continues to follow an evolution-based development model rather than treating every new requirement as a reason to redesign the existing system.
 
+WASABI 2.0 planning and capability decomposition are ongoing. The approved 2.0 scope should be consulted separately from this description of the current implementation.
+
 ---
 
 ## Documentation
 
 The detailed project documentation lives under `docs/planning/`.
 
-### Current Conceptual Authority
+### WASABI 2.0 Planning Authority
+
+The following documents govern the WASABI 2.0 product direction and approved capability scope:
+
+- `docs/planning/v2_0-plan.md`
+- `docs/planning/v2_0-capability-area-identification.md`
+- `docs/planning/v2_0-capability-decomposition.md`
+
+The development plan describes the overall direction and established decisions.
+
+The Capability Area Identification document establishes the approved first-pass scope boundaries.
+
+The Capability Decomposition document records the ongoing detailed requirements and decomposition work.
+
+### Current Implementation and Conceptual Authority
+
+The following documents describe or govern the existing intelligence concepts and implementation:
 
 - `docs/planning/intelligence-contract.md`
 - `docs/planning/decision-and-implementation-map.md`
@@ -518,7 +588,7 @@ The detailed project documentation lives under `docs/planning/`.
 - `docs/planning/identity-fixture-contract.md`
 - `docs/planning/identity-evidence-mapping.md`
 
-These documents define the current conceptual contracts and implementation decisions.
+These documents define the current conceptual contracts and implementation decisions for the existing system. They should not be treated as substitutes for the WASABI 2.0 planning documents.
 
 ### Historical and Forensic Records
 
@@ -535,9 +605,13 @@ These documents preserve historical reasoning, forensic findings, and the evolut
 - `docs/planning/forgotten-features-register.md`
 - `docs/planning/roadmap.md`
 
+These documents provide supporting implementation, terminology, and historical planning context.
+
 The README is an orientation document.
 
-The detailed planning documents are the authoritative sources for current conceptual and implementation decisions.
+The WASABI 2.0 planning documents govern the approved 2.0 direction and scope. Existing conceptual contracts and implementation documentation govern the current application where applicable.
+
+When planning and implementation documentation describe different states of the system, the distinction between intended capability and existing implementation should be preserved.
 
 ---
 
