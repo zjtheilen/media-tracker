@@ -9,42 +9,68 @@ A media tracking, rating, and analytics app by Zachary Theilen
 
 # Media Tracker — Decision & Implementation Map
 
-**Project:** Media Tracker
-**Authoritative branch:** `develop-3`
-**Scope:** Current implementation decisions, behavioral contracts, implementation gates, and Phase 1 work order
-**Status:** Current implementation authority
+**Project:** Media Tracker — Existing Application
+
+**Originating implementation branch:** `develop-3` (historical)
+
+**Current review branch:** `v2_0_dev`
+
+**Scope:** Existing-application implementation decisions, behavioral contracts, implementation gates, and Phase 1 work order.
+
+**Status:** Existing-application implementation reference; records decisions and implementation context from the earlier development process.
+
 **Guiding principle:** **Evolution, not rewrite.**
 
-**Current test status:** **384 passing tests / 0 failing tests**
+**Current test status:** Not independently verified for the current branch. See Section 6.
 
 ---
 
 # 1. Purpose
 
-This document translates the current conceptual intelligence contract into explicit implementation decisions.
+This document records implementation decisions, behavioral contracts, and implementation constraints established during the development of the existing Media Tracker application.
 
 It answers:
 
-> **What exactly have we decided to preserve, change, clarify, test, investigate, or defer?**
+> **What did we decide to preserve, change, clarify, test, investigate, or defer in the existing implementation?**
 
-The documents in the planning system have distinct responsibilities.
+Its primary purpose is to preserve implementation knowledge and prevent unnecessary architectural changes or the accidental loss of established behavior.
 
-| Document                               | Responsibility                                                   |
-| -------------------------------------- | ---------------------------------------------------------------- |
-| `intelligence-contract.md`             | Defines what the intelligence system means                       |
-| `decision-and-implementation-map.md`   | Defines current implementation decisions and gates               |
-| `identity-and-designation-contract.md` | Defines detailed Identity and Designation conceptual boundaries  |
-| `identity-fixture-contract.md`         | Defines exact Identity fixture-level constraints                 |
-| `identity-evidence-mapping.md`         | Defines Identity evidence rationale and limitations              |
-| `intelligence-forensic-audit.md`       | Records repository evidence and recovered behavior               |
-| `intelligence-alignment.md`            | Records the Phase 1 recovery and alignment process               |
-| `terminology-and-api-rename-map.md`    | Defines semantic terminology mapping at the API/backend boundary |
-| `frontend-terminology-alignment.md`    | Defines frontend terminology and presentation alignment          |
-| `roadmap.md`                           | Defines project sequencing and roadmap status                    |
+## Relationship to WASABI 2.0
 
-This document is the bridge between conceptual contract and implementation.
+WASABI 2.0 is an evolution of the existing application with an expanded product direction built around Archive, Discovery, and Recommendation.
 
-It should not redefine the meaning of intelligence concepts already established by `intelligence-contract.md`.
+This document does not define WASABI 2.0 product scope, capability requirements, architecture, or implementation sequencing.
+
+Those responsibilities belong to the WASABI 2.0 planning documents:
+
+| Document                                 | Responsibility                                                                          |
+| ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| `v2_0-plan.md`                           | Overall WASABI 2.0 product direction, established decisions, and development principles |
+| `v2_0-capability-area-identification.md` | Approved first-pass scope boundaries for all 13 Capability Areas                        |
+| `v2_0-capability-decomposition.md`       | Detailed capability requirements and decomposition                                      |
+
+The implementation decisions recorded here describe the existing application and its development history. They should inform future work where relevant, but must not automatically become requirements or architectural constraints for WASABI 2.0.
+
+## Existing Application Documentation
+
+The documents in the existing implementation planning system have distinct responsibilities.
+
+| Document                               | Responsibility                                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| `intelligence-contract.md`             | Defines the existing intelligence system's conceptual meaning                     |
+| `decision-and-implementation-map.md`   | Records existing implementation decisions, behavioral contracts, and gates        |
+| `identity-and-designation-contract.md` | Defines detailed Identity and Designation conceptual boundaries                   |
+| `identity-fixture-contract.md`         | Defines exact Identity fixture-level constraints                                  |
+| `identity-evidence-mapping.md`         | Records Identity evidence rationale and limitations                               |
+| `intelligence-forensic-audit.md`       | Records repository evidence and recovered behavior                                |
+| `intelligence-alignment.md`            | Records the Phase 1 recovery and alignment process                                |
+| `terminology-and-api-rename-map.md`    | Defines semantic terminology mapping at the API/backend boundary                  |
+| `frontend-terminology-alignment.md`    | Defines frontend terminology and presentation alignment                           |
+| `roadmap.md`                           | Records historical development phases and sequencing for the existing application |
+
+This document is an implementation reference for the existing application.
+
+It should not redefine conceptual meanings established by the relevant conceptual contracts, and it should not supersede the WASABI 2.0 planning documents.
 
 ---
 
@@ -58,10 +84,10 @@ These describe what the system is intended to mean.
 
 Examples:
 
-* Signal Strength is not Classification Confidence.
-* Identity is distinct from Designation.
-* Observation and Finding have different purposes.
-* Insufficient data is not equivalent to weak preference.
+- Signal Strength is not Classification Confidence.
+- Identity is distinct from Designation.
+- Observation and Finding have different purposes.
+- Insufficient data is not equivalent to weak preference.
 
 Contract decisions originate in the conceptual authority.
 
@@ -73,11 +99,12 @@ These describe what the current implementation actually does.
 
 Examples:
 
-* the Identity scorer uses fixture-defined weights;
-* Identity eligibility uses `minimum_entries`;
-* the current secondary Identity threshold is `0.60`;
-* Designation scores use the existing 0–100 scale;
-* the current test suite has 245 passing tests.
+- the Identity scorer uses fixture-defined weights;
+- Identity eligibility uses `minimum_entries`;
+- the current secondary Identity threshold is `0.60`;
+- Designation scores use the existing 0–100 scale;
+
+Test counts and other time-sensitive repository facts must be associated with the specific run or repository state that established them.
 
 Repository facts are important evidence.
 
@@ -91,11 +118,11 @@ These describe patterns the intelligence system should plausibly detect.
 
 Examples:
 
-* genre diversity;
-* depth;
-* originality;
-* emotional impact;
-* recurring media patterns.
+- genre diversity;
+- depth;
+- originality;
+- emotional impact;
+- recurring media patterns.
 
 Archive evidence may support a conceptual direction without proving intentionality or internal motivation.
 
@@ -121,8 +148,8 @@ Archive evidence may support a conceptual direction without proving intentionali
 
 **UNRESOLVED** and **DEFERRED** are not interchangeable.
 
-* **UNRESOLVED** means the project may still need to solve the issue.
-* **DEFERRED** means the project intentionally will not solve it in the current scope.
+- **UNRESOLVED** means the project may still need to solve the issue.
+- **DEFERRED** means the project intentionally will not solve it in the current scope.
 
 No implementation should depend on an unresolved decision.
 
@@ -168,11 +195,11 @@ Observable archive evidence may support an interpretation.
 
 It does not automatically establish:
 
-* deliberate intent;
-* motivation;
-* private reasoning;
-* personality;
-* psychological state.
+- deliberate intent;
+- motivation;
+- private reasoning;
+- personality;
+- psychological state.
 
 Implementation must preserve this boundary.
 
@@ -182,27 +209,27 @@ Implementation must preserve this boundary.
 
 Unless a direct conceptual conflict is established, preserve:
 
-* media archive storage;
-* entry CRUD;
-* universal scoring;
-* media-specific scoring;
-* scoring profiles;
-* scoring rubrics;
-* genre handling;
-* Trait calculations;
-* Genre Signals;
-* Observation infrastructure;
-* Finding infrastructure;
-* Designation infrastructure;
-* Identity infrastructure;
-* Archive Profile construction;
-* narrative infrastructure;
-* generated Lists/Reports;
-* recommendation-oriented metadata;
-* existing API architecture;
-* existing frontend/backend separation;
-* deterministic behavior where already established;
-* existing regression coverage.
+- media archive storage;
+- entry CRUD;
+- universal scoring;
+- media-specific scoring;
+- scoring profiles;
+- scoring rubrics;
+- genre handling;
+- Trait calculations;
+- Genre Signals;
+- Observation infrastructure;
+- Finding infrastructure;
+- Designation infrastructure;
+- Identity infrastructure;
+- Archive Profile construction;
+- narrative infrastructure;
+- generated Lists/Reports;
+- recommendation-oriented metadata;
+- existing API architecture;
+- existing frontend/backend separation;
+- deterministic behavior where already established;
+- existing regression coverage.
 
 The Phase 1 goal is alignment, not subsystem replacement.
 
@@ -220,12 +247,12 @@ For example, a genre may define several semantically related genres even when no
 
 The implementation provides:
 
-* canonical genre metadata through `GENRE_METADATA`;
-* `related_genres` relationships for the defined canonical genres;
-* `get_genre_metadata()` as the metadata accessor;
-* regression coverage ensuring metadata keys are canonical genres;
-* regression coverage ensuring related genres are canonical genres;
-* regression coverage preventing self-referential relationships.
+- canonical genre metadata through `GENRE_METADATA`;
+- `related_genres` relationships for the defined canonical genres;
+- `get_genre_metadata()` as the metadata accessor;
+- regression coverage ensuring metadata keys are canonical genres;
+- regression coverage ensuring related genres are canonical genres;
+- regression coverage preventing self-referential relationships.
 
 ### Semantic boundary
 
@@ -248,13 +275,13 @@ This metadata currently provides taxonomy-level infrastructure only.
 
 It does **not**:
 
-* alter genre validation;
-* alter scoring;
-* generate or infer genres;
-* modify archive-derived genre statistics;
-* create new Designations, Findings, or Identities;
-* implement recommendations;
-* automatically add related genres to Archive Profile output.
+- alter genre validation;
+- alter scoring;
+- generate or infer genres;
+- modify archive-derived genre statistics;
+- create new Designations, Findings, or Identities;
+- implement recommendations;
+- automatically add related genres to Archive Profile output.
 
 Future consumers may use the metadata where an explicit conceptual decision establishes a legitimate product or intelligence need.
 
@@ -262,40 +289,47 @@ Future consumers may use the metadata where an explicit conceptual decision esta
 
 The canonical metadata contract is protected by tests covering:
 
-* expected related-genre metadata retrieval;
-* canonical metadata keys;
-* canonical related-genre values;
-* prevention of self-referential relationships.
+- expected related-genre metadata retrieval;
+- canonical metadata keys;
+- canonical related-genre values;
+- prevention of self-referential relationships.
 
 The full unified regression suite remains the authoritative verification mechanism for the implementation.
 
-
 ---
 
-# 6. Current Regression Baseline
+# 6. Regression History and Current Verification
 
-The current regression baseline is:
+Test counts in this document are historical checkpoints, not a guarantee of the current test-suite status.
 
-> **384 passing tests / 0 failing tests**
+The following checkpoints are recorded in the existing planning documentation:
 
-This was the post-Identity-migration baseline.
-
-Historical checkpoints:
-
-* **199 passing** — original forensic baseline
-* **210 passing** — earlier Phase 1 baseline
-* **218 passing** — post-forensic baseline
-* **247 passing** — pre-Identity-migration checkpoint
-* **245 passing** — post-Identity-migration baseline
-* **384 passing** — current Phase 7 regression baseline
+- **199 passing** — original forensic baseline
+- **210 passing** — earlier Phase 1 baseline
+- **218 passing** — post-forensic baseline
+- **247 passing** — pre-Identity-migration checkpoint
+- **245 passing** — post-Identity-migration checkpoint
+- **384 passing** — later Phase 7 regression checkpoint
 
 The difference between 247 and 245 must not be interpreted mechanically as regression.
 
 The Identity migration intentionally replaced the previous Identity fixture catalog and corresponding test expectations.
 
-The meaningful requirement is:
+The README separately records **429 passing tests / 0 failing tests**.
 
-> **The current suite passes, and intentional behavioral changes have corresponding regression coverage.**
+These figures represent different documented checkpoints or claims. They have not been independently reconciled against a fresh test run on the current `v2_0_dev` branch.
+
+Therefore:
+
+> **No historical test count in this document should be treated as the verified current regression baseline.**
+
+## Current Verification
+
+The repository's unified test command is:
+
+```bash
+npm test
+```
 
 ---
 
@@ -303,10 +337,10 @@ The meaningful requirement is:
 
 The conceptual contract distinguishes:
 
-* Signal Strength
-* Data Sufficiency
-* Evidence Strength
-* Classification Confidence
+- Signal Strength
+- Data Sufficiency
+- Evidence Strength
+- Classification Confidence
 
 Implementation must preserve those semantic distinctions.
 
@@ -316,9 +350,9 @@ Used when a score expresses how strongly a quality, characteristic, or pattern i
 
 Examples:
 
-* Trait scores;
-* Designation Scores;
-* Identity Scores.
+- Trait scores;
+- Designation Scores;
+- Identity Scores.
 
 ---
 
@@ -418,19 +452,19 @@ It is not part of the current migration.
 
 The Identity subsystem currently supports derived signals including:
 
-* `experimental_affinity`
-* `genre_diversity`
-* `novelty`
-* `analysis`
-* `ambiguity`
-* `reflection`
-* `system_design`
+- `experimental_affinity`
+- `genre_diversity`
+- `novelty`
+- `analysis`
+- `ambiguity`
+- `reflection`
+- `system_design`
 
 Current repository facts include:
 
-* `novelty` and `experimental_affinity` currently rely on the same underlying experimental-genre percentage signal;
-* `genre_diversity` may exceed the ordinary Trait scale before Identity normalization;
-* `system_design` currently derives from `gameplay_mechanics`.
+- `novelty` and `experimental_affinity` currently rely on the same underlying experimental-genre percentage signal;
+- `genre_diversity` may exceed the ordinary Trait scale before Identity normalization;
+- `system_design` currently derives from `gameplay_mechanics`.
 
 These are implementation facts.
 
@@ -597,13 +631,13 @@ The scoring architecture is not being replaced.
 
 Identity explanations expose:
 
-* Identity Score;
-* contribution breakdown;
-* normalized signal values;
-* signal weights;
-* individual contributions;
-* Data Sufficiency;
-* top contributing Identity signals.
+- Identity Score;
+- contribution breakdown;
+- normalized signal values;
+- signal weights;
+- individual contributions;
+- Data Sufficiency;
+- top contributing Identity signals.
 
 The current `top_traits` representation is derived from the contribution breakdown.
 
@@ -643,10 +677,10 @@ When eligible Identity Scores are exactly equal, the existing implementation use
 
 The tie-resolution process:
 
-* does not add score;
-* does not invent an additional metric;
-* does not create a confidence value;
-* does not introduce an arbitrary near-tie threshold.
+- does not add score;
+- does not invent an additional metric;
+- does not create a confidence value;
+- does not introduce an arbitrary near-tie threshold.
 
 Non-equal scores remain ranked by their actual scores.
 
@@ -664,10 +698,10 @@ The current implementation permits a meaningful secondary Identity.
 
 Current meaningfulness requires:
 
-* the Identity is eligible;
-* it is not the Primary Identity;
-* its score meets the current minimum threshold;
-* existing deterministic ordering is respected.
+- the Identity is eligible;
+- it is not the Primary Identity;
+- its score meets the current minimum threshold;
+- existing deterministic ordering is respected.
 
 The current threshold is:
 
@@ -681,10 +715,10 @@ It is not part of the Identity scoring formula.
 
 A secondary Identity is not simply:
 
-* the second-ranked result;
-* any positive-scoring result;
-* an arbitrarily close competitor;
-* evidence that two Identities are equally strong.
+- the second-ranked result;
+- any positive-scoring result;
+- an arbitrarily close competitor;
+- evidence that two Identities are equally strong.
 
 No separate near-tie threshold is currently used.
 
@@ -724,10 +758,10 @@ They must not share the same conceptual conclusion merely because they use relat
 
 The current Designation catalog contains:
 
-* Boundary Explorer
-* Curator
-* Engagement Architect
-* Deep Diver
+- Boundary Explorer
+- Curator
+- Engagement Architect
+- Deep Diver
 
 Designation remains a taste-classification system.
 
@@ -739,14 +773,14 @@ It is not being converted into an Identity system.
 
 The existing Designation architecture should be preserved:
 
-* rule-driven definitions;
-* multiple internal candidates;
-* scoring;
-* ranking;
-* deterministic primary selection;
-* metadata;
-* Designation Basis;
-* recommendation-oriented metadata.
+- rule-driven definitions;
+- multiple internal candidates;
+- scoring;
+- ranking;
+- deterministic primary selection;
+- metadata;
+- Designation Basis;
+- recommendation-oriented metadata.
 
 The current Designation Score scale remains in place.
 
@@ -824,10 +858,10 @@ The obsolete duplicate frontend producer has been removed.
 
 It is not:
 
-* Recommendation Score;
-* Recommendation Confidence;
-* a completed Recommendation Engine;
-* a replacement for recommendation logic.
+- Recommendation Score;
+- Recommendation Confidence;
+- a completed Recommendation Engine;
+- a replacement for recommendation logic.
 
 Recommendation Bias may inform future recommendation work.
 
@@ -845,8 +879,8 @@ Observations remain evidence-backed descriptions of recognizable archive pattern
 
 The existing structured evidence architecture includes:
 
-* `metric_evidence`
-* `genre_evidence`
+- `metric_evidence`
+- `genre_evidence`
 
 The public Evidence Strength field is:
 
@@ -892,11 +926,11 @@ The two systems remain conceptually parallel.
 
 Finding work should preserve:
 
-* evidence-backed interpretation;
-* distinction from Observations;
-* distinction from Traits;
-* distinction from Designations;
-* conservative claims where evidence is limited.
+- evidence-backed interpretation;
+- distinction from Observations;
+- distinction from Traits;
+- distinction from Designations;
+- conservative claims where evidence is limited.
 
 The current system does not implement a generalized Finding Confidence field.
 
@@ -934,12 +968,12 @@ The hierarchy exists to prevent indirect evidence from being presented as direct
 
 The current archive does not directly observe:
 
-* intent;
-* deliberate exploration;
-* private interpretation;
-* internal motivation;
-* psychological state;
-* personal philosophy outside the archive.
+- intent;
+- deliberate exploration;
+- private interpretation;
+- internal motivation;
+- psychological state;
+- personal philosophy outside the archive.
 
 Therefore:
 
@@ -967,9 +1001,9 @@ No new intent or trajectory metrics should be introduced solely to close these e
 
 The project recognizes:
 
-* Empty archives;
-* Sparse archives;
-* Established archives.
+- Empty archives;
+- Sparse archives;
+- Established archives.
 
 These states matter because data availability affects what conclusions can reasonably be drawn.
 
@@ -997,10 +1031,10 @@ Empty intelligence collections are valid behavior.
 
 An empty archive must not be interpreted as:
 
-* negative preference;
-* absence of interest;
-* weak Identity;
-* weak Designation.
+- negative preference;
+- absence of interest;
+- weak Identity;
+- weak Designation.
 
 Absence of data is not negative evidence.
 
@@ -1036,9 +1070,9 @@ These are different conditions.
 
 The system should distinguish:
 
-* no evidence of a pattern;
-* weak evidence of a pattern;
-* insufficient data to evaluate the pattern.
+- no evidence of a pattern;
+- weak evidence of a pattern;
+- insufficient data to evaluate the pattern.
 
 Missing information should not automatically become negative evidence.
 
@@ -1054,18 +1088,18 @@ Determinism is required wherever the system selects a single result.
 
 This applies to:
 
-* Primary Designation;
-* Primary Identity;
-* exact Identity ties;
-* established ranking behavior;
-* stable presentation decisions where already defined.
+- Primary Designation;
+- Primary Identity;
+- exact Identity ties;
+- established ranking behavior;
+- stable presentation decisions where already defined.
 
 Deterministic behavior is required for:
 
-* reproducibility;
-* testing;
-* explainability;
-* stable API behavior.
+- reproducibility;
+- testing;
+- explainability;
+- stable API behavior.
 
 The implementation must not accidentally depend on incidental ordering such as filesystem enumeration where a deterministic choice is required.
 
@@ -1083,10 +1117,10 @@ The complete Recommendation Engine remains future work.
 
 Phase 1 does not authorize:
 
-* a new recommendation algorithm;
-* recommendation optimization;
-* recommendation confidence;
-* recommendation ranking redesign.
+- a new recommendation algorithm;
+- recommendation optimization;
+- recommendation confidence;
+- recommendation ranking redesign.
 
 Identity and Designation information may influence recommendations indirectly through meaningful signals.
 
@@ -1104,10 +1138,10 @@ Different systems answer different questions.
 
 Therefore:
 
-* Observation evidence may use structured metric/genre evidence;
-* Identity explanation may use contribution breakdowns;
-* Designation explanation may use Designation Basis;
-* Findings may use their own evidence representation.
+- Observation evidence may use structured metric/genre evidence;
+- Identity explanation may use contribution breakdowns;
+- Designation explanation may use Designation Basis;
+- Findings may use their own evidence representation.
 
 These mechanisms should not be forcibly unified merely for structural consistency.
 
@@ -1168,25 +1202,25 @@ The following conceptual decisions do not currently require implementation chang
 
 ### Implemented evidence
 
-* score distribution / variance
-* completion-state metadata
-* completion semantics for substantially experienced unfinished media
-* monthly archive activity
-* monthly media distribution
-* monthly average score
-* evaluation eligibility for score-derived statistics
+- score distribution / variance
+- completion-state metadata
+- completion semantics for substantially experienced unfinished media
+- monthly archive activity
+- monthly media distribution
+- monthly average score
+- evaluation eligibility for score-derived statistics
 
 ### Remaining evidence work
 
-* expanded consumption timeline
-* temporal consumption-pattern analysis
-* meaningful change-over-time signals
-* score × completion relationships
-* media type × scoring behavior
-* richer archive-derived genre relationships
-* repeat-consumption behavior
-* creator/franchise repetition
-* future use of review/notes as structured intelligence input
+- expanded consumption timeline
+- temporal consumption-pattern analysis
+- meaningful change-over-time signals
+- score × completion relationships
+- media type × scoring behavior
+- richer archive-derived genre relationships
+- repeat-consumption behavior
+- creator/franchise repetition
+- future use of review/notes as structured intelligence input
 
 ### Implementation Policy
 
@@ -1202,8 +1236,8 @@ Archive-level membership, composition, completion, and activity statistics may i
 
 The initial Phase 7.3 investigation has begun for:
 
-* score × completion relationships;
-* media type × scoring behavior.
+- score × completion relationships;
+- media type × scoring behavior.
 
 Initial archive evidence has been recorded in:
 
@@ -1213,10 +1247,10 @@ Initial archive evidence has been recorded in:
 
 The current investigation contains:
 
-* 27 completed scored entries with an average score of 81.61, median 86.45, and variance 204.53;
-* 8 completed scored books with an average score of 87.83 and median 87.84;
-* 8 completed scored games with an average score of 68.94 and median 69.88;
-* 11 completed scored videos with an average score of 86.30 and median 86.45.
+- 27 completed scored entries with an average score of 81.61, median 86.45, and variance 204.53;
+- 8 completed scored books with an average score of 87.83 and median 87.84;
+- 8 completed scored games with an average score of 68.94 and median 69.88;
+- 11 completed scored videos with an average score of 86.30 and median 86.45.
 
 These figures are descriptive evidence only.
 
@@ -1230,14 +1264,14 @@ No new intelligence behavior is authorized from these observations at this stage
 
 Specifically, the current evidence does not authorize:
 
-* new Traits;
-* new Observations;
-* new Findings;
-* new Designations;
-* new Identities;
-* recommendation signals;
-* media-type preference classifications;
-* completion-based preference classifications.
+- new Traits;
+- new Observations;
+- new Findings;
+- new Designations;
+- new Identities;
+- recommendation signals;
+- media-type preference classifications;
+- completion-based preference classifications.
 
 ### Required next evidence
 
@@ -1255,12 +1289,12 @@ The analysis should use the current archive's actual status vocabulary and scori
 
 The following statistics should be collected for each sufficiently represented group:
 
-* N;
-* average;
-* median;
-* variance;
-* minimum;
-* maximum.
+- N;
+- average;
+- median;
+- variance;
+- minimum;
+- maximum.
 
 Historical scoring artifacts must remain distinguishable from current scoring evidence.
 
@@ -1344,22 +1378,22 @@ Add tests for recovered or newly locked behavior.
 
 The documentation migration does not authorize:
 
-* rewriting working subsystems;
-* redesigning the Identity scoring architecture;
-* replacing existing normalization;
-* inventing Classification Confidence;
-* adding Finding Confidence;
-* creating a universal evidence schema;
-* inventing intent metrics;
-* inventing exploration trajectory metrics;
-* redesigning Recommendation Engine behavior;
-* changing Designation Score semantics;
-* changing the Identity catalog without a new conceptual decision;
-* changing Archive State thresholds by assumption;
-* redesigning API structure merely for aesthetic consistency;
-* changing frontend architecture;
-* migrating to a new framework;
-* introducing machine-learning classification.
+- rewriting working subsystems;
+- redesigning the Identity scoring architecture;
+- replacing existing normalization;
+- inventing Classification Confidence;
+- adding Finding Confidence;
+- creating a universal evidence schema;
+- inventing intent metrics;
+- inventing exploration trajectory metrics;
+- redesigning Recommendation Engine behavior;
+- changing Designation Score semantics;
+- changing the Identity catalog without a new conceptual decision;
+- changing Archive State thresholds by assumption;
+- redesigning API structure merely for aesthetic consistency;
+- changing frontend architecture;
+- migrating to a new framework;
+- introducing machine-learning classification.
 
 ---
 
@@ -1381,12 +1415,12 @@ Verify that backend, API, and frontend terminology consistently reflects the cur
 
 Completed:
 
-* old Identity fixtures removed;
-* current three Identity fixtures established;
-* current fixture weights established;
-* minimum-entry requirements established;
-* affected tests migrated;
-* full regression suite green.
+- old Identity fixtures removed;
+- current three Identity fixtures established;
+- current fixture weights established;
+- minimum-entry requirements established;
+- affected tests migrated;
+- full regression suite passed at the time of Phase 1 completion.
 
 ---
 
@@ -1396,49 +1430,49 @@ Completed:
 
 Protected behavior includes:
 
-* fixture loading;
-* minimum-entry eligibility;
-* weighted scoring;
-* normalization;
-* ranking;
-* deterministic primary selection;
-* deterministic exact ties;
-* secondary threshold behavior;
-* explanation breakdowns;
-* Data Sufficiency.
+- fixture loading;
+- minimum-entry eligibility;
+- weighted scoring;
+- normalization;
+- ranking;
+- deterministic primary selection;
+- deterministic exact ties;
+- secondary threshold behavior;
+- explanation breakdowns;
+- Data Sufficiency.
 
-The current suite is green.
+The regression suite passed at the time this implementation checkpoint was recorded. Current status requires a fresh run.
 
 ---
 
 ## Gate 4 — Finding Boundary and Evidence
 
-**Status:** PARTIALLY COMPLETE**
+**Status:** PARTIALLY COMPLETE
 
 Remaining work:
 
-* finalize Finding evidence representation;
-* ensure Findings remain distinct from Observations;
-* ensure unsupported confidence terminology is not reintroduced.
+- finalize Finding evidence representation;
+- ensure Findings remain distinct from Observations;
+- ensure unsupported confidence terminology is not reintroduced.
 
 ---
 
 ## Gate 5 — Observation Alignment
 
-**Status:** GATED**
+**Status:** GATED
 
 Remaining work:
 
-* verify public Evidence Strength terminology;
-* verify frontend/backend field alignment;
-* preserve structured evidence;
-* verify shortlist/presentation behavior.
+- verify public Evidence Strength terminology;
+- verify frontend/backend field alignment;
+- preserve structured evidence;
+- verify shortlist/presentation behavior.
 
 ---
 
 ## Gate 6 — Archive State
 
-**Status:** GATED**
+**Status:** GATED
 
 The conceptual states are accepted.
 
@@ -1450,44 +1484,50 @@ No implementation threshold should be treated as locked until explicitly decided
 
 ## Gate 7 — Final Terminology/API/Frontend Reconciliation
 
-**Status:** GATED**
+**Status:** GATED
 
 After backend terminology alignment, verify:
 
-* API field names;
-* frontend labels;
-* stale references;
-* duplicate frontend logic;
-* documentation references.
+- API field names;
+- frontend labels;
+- stale references;
+- duplicate frontend logic;
+- documentation references.
 
 ---
 
 ## Gate 8 — Final Phase 1 Regression
 
-**Status:** CURRENT BASELINE GREEN**
+**Status:** HISTORICAL CHECKPOINT RECORDED
 
-Current baseline:
+The Phase 1 implementation history records a regression checkpoint of:
 
 > **384 passing tests / 0 failing tests**
 
-Final regression must occur after all implementation changes are complete.
+This is a historical Phase 7 checkpoint documented during the existing application's development. It is not independently verified as the current `v2_0_dev` regression baseline.
+
+A current baseline must be established through an actual run of:
+
+```bash
+npm test
+```
 
 ---
 
 ## Gate 9 — Documentation Reconciliation
 
-**Status:** IN PROGRESS**
+**Status:** IN PROGRESS
 
 Documentation must be checked for:
 
-* stale decisions;
-* competing authority;
-* contradictory terminology;
-* obsolete Identity definitions;
-* obsolete test status;
-* accidental conversation residue;
-* invented implementation details;
-* dead references.
+- stale decisions;
+- competing authority;
+- contradictory terminology;
+- obsolete Identity definitions;
+- obsolete test status;
+- accidental conversation residue;
+- invented implementation details;
+- dead references.
 
 ---
 
@@ -1497,22 +1537,22 @@ Documentation must be checked for:
 
 The following Phase 1 decisions/gates are complete:
 
-* intelligence ontology established;
-* Designation vs Identity distinction established;
-* Identity differentiation audit completed;
-* Identity evidence mapping completed;
-* Identity fixture contract established;
-* current Identity fixtures migrated;
-* affected tests migrated;
-* Identity eligibility implemented;
-* deterministic Identity ranking preserved;
-* deterministic exact-tie behavior preserved;
-* current secondary Identity behavior preserved;
-* frontend scoring terminology aligned;
-* `systems-preference` consolidated into `systems-affinity`;
-* backend `designationBasis` established as authoritative;
-* obsolete frontend Designation Basis producer removed;
-* full regression suite green at 245/0.
+- intelligence ontology established;
+- Designation vs Identity distinction established;
+- Identity differentiation audit completed;
+- Identity evidence mapping completed;
+- Identity fixture contract established;
+- current Identity fixtures migrated;
+- affected tests migrated;
+- Identity eligibility implemented;
+- deterministic Identity ranking preserved;
+- deterministic exact-tie behavior preserved;
+- current secondary Identity behavior preserved;
+- frontend scoring terminology aligned;
+- `systems-preference` consolidated into `systems-affinity`;
+- backend `designationBasis` established as authoritative;
+- obsolete frontend Designation Basis producer removed;
+- Phase 1 regression checkpoint recorded at 245 passing tests / 0 failing tests (historical checkpoint; not the current verified baseline).
 
 These completed decisions should not be reopened merely because later documentation work encounters duplicated historical discussion.
 
@@ -1544,11 +1584,11 @@ They should not be reintroduced as current implementation options without an exp
 
 Important historical conclusions include:
 
-* renaming alone was insufficient to distinguish Identity from Designation;
-* some earlier Identity concepts duplicated Designation semantics;
-* Construction / Systems Philosophy was deferred because available evidence collapsed into Engagement Architect territory;
-* Exploratory Philosophy remains evidence-limited because deliberate exploration is not directly observed;
-* Breadth Philosophy describes observable range rather than proven intentional diversification.
+- renaming alone was insufficient to distinguish Identity from Designation;
+- some earlier Identity concepts duplicated Designation semantics;
+- Construction / Systems Philosophy was deferred because available evidence collapsed into Engagement Architect territory;
+- Exploratory Philosophy remains evidence-limited because deliberate exploration is not directly observed;
+- Breadth Philosophy describes observable range rather than proven intentional diversification.
 
 Historical Identity development belongs in the Identity Catalog/history record rather than in this implementation authority.
 
@@ -1560,12 +1600,12 @@ The current Designation catalog remains a working classification system.
 
 Future changes may:
 
-* rename a Designation;
-* redefine a Designation;
-* split a Designation;
-* merge Designations;
-* retire a Designation;
-* add a Designation.
+- rename a Designation;
+- redefine a Designation;
+- split a Designation;
+- merge Designations;
+- retire a Designation;
+- add a Designation.
 
 Such changes require an explicit conceptual decision.
 
@@ -1591,15 +1631,15 @@ This distinction prevents documentation from silently rewriting the actual syste
 
 The following may be true of the current implementation without becoming permanent conceptual rules:
 
-* exact normalization formulas;
-* saturation behavior;
-* exact secondary thresholds;
-* derived-trait implementation details;
-* filesystem/fixture layout;
-* internal helper names;
-* API compatibility fields;
-* test counts;
-* implementation-specific frontend mechanics.
+- exact normalization formulas;
+- saturation behavior;
+- exact secondary thresholds;
+- derived-trait implementation details;
+- filesystem/fixture layout;
+- internal helper names;
+- API compatibility fields;
+- test counts;
+- implementation-specific frontend mechanics.
 
 These facts should be documented where implementation authority requires them.
 
@@ -1663,18 +1703,18 @@ No information should be discarded merely because it is duplicated.
 
 The following should not be copied forward as current decisions:
 
-* superseded Identity catalog definitions;
-* obsolete Identity names presented as current;
-* invented Identity examples;
-* historical test failures presented as current;
-* abandoned scoring proposals;
-* hypothetical confidence formulas;
-* proposed intent metrics;
-* proposed trajectory metrics;
-* hypothetical recommendation algorithms;
-* unresolved Archive State thresholds presented as locked;
-* conversational language;
-* implementation guesses presented as repository facts.
+- superseded Identity catalog definitions;
+- obsolete Identity names presented as current;
+- invented Identity examples;
+- historical test failures presented as current;
+- abandoned scoring proposals;
+- hypothetical confidence formulas;
+- proposed intent metrics;
+- proposed trajectory metrics;
+- hypothetical recommendation algorithms;
+- unresolved Archive State thresholds presented as locked;
+- conversational language;
+- implementation guesses presented as repository facts.
 
 Historical information may be preserved when its historical status is explicit and it explains an important decision.
 
