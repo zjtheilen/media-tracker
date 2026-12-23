@@ -19,20 +19,34 @@ A media tracking, rating, and analytics app by Zachary Theilen
 
 # 1. Purpose
 
-This document describes the development trajectory of Media Tracker.
+This document describes the development history and planning context of the existing Media Tracker application.
 
-It answers four questions:
+It records the application's development trajectory, including:
 
-1. What exists today?
-2. What has been completed?
-3. What is currently being worked on?
-4. What remains to be developed?
+1. What the existing application provides.
+2. Which development phases and milestones have been completed.
+3. What work was identified as ongoing during the roadmap's development.
+4. Which areas of refinement or future development were identified for the existing application.
 
-The roadmap is an orientation and sequencing document.
+The roadmap is an orientation and historical sequencing document. Its development phases describe the evolution of the existing application; they are not intended to prescribe the architecture, requirements, release sequence, or implementation plan for WASABI 2.0.
 
-It is **not** the authoritative specification for individual intelligence concepts, scoring formulas, fixtures, API semantics, or terminology decisions. Those details belong in the appropriate planning documents.
+The roadmap is **not** the authoritative specification for individual intelligence concepts, scoring formulas, fixtures, API semantics, or terminology decisions. Those details belong in the appropriate planning documents.
 
-The roadmap should therefore remain intentionally higher-level.
+## 1.1 Relationship to WASABI 2.0
+
+WASABI 2.0 is being developed as an evolution of the existing application, with an expanded product direction built around three complementary pillars: Archive, Discovery, and Recommendation.
+
+The approved WASABI 2.0 product direction and capability scope are documented separately:
+
+- `docs/planning/v2_0-plan.md` — Overall product direction, established decisions, development principles, and current planning position.
+- `docs/planning/v2_0-capability-area-identification.md` — Approved first-pass scope boundaries for all 13 Capability Areas.
+- `docs/planning/v2_0-capability-decomposition.md` — Detailed capability requirements and decomposition work.
+
+These documents govern the intended WASABI 2.0 product and its evolving requirements. This roadmap does not establish WASABI 2.0 scope or implementation sequencing.
+
+The historical phases, work queues, deferred concepts, and future-development possibilities recorded here should be understood in the context of the existing application's development. They must not be interpreted as commitments or priorities for WASABI 2.0 unless independently established in its planning documents.
+
+The roadmap should therefore remain intentionally focused on its historical and existing-application context rather than becoming a competing WASABI 2.0 planning document.
 
 ---
 
@@ -46,20 +60,20 @@ It has evolved into a layered archive-analysis system capable of identifying mea
 
 The current architecture combines:
 
-* Media archive management
-* Universal scoring
-* Media-specific scoring
-* Genre intelligence
-* Derived traits
-* Observations
-* Findings
-* Designations
-* Identities
-* Archive Profile generation
-* Narrative presentation
-* Recommendation infrastructure
-* Frontend visualizations
-* Automated regression coverage
+- Media archive management
+- Universal scoring
+- Media-specific scoring
+- Genre intelligence
+- Derived traits
+- Observations
+- Findings
+- Designations
+- Identities
+- Archive Profile generation
+- Narrative presentation
+- Recommendation infrastructure
+- Frontend visualizations
+- Automated regression coverage
 
 The project remains deliberately lightweight and modular.
 
@@ -73,13 +87,13 @@ Terminology alignment is therefore treated as controlled evolution rather than j
 
 The project favors:
 
-* Explicit conceptual decisions
-* Evidence-backed changes
-* Targeted implementation
-* Explainability
-* Regression protection
-* Preservation of working behavior
-* Clear separation between current authority and historical reasoning
+- Explicit conceptual decisions
+- Evidence-backed changes
+- Targeted implementation
+- Explainability
+- Regression protection
+- Preservation of working behavior
+- Clear separation between current authority and historical reasoning
 
 ---
 
@@ -91,12 +105,12 @@ The core media archive is functional.
 
 The application supports recording and managing media entries with information including:
 
-* Title
-* Media type
-* Genres
-* Scores
-* Notes
-* Completion information
+- Title
+- Media type
+- Genres
+- Scores
+- Notes
+- Completion information
 
 The archive supports books, games, and video.
 
@@ -110,13 +124,13 @@ The scoring system is functional.
 
 Current capabilities include:
 
-* Universal scoring
-* Media-specific scoring
-* Weighted scoring
-* Score normalization
-* Derived scoring traits
-* Entry-level score presentation
-* Archive-level score analysis
+- Universal scoring
+- Media-specific scoring
+- Weighted scoring
+- Score normalization
+- Derived scoring traits
+- Entry-level score presentation
+- Archive-level score analysis
 
 The underlying scoring architecture is considered established and should not be redesigned merely to support terminology alignment.
 
@@ -128,12 +142,12 @@ Genre intelligence is functional.
 
 The system uses genre information to support:
 
-* Genre prevalence
-* Genre diversity
-* Genre averages
-* Genre-derived traits
-* Genre signatures
-* Higher-level intelligence evidence
+- Genre prevalence
+- Genre diversity
+- Genre averages
+- Genre-derived traits
+- Genre signatures
+- Higher-level intelligence evidence
 
 Genre-derived signals remain observable proxies rather than direct measurements of intent.
 
@@ -167,10 +181,10 @@ Recognizable taste classifications.
 
 Current Designations:
 
-* Boundary Explorer
-* Engagement Architect
-* Deep Diver
-* Curator
+- Boundary Explorer
+- Engagement Architect
+- Deep Diver
+- Curator
 
 ### Identities
 
@@ -178,9 +192,9 @@ Broader recurring orientations through which the curator engages with media.
 
 Current Identities:
 
-* Interpretive Philosophy
-* Exploratory Philosophy
-* Breadth Philosophy
+- Interpretive Philosophy
+- Exploratory Philosophy
+- Breadth Philosophy
 
 ### Archive Profile
 
@@ -194,18 +208,18 @@ The Identity subsystem has completed its major conceptual alignment work.
 
 Completed work includes:
 
-* Identity vs Designation differentiation
-* Identity ontology differentiation
-* Historical Identity catalog review
-* Identity evidence mapping
-* Identity fixture contract
-* Identity fixture migration
-* Minimum-entry eligibility
-* Deterministic selection
-* Primary/secondary resolution
-* Contribution explanation
-* Identity test migration
-* Regression protection
+- Identity vs Designation differentiation
+- Identity ontology differentiation
+- Historical Identity catalog review
+- Identity evidence mapping
+- Identity fixture contract
+- Identity fixture migration
+- Minimum-entry eligibility
+- Deterministic selection
+- Primary/secondary resolution
+- Contribution explanation
+- Identity test migration
+- Regression protection
 
 The current Identity catalog is:
 
@@ -233,29 +247,29 @@ The Designation architecture is established and remains separate from Identity.
 
 Current Designations:
 
-* Boundary Explorer
-* Engagement Architect
-* Deep Diver
-* Curator
+- Boundary Explorer
+- Engagement Architect
+- Deep Diver
+- Curator
 
 The current architecture supports:
 
-* Multiple candidate Designations
-* Ranked scores
-* Primary Designation selection
-* Deterministic selection
-* Designation-specific evidence metadata
-* Recommendation bias metadata
-* Archive Profile integration
+- Multiple candidate Designations
+- Ranked scores
+- Primary Designation selection
+- Deterministic selection
+- Designation-specific evidence metadata
+- Recommendation bias metadata
+- Archive Profile integration
 
 The current Designation catalog remains a working behavioral classification system rather than a claim that these four classifications exhaust every possible taste pattern.
 
 Known conceptual areas for future refinement include:
 
-* Boundary Explorer evidence definition
-* Engagement Architect evidence definition
-* Deep Diver classification boundaries
-* Curator's archive-size signal
+- Boundary Explorer evidence definition
+- Engagement Architect evidence definition
+- Deep Diver classification boundaries
+- Curator's archive-size signal
 
 These are refinement opportunities, not reasons to rewrite the current Designation system.
 
@@ -269,15 +283,15 @@ The system exposes evidence and contributing signals where appropriate rather th
 
 Current explainability mechanisms include:
 
-* Trait values
-* Weighted contributions
-* Identity breakdowns
-* Evidence strength
-* Data sufficiency
-* Designation basis
-* Observations
-* Findings
-* Archive narrative
+- Trait values
+- Weighted contributions
+- Identity breakdowns
+- Evidence strength
+- Data sufficiency
+- Designation basis
+- Observations
+- Findings
+- Archive narrative
 
 The project should continue favoring explainable intelligence over opaque classification.
 
@@ -289,19 +303,19 @@ The terminology alignment pass is complete for the current scope.
 
 The project now distinguishes:
 
-* **Signal Strength** — strength of an expressed measurable signal
-* **Data Sufficiency** — whether enough archive data exists for evaluation
-* **Evidence Strength** — strength of evidence supporting a conclusion
-* **Classification Confidence** — historical/retired terminology rather than an active universal measure
+- **Signal Strength** — strength of an expressed measurable signal
+- **Data Sufficiency** — whether enough archive data exists for evaluation
+- **Evidence Strength** — strength of evidence supporting a conclusion
+- **Classification Confidence** — historical/retired terminology rather than an active universal measure
 
 The public API retains compatibility-sensitive field names where changing them would create unnecessary downstream breakage.
 
 For example:
 
-* `designationConfidence` remains as an API field.
-* Its semantic interpretation is Designation Signal Strength.
-* `designationConfidenceLabel` remains as an API field.
-* Its displayed meaning is Signal Strength.
+- `designationConfidence` remains as an API field.
+- Its semantic interpretation is Designation Signal Strength.
+- `designationConfidenceLabel` remains as an API field.
+- Its displayed meaning is Signal Strength.
 
 Internal helper terminology has been aligned where appropriate without changing scoring behavior.
 
@@ -313,11 +327,11 @@ Frontend terminology has been aligned with the current scoring and intelligence 
 
 Completed alignment includes:
 
-* Evaluation → Scoring terminology
-* Average Rating → Average Score where the underlying value is a score
-* Highest Evaluated → Highest Scored
-* Media Evaluation → Media Scoring
-* Universal Evaluation → Universal Scoring
+- Evaluation → Scoring terminology
+- Average Rating → Average Score where the underlying value is a score
+- Highest Evaluated → Highest Scored
+- Media Evaluation → Media Scoring
+- Universal Evaluation → Universal Scoring
 
 Presentation terminology is now intended to reflect the semantics of the backend rather than preserve historical wording merely for familiarity.
 
@@ -339,39 +353,39 @@ Current documentation responsibilities are divided between:
 
 ### Conceptual Authority
 
-* `docs/planning/intelligence-contract.md`
-* `docs/planning/decision-and-implementation-map.md`
-* `docs/planning/identity-and-designation-contract.md`
+- `docs/planning/intelligence-contract.md`
+- `docs/planning/decision-and-implementation-map.md`
+- `docs/planning/identity-and-designation-contract.md`
 
 ### Fixture Authority
 
-* `docs/planning/identity-fixture-contract.md`
+- `docs/planning/identity-fixture-contract.md`
 
 ### Evidence Mapping
 
-* `docs/planning/identity-evidence-mapping.md`
+- `docs/planning/identity-evidence-mapping.md`
 
 ### Historical Alignment
 
-* `docs/planning/intelligence-alignment.md`
-* `docs/planning/identity-catalog.md`
+- `docs/planning/intelligence-alignment.md`
+- `docs/planning/identity-catalog.md`
 
 ### Forensic Evidence
 
-* `docs/planning/intelligence-forensic-audit.md`
+- `docs/planning/intelligence-forensic-audit.md`
 
 ### Terminology
 
-* `docs/planning/terminology-and-api-rename-map.md`
-* `docs/planning/frontend-terminology-alignment.md`
+- `docs/planning/terminology-and-api-rename-map.md`
+- `docs/planning/frontend-terminology-alignment.md`
 
 ### Product and Feature Recovery
 
-* `docs/planning/forgotten-features-register.md`
+- `docs/planning/forgotten-features-register.md`
 
 ### Roadmap
 
-* This document.
+- This document.
 
 The roadmap should point toward these authorities rather than duplicate them.
 
@@ -421,13 +435,13 @@ Completed.
 
 Established:
 
-* Media entry management
-* Persistent storage
-* Media types
-* Genres
-* Notes
-* Completion information
-* Basic scoring
+- Media entry management
+- Persistent storage
+- Media types
+- Genres
+- Notes
+- Completion information
+- Basic scoring
 
 ---
 
@@ -437,13 +451,13 @@ Completed.
 
 Established:
 
-* Weighted scoring
-* Universal scoring
-* Media-specific scoring
-* Score normalization
-* Archive statistics
-* Genre analysis
-* Scoring visualizations
+- Weighted scoring
+- Universal scoring
+- Media-specific scoring
+- Score normalization
+- Archive statistics
+- Genre analysis
+- Scoring visualizations
 
 ---
 
@@ -453,11 +467,11 @@ Completed.
 
 Established:
 
-* Generated archive lists
-* High-score views
-* Recent additions
-* Hall of Fame-style views
-* Additional archive exploration tools
+- Generated archive lists
+- High-score views
+- Recent additions
+- Hall of Fame-style views
+- Additional archive exploration tools
 
 ---
 
@@ -467,12 +481,12 @@ Substantially completed.
 
 Established or improved:
 
-* Frontend organization
-* Visualization structure
-* Scoring terminology
-* Archive presentation
-* Entry detail presentation
-* Generated-list presentation
+- Frontend organization
+- Visualization structure
+- Scoring terminology
+- Archive presentation
+- Entry detail presentation
+- Generated-list presentation
 
 Remaining frontend work should be treated as polish or targeted maintenance rather than another broad refactor.
 
@@ -484,16 +498,16 @@ Core intelligence infrastructure completed.
 
 Established:
 
-* Trait analysis
-* Genre-derived intelligence
-* Observations
-* Findings
-* Designations
-* Identities
-* Archive Profile
-* Narrative generation
-* Recommendation infrastructure/stub
-* Explainability infrastructure
+- Trait analysis
+- Genre-derived intelligence
+- Observations
+- Findings
+- Designations
+- Identities
+- Archive Profile
+- Narrative generation
+- Recommendation infrastructure/stub
+- Explainability infrastructure
 
 Current work in this phase is primarily refinement, terminology, UX, documentation, and integration.
 
@@ -523,15 +537,15 @@ Coverage is being used as an investigative map to identify meaningful uncovered 
 
 A focused coverage investigation identified several genuine regression-coverage gaps in the model and service layers. Direct unit coverage was added for meaningful behavior including:
 
-* Entry serialization
-* Entry scoring edge cases
-* Archive score mapping
-* Unrecognized archive score categories
-* Identity tie-breaking when component evidence is stronger
-* Identity tie-breaking when candidate evidence is weaker
-* Identity secondary selection behavior
-* Archive interpretation
-* Genre statistics and analytics behavior
+- Entry serialization
+- Entry scoring edge cases
+- Archive score mapping
+- Unrecognized archive score categories
+- Identity tie-breaking when component evidence is stronger
+- Identity tie-breaking when candidate evidence is weaker
+- Identity secondary selection behavior
+- Archive interpretation
+- Genre statistics and analytics behavior
 
 The resulting Python suite provides complete statement and branch coverage for the implemented model layer.
 
@@ -541,9 +555,9 @@ The automated regression suite has a unified execution and reporting layer.
 
 The root `npm test` command runs:
 
-* Node configuration tests
-* Pytest backend/domain/API/intelligence tests
-* Playwright browser-level E2E tests
+- Node configuration tests
+- Pytest backend/domain/API/intelligence tests
+- Playwright browser-level E2E tests
 
 Pytest and Playwright produce machine-readable JUnit reports, which are consumed by the unified test runner to produce an aggregate pass/fail summary and identify individual failing tests.
 
@@ -559,8 +573,8 @@ The application currently exposes 13 declared API routes, all of which have mean
 
 Direct API contract tests were added for:
 
-* `/scoring-profile`
-* `/genre-stats`
+- `/scoring-profile`
+- `/genre-stats`
 
 The API contract tests verify response structure and meaningful contract values without duplicating underlying business-logic calculations already covered by unit tests.
 
@@ -568,9 +582,9 @@ The API contract tests verify response structure and meaningful contract values 
 
 Regression categorization has been established using meaningful pytest markers:
 
-* `unit`
-* `api`
-* `regression`
+- `unit`
+- `api`
+- `regression`
 
 Markers are applied where they provide useful test categorization.
 
@@ -582,43 +596,43 @@ The current E2E suite covers the primary Library, Analytics, Lists, Archive Prof
 
 Coverage includes:
 
-* Application loading
-* Navigation across all five primary pages
-* Library search
-* Genre filtering
-* Multiple genre filtering
-* Genre filter toggling
-* Sorting by title, date, score, and media type
-* Clearing individual search filters
-* Clearing combined filters
-* Expanding and collapsing library records
-* Switching between expanded records
-* Creating a new record
-* Canceling record creation
-* Editing an existing record
-* Preservation of existing scores during editing
-* Purging a record
-* Canceling a purge
-* Confirming a purge
-* Empty archive behavior
-* No-match search behavior
-* No-match genre behavior
-* Application validation failure behavior
-* Analytics media distribution
-* Analytics average score by media type
-* Analytics monthly completion
-* Analytics rating distribution
-* Analytics genre average ratings
-* Analytics multi-genre participation in genre average ratings
-* Overall top-five Lists ranking
-* Media-specific Lists ranking
-* Recent Archive Additions ordering
-* Archive Hall of Fame threshold and ordering
-* Archive Profile designation and confidence
-* Archive Profile interpretation, findings, and observations
-* Archive Profile universal scoring radar
-* Archive Profile empty-archive behavior
-* Recommendations placeholder rendering
+- Application loading
+- Navigation across all five primary pages
+- Library search
+- Genre filtering
+- Multiple genre filtering
+- Genre filter toggling
+- Sorting by title, date, score, and media type
+- Clearing individual search filters
+- Clearing combined filters
+- Expanding and collapsing library records
+- Switching between expanded records
+- Creating a new record
+- Canceling record creation
+- Editing an existing record
+- Preservation of existing scores during editing
+- Purging a record
+- Canceling a purge
+- Confirming a purge
+- Empty archive behavior
+- No-match search behavior
+- No-match genre behavior
+- Application validation failure behavior
+- Analytics media distribution
+- Analytics average score by media type
+- Analytics monthly completion
+- Analytics rating distribution
+- Analytics genre average ratings
+- Analytics multi-genre participation in genre average ratings
+- Overall top-five Lists ranking
+- Media-specific Lists ranking
+- Recent Archive Additions ordering
+- Archive Hall of Fame threshold and ordering
+- Archive Profile designation and confidence
+- Archive Profile interpretation, findings, and observations
+- Archive Profile universal scoring radar
+- Archive Profile empty-archive behavior
+- Recommendations placeholder rendering
 
 ### E2E environment
 
@@ -632,31 +646,31 @@ The tests prioritize behavioral DOM assertions over screenshots or visual snapsh
 
 ### Stability fixes completed
 
-* Fixed amendment behavior so existing universal and media scores are restored when editing a record.
-* Stabilized Archive Profile responsive charts by placing canvases inside dedicated containers with explicit dimensions.
-* Corrected the `maintainAspectRatio` configuration typo in media score charts.
-* Restored the application shell wrapper so the existing layout width and page spacing rules apply consistently.
-* Added Playwright browser-level regression coverage for application loading and navigation across all five primary pages.
-* Fixed an application initialization race in which asynchronous startup could overwrite user navigation after the page had already become interactive.
-* Added browser-level regression coverage for the Analytics charts and their underlying data transformations.
-* Added condition-based synchronization for asynchronous Chart.js initialization where chart rendering can occur after the canvas itself becomes visible.
-* Added browser-level regression coverage for Archive Profile and its frontend integration with profile data.
-* Added browser-level coverage for the Recommendations placeholder contract.
-* Fixed runaway media-specific chart height when switching between library entries.
-* Added E2E regression coverage verifying the chart remains bounded at 220px across repeated entry switching.
-* Added direct Python regression coverage for the genre statistics analytics module.
-* Established Python statement and branch coverage measurement and used it to identify meaningful uncovered production behavior.
-* Added direct regression coverage for Entry serialization and scoring edge cases.
-* Added direct regression coverage for archive score mapping, including unrecognized score categories.
-* Added direct regression coverage for Identity tie-breaking and evidence comparison behavior.
-* Corrected SQLite connection lifecycle management so database connections are explicitly closed when their context-managed operations complete.
-* Verified the database connection fix by running the Python suite with `ResourceWarning` treated as an error. The previously repeated unclosed-database warnings no longer occur.
-* Added direct API contract coverage for the remaining previously uncovered `/scoring-profile` and `/genre-stats` routes.
-* Added regression protection ensuring score-derived archive statistics exclude unevaluated entries while archive-membership statistics continue to include them.
-* Updated genre statistics so archive membership counts remain inclusive while score-derived averages use only evaluated entries.
-* Added browser-level regression coverage ensuring Analytics score visualizations exclude unevaluated entries.
-* Added browser-level regression coverage ensuring score-derived Lists exclude unevaluated entries.
-* Added API regression coverage ensuring `/stats/` excludes unevaluated entries from average-score calculations.
+- Fixed amendment behavior so existing universal and media scores are restored when editing a record.
+- Stabilized Archive Profile responsive charts by placing canvases inside dedicated containers with explicit dimensions.
+- Corrected the `maintainAspectRatio` configuration typo in media score charts.
+- Restored the application shell wrapper so the existing layout width and page spacing rules apply consistently.
+- Added Playwright browser-level regression coverage for application loading and navigation across all five primary pages.
+- Fixed an application initialization race in which asynchronous startup could overwrite user navigation after the page had already become interactive.
+- Added browser-level regression coverage for the Analytics charts and their underlying data transformations.
+- Added condition-based synchronization for asynchronous Chart.js initialization where chart rendering can occur after the canvas itself becomes visible.
+- Added browser-level regression coverage for Archive Profile and its frontend integration with profile data.
+- Added browser-level coverage for the Recommendations placeholder contract.
+- Fixed runaway media-specific chart height when switching between library entries.
+- Added E2E regression coverage verifying the chart remains bounded at 220px across repeated entry switching.
+- Added direct Python regression coverage for the genre statistics analytics module.
+- Established Python statement and branch coverage measurement and used it to identify meaningful uncovered production behavior.
+- Added direct regression coverage for Entry serialization and scoring edge cases.
+- Added direct regression coverage for archive score mapping, including unrecognized score categories.
+- Added direct regression coverage for Identity tie-breaking and evidence comparison behavior.
+- Corrected SQLite connection lifecycle management so database connections are explicitly closed when their context-managed operations complete.
+- Verified the database connection fix by running the Python suite with `ResourceWarning` treated as an error. The previously repeated unclosed-database warnings no longer occur.
+- Added direct API contract coverage for the remaining previously uncovered `/scoring-profile` and `/genre-stats` routes.
+- Added regression protection ensuring score-derived archive statistics exclude unevaluated entries while archive-membership statistics continue to include them.
+- Updated genre statistics so archive membership counts remain inclusive while score-derived averages use only evaluated entries.
+- Added browser-level regression coverage ensuring Analytics score visualizations exclude unevaluated entries.
+- Added browser-level regression coverage ensuring score-derived Lists exclude unevaluated entries.
+- Added API regression coverage ensuring `/stats/` excludes unevaluated entries from average-score calculations.
 
 ### Testing principle
 
@@ -672,16 +686,16 @@ Archive Profile boundary behavior has been investigated across the existing unit
 
 Existing coverage includes:
 
-* Empty archives
-* Missing archive data
-* Missing requirements
-* Below-minimum identity eligibility
-* Exact minimum-entry boundaries
-* Above-minimum eligibility
-* Sparse data
-* Missing scoring information
-* Identity evidence boundaries
-* Deterministic selection and tie behavior
+- Empty archives
+- Missing archive data
+- Missing requirements
+- Below-minimum identity eligibility
+- Exact minimum-entry boundaries
+- Above-minimum eligibility
+- Sparse data
+- Missing scoring information
+- Identity evidence boundaries
+- Deterministic selection and tie behavior
 
 Additional Archive Profile boundary tests are not currently required solely to increase coverage.
 
@@ -703,14 +717,14 @@ Frontend/backend terminology has been investigated against the established conce
 
 The review covered:
 
-* Analytics
-* Archive Profile
-* Designation
-* Identity
-* Trait
-* Observation
-* Finding
-* Recommendation
+- Analytics
+- Archive Profile
+- Designation
+- Identity
+- Trait
+- Observation
+- Finding
+- Recommendation
 
 The frontend terminology is coherent with the backend concepts and established Phase 1 terminology.
 
@@ -720,43 +734,41 @@ No corrective terminology changes were identified.
 
 Remaining work should focus on:
 
-* **Removal of accidental duplication**
+- **Removal of accidental duplication**
+    - Review tests and implementation for genuinely redundant coverage or repeated behavior.
+    - Remove duplication only where it improves maintainability without reducing meaningful regression protection.
 
-  * Review tests and implementation for genuinely redundant coverage or repeated behavior.
-  * Remove duplication only where it improves maintainability without reducing meaningful regression protection.
-
-* **Additional browser-level coverage for critical user flows**
-
-  * Audit the existing E2E suite and application controls for genuinely important user behaviors not already protected.
-  * No additional browser-level test was warranted. Existing coverage protects the critical Library CRUD, cancel/destructive flows, navigation, Lists, Analytics, Archive Profile boundaries, empty states, and application loading behavior.
-  * Recommendations remains intentionally limited to placeholder rendering because recommendation scoring is not yet implemented; adding tests beyond that would constitute coverage theater rather than meaningful regression protection.
-  * Phase 6 browser-level coverage is therefore considered complete without increasing the E2E test count.
+- **Additional browser-level coverage for critical user flows**
+    - Audit the existing E2E suite and application controls for genuinely important user behaviors not already protected.
+    - No additional browser-level test was warranted. Existing coverage protects the critical Library CRUD, cancel/destructive flows, navigation, Lists, Analytics, Archive Profile boundaries, empty states, and application loading behavior.
+    - Recommendations remains intentionally limited to placeholder rendering because recommendation scoring is not yet implemented; adding tests beyond that would constitute coverage theater rather than meaningful regression protection.
+    - Phase 6 browser-level coverage is therefore considered complete without increasing the E2E test count.
 
 ### Archive Profile contracts
 
 Archive Profile presentation behavior is documented in:
 
-* `docs/planning/archive-profile-presentation-contract.md`
-* `docs/planning/archive-profile-e2e-edge-case-test-plan.md`
+- `docs/planning/archive-profile-presentation-contract.md`
+- `docs/planning/archive-profile-e2e-edge-case-test-plan.md`
 
 The presentation contract defines the expected user-facing behavior for:
 
-* 0 entries — Empty Archive
-* 1–14 entries — Early Archive
-* 15–19 entries — Developing Archive
-* 20+ entries — Full Archive Profile
+- 0 entries — Empty Archive
+- 1–14 entries — Early Archive
+- 15–19 entries — Developing Archive
+- 20+ entries — Full Archive Profile
 
 These presentation ranges are intentionally distinct from the underlying intelligence model. In particular, Identity eligibility is governed by the existing Identity minimum-entry requirements and should not be conflated with signal strength or archive maturity.
 
 The E2E edge-case plan defines browser-level regression coverage for the critical boundaries:
 
-* 0 entries
-* 1 entry
-* 14 entries
-* 15 entries
-* 19 entries
-* 20 entries
-* 21 entries
+- 0 entries
+- 1 entry
+- 14 entries
+- 15 entries
+- 19 entries
+- 20 entries
+- 21 entries
 
 The 0-entry case now has an intentional empty-state presentation. The Identity boundary cases are intended to protect the existing 15-entry and 20-entry eligibility thresholds.
 
@@ -842,12 +854,12 @@ Continue refining the Archive Profile presentation and integration without chang
 
 Areas include:
 
-* UX
-* Presentation
-* Narrative clarity
-* Empty/sparse archive handling
-* Targeted accessibility improvements
-* Targeted terminology polish where an actual inconsistency is identified
+- UX
+- Presentation
+- Narrative clarity
+- Empty/sparse archive handling
+- Targeted accessibility improvements
+- Targeted terminology polish where an actual inconsistency is identified
 
 ---
 
@@ -881,9 +893,9 @@ Finalize the operational treatment of archive sufficiency.
 
 The conceptual states remain:
 
-* Empty
-* Sparse
-* Established
+- Empty
+- Sparse
+- Established
 
 The exact operational thresholds should be treated as an explicit implementation decision rather than inferred from historical documentation.
 
@@ -905,11 +917,11 @@ Recommendation development should remain separate from Designation and Identity 
 
 Continue reviewing:
 
-* API terminology
-* Configuration
-* Documentation
-* Compatibility-sensitive fields
-* Backend/frontend contracts
+- API terminology
+- Configuration
+- Documentation
+- Compatibility-sensitive fields
+- Backend/frontend contracts
 
 The goal is consistency without unnecessary breaking changes.
 
@@ -949,9 +961,9 @@ Observable variety does not prove deliberate diversification.
 
 Future evidence could potentially distinguish:
 
-* Large archive
-* Diverse archive
-* Deliberately diversified archive
+- Large archive
+- Diverse archive
+- Deliberately diversified archive
 
 These should not be treated as equivalent without supporting evidence.
 
@@ -975,13 +987,13 @@ Future refinement may separate archive quantity from stronger evidence of curato
 
 The project currently supports several kinds of evidence:
 
-* Direct scoring traits
-* Media-specific traits
-* Genre-derived proxies
-* Archive composition
-* Weighted contributions
-* Evidence strength
-* Data sufficiency
+- Direct scoring traits
+- Media-specific traits
+- Genre-derived proxies
+- Archive composition
+- Weighted contributions
+- Evidence strength
+- Data sufficiency
 
 The system does **not** currently require one universal evidence schema.
 
@@ -1043,17 +1055,17 @@ This sequence prevents implementation convenience from silently becoming concept
 
 The roadmap does not authorize invention of:
 
-* Universal confidence math
-* Arbitrary near-tie thresholds
-* Co-primary Identity behavior
-* Universal evidence schemas
-* Intentionality measurements without evidence
-* New Identity concepts merely to increase catalog size
-* Recommendation scoring without a recommendation design
-* Psychological interpretation
-* Machine-learning classification without a deliberate architectural decision
-* New Archive State thresholds based only on stale historical prose
-* New Designations merely because a signal is strong
+- Universal confidence math
+- Arbitrary near-tie thresholds
+- Co-primary Identity behavior
+- Universal evidence schemas
+- Intentionality measurements without evidence
+- New Identity concepts merely to increase catalog size
+- Recommendation scoring without a recommendation design
+- Psychological interpretation
+- Machine-learning classification without a deliberate architectural decision
+- New Archive State thresholds based only on stale historical prose
+- New Designations merely because a signal is strong
 
 Gaps in observable evidence are valid system states.
 
@@ -1067,15 +1079,15 @@ The major intelligence concepts are analytically related but should not be colla
 
 The project currently benefits from keeping separate:
 
-* Trait calculation
-* Genre analysis
-* Observation evaluation
-* Finding generation
-* Designation classification
-* Identity scoring
-* Archive Profile composition
-* Narrative presentation
-* Recommendation infrastructure
+- Trait calculation
+- Genre analysis
+- Observation evaluation
+- Finding generation
+- Designation classification
+- Identity scoring
+- Archive Profile composition
+- Narrative presentation
+- Recommendation infrastructure
 
 The existence of shared evidence does not require these systems to become one system.
 
@@ -1091,12 +1103,12 @@ The project recognizes that:
 
 This is especially important for:
 
-* Identity classification
-* Archive State
-* Genre-derived conclusions
-* Sparse archives
-* Intentionality claims
-* Future recommendation behavior
+- Identity classification
+- Archive State
+- Genre-derived conclusions
+- Sparse archives
+- Intentionality claims
+- Future recommendation behavior
 
 Future intelligence should distinguish between:
 
@@ -1111,18 +1123,18 @@ Future intelligence expansion should prioritize richer evidence over simply addi
 
 Potential evidence work, in priority order:
 
-* [x] Add score distribution / variance analysis
-* [x] Restore completion-state metadata to the active archive workflow
-* [x] Define semantics for substantially experienced but unfinished media
-* [x] Establish monthly archive activity evidence
-* [x] Establish monthly media distribution evidence
-* [x] Investigate temporal consumption analysis
-* [x] Analyze score × completion relationships
-* [x] Analyze media type × scoring behavior
-* [x] Expand archive-derived genre relationship intelligence
-* [ ] Investigate repeat-consumption behavior
-* [ ] Investigate creator/franchise repetition where reliable metadata exists
-* [ ] Evaluate future structured use of review/notes data
+- [x] Add score distribution / variance analysis
+- [x] Restore completion-state metadata to the active archive workflow
+- [x] Define semantics for substantially experienced but unfinished media
+- [x] Establish monthly archive activity evidence
+- [x] Establish monthly media distribution evidence
+- [x] Investigate temporal consumption analysis
+- [x] Analyze score × completion relationships
+- [x] Analyze media type × scoring behavior
+- [x] Expand archive-derived genre relationship intelligence
+- [ ] Investigate repeat-consumption behavior
+- [ ] Investigate creator/franchise repetition where reliable metadata exists
+- [ ] Evaluate future structured use of review/notes data
 
 These items are evidence-development opportunities, not a commitment to implement all of them together.
 
@@ -1138,12 +1150,12 @@ The system should not assume that every archive contains enough information to p
 
 Future changes should preserve graceful behavior for:
 
-* No entries
-* Very small archives
-* Single-media archives
-* Low genre diversity
-* Missing optional scoring signals
-* Partially populated archive data
+- No entries
+- Very small archives
+- Single-media archives
+- Low genre diversity
+- Missing optional scoring signals
+- Partially populated archive data
 
 The absence of evidence should not automatically become a negative personality or taste conclusion.
 
@@ -1153,14 +1165,14 @@ The absence of evidence should not automatically become a negative personality o
 
 Potential future work includes:
 
-* More sophisticated recommendations
-* Expanded archive exploration
-* Additional intelligence concepts
-* Improved Archive Profile UX
-* Better narrative generation
-* Additional visualizations
-* Broader media support
-* Release/deployment improvements
+- More sophisticated recommendations
+- Expanded archive exploration
+- Additional intelligence concepts
+- Improved Archive Profile UX
+- Better narrative generation
+- Additional visualizations
+- Broader media support
+- Release/deployment improvements
 
 These are possibilities, not commitments to implement every item.
 
@@ -1170,44 +1182,78 @@ Future features should be evaluated against the existing architecture and eviden
 
 # 22. Documentation Authority
 
-When documents disagree, authority should be resolved according to the following hierarchy:
+Documentation authority depends on whether the question concerns the intended WASABI 2.0 product or the existing application's concepts and implementation.
+
+## WASABI 2.0 Product Direction and Scope
+
+The following documents govern the intended WASABI 2.0 product:
+
+1. `docs/planning/v2_0-plan.md` — Overall product direction and established decisions.
+2. `docs/planning/v2_0-capability-area-identification.md` — Approved first-pass capability scope.
+3. `docs/planning/v2_0-capability-decomposition.md` — Detailed capability requirements and decomposition.
+
+These documents take precedence over historical roadmap descriptions when determining WASABI 2.0 product direction and scope.
+
+## Existing Application Behavior and Concepts
+
+For the existing application:
 
 1. **Current code and passing tests** establish proven current behavior.
 2. **Current conceptual contracts** establish intended semantics.
 3. **Current implementation maps** establish explicit implementation decisions.
 4. **Historical alignment and forensic documents** preserve reasoning and evidence.
-5. **The roadmap** describes sequence and project status.
+5. **This roadmap** records historical development sequence and project status.
 
 Historical documents should not silently override current authoritative decisions.
 
-Likewise, the roadmap should not become a competing source of detailed implementation policy.
+The roadmap should not become a competing source of detailed implementation policy or WASABI 2.0 requirements.
+
+When documentation describes different stages or directions, preserve the distinction between the existing application's implementation and the intended WASABI 2.0 product.
 
 ---
 
 # 23. Current Authoritative Documents
 
-For current conceptual and implementation decisions, consult:
+## WASABI 2.0 Product Direction and Scope
 
-* `docs/planning/intelligence-contract.md`
-* `docs/planning/decision-and-implementation-map.md`
-* `docs/planning/identity-and-designation-contract.md`
-* `docs/planning/identity-fixture-contract.md`
-* `docs/planning/identity-evidence-mapping.md`
+For the intended WASABI 2.0 product, consult:
+
+- `docs/planning/v2_0-plan.md`
+- `docs/planning/v2_0-capability-area-identification.md`
+- `docs/planning/v2_0-capability-decomposition.md`
+
+## Existing Application — Conceptual and Implementation Decisions
+
+For current conceptual and implementation decisions concerning the existing application, consult:
+
+- `docs/planning/intelligence-contract.md`
+- `docs/planning/decision-and-implementation-map.md`
+- `docs/planning/identity-and-designation-contract.md`
+- `docs/planning/identity-fixture-contract.md`
+- `docs/planning/identity-evidence-mapping.md`
+
+## Historical Reasoning and Forensic Evidence
 
 For historical reasoning and forensic evidence, consult:
 
-* `docs/planning/intelligence-alignment.md`
-* `docs/planning/intelligence-forensic-audit.md`
-* `docs/planning/identity-catalog.md`
+- `docs/planning/intelligence-alignment.md`
+- `docs/planning/intelligence-forensic-audit.md`
+- `docs/planning/identity-catalog.md`
 
-For terminology decisions, consult:
+## Terminology Decisions
 
-* `docs/planning/terminology-and-api-rename-map.md`
-* `docs/planning/frontend-terminology-alignment.md`
+For terminology decisions concerning the existing application, consult:
 
-For recovered or deferred product ideas, consult:
+- `docs/planning/terminology-and-api-rename-map.md`
+- `docs/planning/frontend-terminology-alignment.md`
 
-* `docs/planning/forgotten-features-register.md`
+## Recovered or Deferred Product Ideas
+
+For recovered or deferred product ideas from the existing application's development, consult:
+
+- `docs/planning/forgotten-features-register.md`
+
+This roadmap preserves the historical development sequence and planning context of the existing application. It does not replace the WASABI 2.0 planning documents or establish the 2.0 development sequence.
 
 ---
 
@@ -1215,17 +1261,17 @@ For recovered or deferred product ideas, consult:
 
 The project is progressing successfully when:
 
-* The archive remains reliable.
-* Scoring remains understandable.
-* Intelligence remains explainable.
-* Designations remain distinct from Identities.
-* Evidence is not mistaken for certainty.
-* Data sufficiency is not confused with signal strength.
-* Terminology reflects actual behavior.
-* Historical reasoning remains recoverable.
-* Tests protect intentional behavior.
-* New intelligence requires explicit conceptual justification.
-* The system evolves without unnecessary rewrites.
+- The archive remains reliable.
+- Scoring remains understandable.
+- Intelligence remains explainable.
+- Designations remain distinct from Identities.
+- Evidence is not mistaken for certainty.
+- Data sufficiency is not confused with signal strength.
+- Terminology reflects actual behavior.
+- Historical reasoning remains recoverable.
+- Tests protect intentional behavior.
+- New intelligence requires explicit conceptual justification.
+- The system evolves without unnecessary rewrites.
 
 ---
 
@@ -1237,11 +1283,11 @@ The goal is not to make the application appear intelligent.
 
 The goal is to make the intelligence that already exists:
 
-* measurable,
-* explainable,
-* testable,
-* conceptually coherent,
-* and useful.
+- measurable,
+- explainable,
+- testable,
+- conceptually coherent,
+- and useful.
 
 The project should continue to evolve from the architecture that works rather than replacing it merely because the system has become more sophisticated.
 
